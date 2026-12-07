@@ -303,7 +303,7 @@ function VideoSlot({
       {hasVideo && item.posterUrl && !posterFailed ? (
         <img
           src={item.posterUrl}
-          alt={`${item.authorName} — ${item.label}`}
+          alt={`${item.authorName}, ${item.label}`}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"

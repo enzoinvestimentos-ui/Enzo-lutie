@@ -304,7 +304,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       subcopy:
         'Quem é óbvio não precisa convencer o tempo todo. Não disputa preço. Não fica refém de comparação.',
       subcopySecondary:
-        'A Escolha Óbvia é o método que faz sua empresa ser percebida e escolhida com mais naturalidade — porque a operação funciona e a presença comunica valor com clareza.',
+        'A Escolha Óbvia é o método que faz sua empresa ser percebida e escolhida com mais naturalidade, porque a operação funciona e a presença comunica valor com clareza.',
       approachKicker: 'O Método',
       approachTitle: 'Antes de ser escolhido, seu negócio precisa funcionar como deveria.',
       approachSubtitle: 'O método acontece em três etapas:',
@@ -319,7 +319,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             'Quem decide de verdade?',
             'O que já existe e não está sendo usado direito?',
           ],
-          result: 'Resultado: clareza sobre o principal gargalo — antes de qualquer ferramenta.',
+          result: 'Resultado: clareza sobre o principal gargalo, antes de qualquer ferramenta.',
         },
         {
           number: '02',
@@ -466,7 +466,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             contexto:
               'Cada setor funcionando de um jeito, agenda travando na ausência da liderança e decisões básicas voltando sempre para a mesma pessoa.',
             desafio:
-              'Automação não corrige processo ruim — automatizar sem critério só acelera a bagunça existente.',
+              'Automação não corrige processo ruim. Automatizar sem critério só acelera a bagunça existente.',
             direcionamento:
               'Mapear onde a operação travava, definir responsabilidades objetivas e simplificar handoffs entre atendimento e execução.',
             solucao:
@@ -487,7 +487,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             'Integração entre diagnóstico operacional, direção criativa e execução técnica sob medida para consolidar posicionamento e entrega.',
           decisionDetails: {
             contexto:
-              'Negócios que contrataram fornecedores isolados — um para site, outro para tráfego, outro para sistema — sem unidade estratégica.',
+              'Negócios que contrataram fornecedores isolados (um para site, outro para tráfego, outro para sistema) sem unidade estratégica.',
             desafio:
               'Evitar ferramentas desconectadas e garantir que tecnologia, processo e comunicação respondam ao mesmo objetivo.',
             direcionamento:
@@ -625,7 +625,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tag: 'Execução e Tecnologia · Lumo',
           title: 'Lumo: tecnologia só entra quando faz sentido para a estratégia',
           excerpt:
-            'Na Lumo, sites, CRM e automações são implementados depois do diagnóstico do gargalo e da organização do processo — nunca antes.',
+            'Na Lumo, sites, CRM e automações são implementados depois do diagnóstico do gargalo e da organização do processo, nunca antes.',
           image: '/src/assets/images/blog_editorial_1_1795526753222.jpg',
           featuredOnHome: true,
           sections: [
@@ -656,7 +656,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             {
               heading: 'Quem é óbvio não disputa preço',
               paragraphs: [
-                'O cliente tem 50 opções e não escolhe o melhor — escolhe o óbvio. Quando a presença digital não comunica valor com clareza, até empresas excelentes ficam reféns de comparação.',
+                'O cliente tem 50 opções e não escolhe o melhor, escolhe o óbvio. Quando a presença digital não comunica valor com clareza, até empresas excelentes ficam reféns de comparação.',
                 'Na Krios Creative, alinhamos identidade visual, discurso e experiência digital à operação organizada para eliminar ruído e fortalecer a percepção de valor.',
               ],
             },
@@ -709,7 +709,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       socialEmailLabel: 'E-mail',
       formTitle: 'Sua empresa está sendo escolhida ou apenas tentando convencer?',
       formSubtitle:
-        'Enquanto você disputa atenção e preço, pode existir algo na operação impedindo o negócio de ocupar o lugar que poderia ocupar. Talvez não falte demanda — falte organização, clareza e um processo que acompanhe as oportunidades que já chegam.',
+        'Enquanto você disputa atenção e preço, pode existir algo na operação impedindo o negócio de ocupar o lugar que poderia ocupar. Talvez não falte demanda, falte organização, clareza e um processo que acompanhe as oportunidades que já chegam.',
       formClosing:
         'Você não precisa descobrir tudo sozinho. Vamos identificar o que está travando e o que precisa mudar. Quem é óbvio não precisa convencer.',
       nameLabel: 'Nome',
@@ -747,7 +747,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       signatureTitle: 'Escolha Óbvia',
       signatureSubtitle:
         'Estratégia, organização e posicionamento para empresas que querem ser escolhidas.',
-      copyright: '© 2026 — Todos os direitos reservados.',
+      copyright: '© 2026 Todos os direitos reservados.',
     },
   },
   en: {
@@ -838,7 +838,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       subcopy:
         'Whoever is obvious does not have to convince all the time. They do not compete on price. They are not trapped in endless comparisons.',
       subcopySecondary:
-        'The Obvious Choice is the method that makes your business perceived and chosen naturally — because operations work and your presence communicates value clearly.',
+        'The Obvious Choice is the method that makes your business perceived and chosen naturally, because operations work and your presence communicates value clearly.',
       approachKicker: 'The Method',
       approachTitle: 'Before being chosen, your business has to work the way it should.',
       approachSubtitle: 'The method unfolds in three stages:',
@@ -853,7 +853,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             'Who actually makes decisions?',
             'What already exists that is not being used properly?',
           ],
-          result: 'Outcome: clarity on the core bottleneck — before touching any tool.',
+          result: 'Outcome: clarity on the core bottleneck, before touching any tool.',
         },
         {
           number: '02',
@@ -1000,7 +1000,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             contexto:
               'Every department working differently, scheduling stalling without leadership present, and routine calls bouncing back to one person.',
             desafio:
-              'Automation does not fix a bad process — automating without structure only accelerates existing chaos.',
+              'Automation does not fix a bad process. Automating without structure only accelerates existing chaos.',
             direcionamento:
               'Identify where operations stalled, establish clear ownership, and simplify handoffs between front desk and delivery.',
             solucao:
@@ -1021,7 +1021,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
             'Connecting bottleneck diagnosis, creative direction, and custom engineering under one cohesive execution.',
           decisionDetails: {
             contexto:
-              'Companies hiring disconnected vendors — one for web, another for ads, another for software — without strategic alignment.',
+              'Companies hiring disconnected vendors (one for web, another for ads, another for software) without strategic alignment.',
             desafio:
               'Eliminating fragmented tools and ensuring processes, messaging, and technology serve the exact same objective.',
             direcionamento:
@@ -1159,7 +1159,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           tag: 'Execution & Technology · Lumo',
           title: 'Lumo: technology only enters when it serves the strategy',
           excerpt:
-            'At Lumo, websites, CRMs, and automations are built after diagnosing bottlenecks and organizing workflows — never the other way around.',
+            'At Lumo, websites, CRMs, and automations are built after diagnosing bottlenecks and organizing workflows, never the other way around.',
           image: '/src/assets/images/blog_editorial_1_1795526753222.jpg',
           featuredOnHome: true,
           sections: [
@@ -1243,7 +1243,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       socialEmailLabel: 'Email',
       formTitle: 'Is your business being chosen or just trying to convince?',
       formSubtitle:
-        'While you compete for attention and price, something inside the operation may be keeping your business from taking its rightful place. You might not lack demand — you may lack structure, clarity, and a process that follows through on incoming leads.',
+        'While you compete for attention and price, something inside the operation may be keeping your business from taking its rightful place. You might not lack demand. You may lack structure, clarity, and a process that follows through on incoming leads.',
       formClosing:
         'You do not have to figure it all out alone. Let us pinpoint what is holding things back and what needs to change. Whoever is obvious never has to convince.',
       nameLabel: 'Name',
@@ -1281,7 +1281,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       signatureTitle: 'Obvious Choice',
       signatureSubtitle:
         'Strategy, operational structure, and positioning for companies that want to be chosen.',
-      copyright: '© 2026 — All rights reserved.',
+      copyright: '© 2026 All rights reserved.',
     },
   },
 };

@@ -236,7 +236,7 @@ export const PROJECTS: ProjectItem[] = [
       desafio:
         'Evitar a desconexão comum entre quem planeja a estratégia, quem desenha a interface e quem desenvolve o sistema final.',
       direcionamento:
-        'Atuar como ponte entre a realidade da empresa e a execução técnica — conduzindo projetos na Lumo com visão técnica e na Krios Creative com direção criativa e posicionamento.',
+        'Atuar como ponte entre a realidade da empresa e a execução técnica, conduzindo projetos na Lumo com visão técnica e na Krios Creative com direção criativa e posicionamento.',
       solucao:
         'Coordenação de ponta a ponta: levantamento de requisitos reais, arquitetura da solução, alinhamento visual e entrega estruturada.',
       impacto:

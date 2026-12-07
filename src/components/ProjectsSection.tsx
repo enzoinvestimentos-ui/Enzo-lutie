@@ -42,7 +42,7 @@ export function ProjectCard({
       <div className="card-media-frame relative aspect-[1160/800] w-full overflow-hidden rounded-xl border border-[#252525] bg-[#151515] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7]">
         <SafeImage
           src={project.image}
-          alt={`${project.title} — ${project.subtitle}`}
+          alt={`${project.title}, ${project.subtitle}`}
           fallbackTitle={project.title}
           entranceDelay={index * 0.05}
           className="card-media-img h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
