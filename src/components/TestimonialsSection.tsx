@@ -177,11 +177,11 @@ function PerspectiveCard({
     };
   }, [flipped, prefersReducedMotion, isCompactMotion, rotateY]);
 
-  // Adaptação 3D sutil quando não controlado pelo trilho mobile
+  // Adaptação 3D sutil ao entrar em foco no trilho mobile ou na viewport
   useEffect(() => {
+    const shouldGlimpse = mobileControlled ? isMobileFocused : scrollGlimpse;
     if (
-      mobileControlled ||
-      !scrollGlimpse ||
+      !shouldGlimpse ||
       isFinePointer ||
       prefersReducedMotion ||
       hasInteractedRef.current ||
@@ -191,8 +191,8 @@ function PerspectiveCard({
     }
 
     setIsFlipping(true);
-    const controls = animate(rotateY, [0, 15, 0], {
-      duration: 1.05,
+    const controls = animate(rotateY, [0, 12, 0], {
+      duration: 0.9,
       ease: CARD_FLIP_EASE,
       onComplete: () => setIsFlipping(false),
       onStop: () => setIsFlipping(false),
@@ -202,7 +202,7 @@ function PerspectiveCard({
     return () => {
       controls.stop();
     };
-  }, [mobileControlled, scrollGlimpse, isFinePointer, prefersReducedMotion, flipped, rotateY]);
+  }, [mobileControlled, isMobileFocused, scrollGlimpse, isFinePointer, prefersReducedMotion, flipped, rotateY]);
 
   const handleMouseEnter = () => {
     if (!isFinePointer) return;
@@ -244,8 +244,10 @@ function PerspectiveCard({
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`group/card perspective-1200 h-[332px] sm:h-[364px] w-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        mobileControlled && !isMobileFocused ? 'opacity-60 scale-[0.94]' : 'opacity-100 scale-100'
+      className={`group/card perspective-1200 h-[372px] sm:h-[364px] w-full transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        mobileControlled && !isMobileFocused
+          ? 'opacity-60 scale-[0.94] blur-[1px]'
+          : 'opacity-100 scale-100 blur-none'
       }`}
     >
       <motion.div
@@ -363,7 +365,7 @@ export function TestimonialsSection() {
     const measure = () => {
       const w = stageEl.clientWidth;
       if (!w) return;
-      const cardW = Math.min(Math.round(w * 0.8), 300);
+      const cardW = Math.min(Math.round(w * 0.84), 320);
       const padX = Math.max(16, Math.round((w - cardW) * 0.5));
       setStageDims({ cardW, padX });
     };
@@ -433,7 +435,7 @@ export function TestimonialsSection() {
           </div>
         ) : (
           <div ref={mobileRunwayRef} className="relative h-[245vh] sm:hidden">
-            <div className="sticky top-[98px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-hidden py-4">
+            <div className="sticky top-[96px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-x-clip py-4">
               <div className="mb-4 flex max-w-[680px] flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
@@ -451,7 +453,7 @@ export function TestimonialsSection() {
                 </p>
               </div>
 
-              <div ref={mobileStageRef} className="-mx-6 overflow-hidden py-1">
+              <div ref={mobileStageRef} className="-mx-6 overflow-x-clip py-2">
                 <motion.div
                   style={{
                     x: mobileTrackX,

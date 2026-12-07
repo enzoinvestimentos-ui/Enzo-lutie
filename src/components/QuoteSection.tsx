@@ -60,11 +60,11 @@ function ApproachStepCard({
       ref={ref}
       onMouseMove={handleSpotlightMove}
       onMouseLeave={handleSpotlightLeave}
-      className={`card-interactive group flex h-full min-w-0 flex-col justify-between gap-5 rounded-2xl border p-6 transition-[background-color,border-color,transform,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-[#252525] md:bg-[#121212] md:hover:-translate-y-0.5 md:hover:border-[#e2dfd7] md:hover:bg-[#f1efe9] ${
+      className={`card-interactive group flex h-full min-w-0 flex-col justify-between gap-5 rounded-2xl border p-6 transition-[background-color,border-color,transform,opacity,filter,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-[#252525] md:bg-[#121212] md:hover:-translate-y-0.5 md:hover:border-[#e2dfd7] md:hover:bg-[#f1efe9] ${
         mobileControlled
           ? isFocusedStyle
-            ? 'border-[#e2dfd7] bg-[#f1efe9] shadow-[0_24px_48px_-22px_rgba(0,0,0,0.85)]'
-            : 'border-[#252525] bg-[#121212] opacity-55 scale-[0.95]'
+            ? 'border-[#e2dfd7] bg-[#f1efe9] opacity-100 scale-100 blur-none shadow-[0_24px_48px_-22px_rgba(0,0,0,0.85)]'
+            : 'border-[#252525] bg-[#121212] opacity-55 scale-[0.95] blur-[1px]'
           : 'border-[#252525] bg-[#121212]'
       }`}
     >
@@ -343,7 +343,7 @@ export function QuoteSection() {
           </div>
         ) : (
           <div ref={mobileRunwayRef} className="relative h-[225vh] md:hidden">
-            <div className="sticky top-[98px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-hidden py-4">
+            <div className="sticky top-[96px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-x-clip py-4">
               <div className="mb-4 flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
@@ -415,7 +415,7 @@ export function QuoteSection() {
               </div>
 
               {/* Faixa horizontal conduzida exclusivamente por transform (nunca bloqueia toque vertical) */}
-              <div ref={mobileStageRef} className="-mx-6 overflow-hidden py-1">
+              <div ref={mobileStageRef} className="-mx-6 overflow-x-clip py-2">
                 <motion.div
                   style={{
                     x: mobileTrackX,

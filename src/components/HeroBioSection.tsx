@@ -41,6 +41,12 @@ const PORTRAIT_FLIP_SPRING = {
   mass: 0.9,
 } as const;
 
+const MOBILE_PORTRAIT_SPIN_SPRING = {
+  stiffness: 145,
+  damping: 24,
+  mass: 0.55,
+} as const;
+
 function MobileFlipPortrait() {
   const { t } = useLanguage();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -49,11 +55,11 @@ function MobileFlipPortrait() {
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ['center 0.62', 'end 0.1'],
+    offset: ['start 0.92', 'end 0.28'],
   });
 
-  const scrollRotateYRaw = useTransform(scrollYProgress, [0, 1], [0, 180]);
-  const scrollRotateY = useSpring(scrollRotateYRaw, PORTRAIT_SCROLL_SPRING);
+  const scrollRotateYRaw = useTransform(scrollYProgress, [0, 1], [0, 360]);
+  const scrollRotateY = useSpring(scrollRotateYRaw, MOBILE_PORTRAIT_SPIN_SPRING);
   const manualTarget = useMotionValue(0);
   const manualAngle = useSpring(manualTarget, PORTRAIT_FLIP_SPRING);
 
@@ -62,16 +68,30 @@ function MobileFlipPortrait() {
   }, [manualFlipped, manualTarget]);
 
   const rotateY = useTransform([scrollRotateY, manualAngle], ([s, m]) => (s as number) + (m as number));
+  const auraOpacity = useTransform(scrollRotateY, [0, 90, 180, 270, 360], [0.28, 0.62, 0.95, 0.62, 0.3]);
 
   return (
     <motion.div
       ref={cardRef}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.72, ease: EDITORIAL_EASE }}
-      className="perspective-1200 w-[230px] sm:w-[270px]"
+      transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+      className="relative perspective-1200 w-[230px] sm:w-[270px]"
     >
+      <motion.div
+        aria-hidden="true"
+        style={prefersReducedMotion ? { opacity: 0.35 } : { opacity: auraOpacity }}
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-full md:hidden"
+      >
+        <div
+          className="h-full w-full rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(158, 27, 30, 0.2) 0%, rgba(8, 8, 8, 0) 70%)',
+          }}
+        />
+      </motion.div>
       <motion.button
         type="button"
         onClick={() => setManualFlipped((prev) => !prev)}
@@ -128,52 +148,37 @@ function MobileDiagnosticRow({
   description,
   delay,
   delayMs,
-  isSelected,
-  onMobileSelect,
 }: {
   indexLabel: string;
   title: string;
   description: string;
   delay: number;
   delayMs: number;
-  isSelected: boolean;
-  onMobileSelect: () => void;
 }) {
   const { ref } = useMobileScrollActive<HTMLDivElement>({
     mode: 'once',
     delayMs,
+    rootMargin: '-10% 0px -18% 0px',
+    threshold: 0.25,
   });
 
   return (
     <div
       ref={ref}
-      onClick={onMobileSelect}
       onMouseMove={handleSpotlightMove}
       onMouseLeave={handleSpotlightLeave}
-      className={`mobile-diagnostic-row desktop-spotlight-surface group/diag transition-[background-color,border-color,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:cursor-pointer max-md:border-b max-md:py-3.5 max-md:active:opacity-80 md:-mx-4 md:rounded-xl md:border md:border-transparent md:px-4 md:py-4 md:hover:-translate-y-0.5 md:hover:border-[#362021] md:hover:bg-[#141111]/90 ${
-        isSelected
-          ? 'max-md:border-[#9e1b1e]/55'
-          : 'max-md:border-[#202020]'
-      }`}
+      className="mobile-diagnostic-row desktop-spotlight-surface group/diag w-full min-w-0 transition-[background-color,border-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:rounded-xl max-md:border max-md:border-[#242424] max-md:bg-[#111111] max-md:px-4 max-md:py-4 md:-mx-4 md:w-auto md:rounded-xl md:border md:border-transparent md:px-4 md:py-4 md:hover:-translate-y-0.5 md:hover:border-[#362021] md:hover:bg-[#141111]/90"
     >
-      <Reveal delay={delay} blur={0} y={8} className="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
-        <div className="flex items-center gap-2.5 sm:w-[152px] sm:shrink-0">
-          <span
-            className={`text-[12px] font-semibold tabular-nums md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/diag:text-[#9e1b1e] ${
-              isSelected ? 'max-md:text-[#9e1b1e]' : 'text-[#8e8e8e]'
-            }`}
-          >
+      <Reveal delay={delay} blur={2.8} y={8} className="relative z-10 flex w-full min-w-0 flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+        <div className="flex min-w-0 items-baseline gap-2.5 sm:w-[152px] sm:shrink-0">
+          <span className="mobile-diagnostic-index shrink-0 text-[12px] font-semibold tabular-nums text-[#8e8e8e] transition-colors duration-300 md:text-[#6e6e6e] md:group-hover/diag:text-[#9e1b1e]">
             {indexLabel}
           </span>
-          <span className="text-[14.5px] font-semibold text-[#f2f2f2] md:transition-transform md:duration-300 md:group-hover/diag:translate-x-0.5">
+          <span className="mobile-diagnostic-title min-w-0 break-words text-[15px] sm:text-[14.5px] font-semibold text-[#f2f2f2] transition-colors duration-300 md:group-hover/diag:translate-x-0.5">
             {title}
           </span>
         </div>
-        <span
-          className={`text-[15px] leading-[1.5] md:text-[#b0b0b0] md:transition-colors md:duration-300 md:group-hover/diag:text-[#e5e5e5] ${
-            isSelected ? 'max-md:text-[#f2f2f2]' : 'text-[#b0b0b0]'
-          }`}
-        >
+        <span className="mobile-diagnostic-desc min-w-0 break-words text-[15px] leading-[1.52] text-[#c2c2c2] transition-colors duration-300 md:text-[#b0b0b0] md:group-hover/diag:text-[#e5e5e5]">
           {description}
         </span>
       </Reveal>
@@ -350,7 +355,6 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
   }
   const headlineWords = t.hero.headline.split(' ');
   const [canHoverTilt, setCanHoverTilt] = useState(false);
-  const [selectedDiagIdx, setSelectedDiagIdx] = useState<number | null>(0);
   const { ref: exploreBtnRef } = useMobileScrollActive<HTMLButtonElement>({
     mode: 'pulse',
     delayMs: 320,
@@ -415,7 +419,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
       >
         <div className="my-auto grid w-full grid-cols-1 items-center gap-8 py-3 md:gap-10 md:py-5 lg:grid-cols-12">
           {/* Coluna Esquerda: Hierarquia clara em camadas (Kicker -> H1 -> Contexto escaneável -> Tese -> CTA) */}
-          <div className="lg:col-span-7 flex flex-col items-start gap-4 md:gap-5">
+          <div className="lg:col-span-7 flex w-full min-w-0 flex-col items-start gap-4 md:gap-5">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -522,14 +526,6 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
 
             {/* Retrato Mobile / Tablet único com giro 3D no scroll e toque */}
             <div className="relative mt-4 self-center lg:hidden">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 -z-10 rounded-full opacity-80 md:hidden"
-                style={{
-                  background:
-                    'radial-gradient(circle at center, rgba(158, 27, 30, 0.16) 0%, rgba(8, 8, 8, 0) 70%)',
-                }}
-              />
               <MobileFlipPortrait />
             </div>
           </div>
@@ -570,7 +566,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
             <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
 
             {/* Coluna Direita: Leitura por camadas com escaneabilidade dos sinais de gargalo */}
-            <div className="lg:col-span-6 flex flex-col items-start gap-5 md:gap-6 max-w-[560px]">
+            <div className="lg:col-span-6 flex w-full min-w-0 flex-col items-start gap-5 md:gap-6 max-w-[560px]">
               <Reveal className="flex flex-col gap-3">
                 <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
                   {t.diagnosis.kicker}
@@ -580,7 +576,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                 </h2>
               </Reveal>
 
-              <div className="flex w-full flex-col gap-4">
+              <div className="flex w-full min-w-0 flex-col gap-4">
                 <ul className="flex flex-col divide-y divide-[#1a1a1a] border-y border-[#1a1a1a] text-[15px] md:text-[16px] leading-[1.5] tracking-[-0.012em]">
                   {diagnosisIntroSentences.map((sentence, idx) => {
                     const isLast = idx === diagnosisIntroSentences.length - 1;
@@ -591,7 +587,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.25 }}
                         transition={{ duration: 0.48, delay: idx * 0.04, ease: EDITORIAL_EASE }}
-                        className={`flex items-baseline gap-2.5 py-2.5 md:py-2 ${
+                        className={`flex min-w-0 items-baseline gap-2.5 py-2.5 md:py-2 ${
                           isLast ? 'font-medium text-[#f2f2f2]' : 'text-[#b8b8b8] md:text-[#b0b0b0]'
                         }`}
                       >
@@ -601,13 +597,13 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                         >
                           0{idx + 1}
                         </span>
-                        <span>{sentence}</span>
+                        <span className="min-w-0 break-words">{sentence}</span>
                       </motion.li>
                     );
                   })}
                 </ul>
 
-                <Reveal delay={0.06} blur={0} y={10} className="flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em]">
+                <Reveal delay={0.06} blur={2.4} y={10} className="flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em]">
                   <p className="text-[#b0b0b0] md:text-[#a4a4a4]">{temptationLead}</p>
                   {temptationQuestion && (
                     <p className="font-medium text-[#f2f2f2]">{temptationQuestion}</p>
@@ -615,8 +611,8 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                 </Reveal>
               </div>
 
-              {/* Chunking visual dos 3 contrastes centrais: ledger limpo no mobile e spotlight no desktop */}
-              <div className="w-full flex flex-col max-md:border-t max-md:border-[#202020] md:gap-1.5">
+              {/* Chunking visual dos 3 contrastes centrais: revelação sequencial automática no scroll mobile */}
+              <div className="w-full min-w-0 flex flex-col gap-3 md:gap-1.5">
                 {t.diagnosis.rows.map((row, rowIdx) => (
                   <MobileDiagnosticRow
                     key={row.indexLabel}
@@ -624,16 +620,12 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                     title={row.title}
                     description={row.description}
                     delay={0.05 + rowIdx * 0.05}
-                    delayMs={40 + rowIdx * 80}
-                    isSelected={selectedDiagIdx === rowIdx}
-                    onMobileSelect={() =>
-                      setSelectedDiagIdx((prev) => (prev === rowIdx ? null : rowIdx))
-                    }
+                    delayMs={60 + rowIdx * 90}
                   />
                 ))}
               </div>
 
-              <Reveal delay={0.1} blur={0} y={10} className="w-full">
+              <Reveal delay={0.1} blur={2.4} y={10} className="w-full">
                 <p className="text-[15.5px] md:text-[16.5px] leading-[1.55] tracking-[-0.015em] text-[#e0e0e0] max-md:pt-1 md:rounded-xl md:border md:border-[#242424] md:bg-[#121212]/80 md:p-5 md:transition-colors md:duration-500 md:hover:border-[#3c2324] md:hover:bg-[#151212]">
                   {t.diagnosis.closing}
                 </p>

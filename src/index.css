@@ -463,8 +463,21 @@ html[data-intro-complete='true'] .hero-title-word--animate {
   }
 
   .mobile-diagnostic-row[data-scroll-active="true"] {
-    border-color: #352122;
-    background-color: #141111;
+    border-color: #6e2426;
+    background-color: #161212;
+    box-shadow: 0 16px 36px -22px rgba(158, 27, 30, 0.38);
+  }
+
+  .mobile-diagnostic-row[data-scroll-active="true"] .mobile-diagnostic-title {
+    color: #ffffff;
+  }
+
+  .mobile-diagnostic-row[data-scroll-active="true"] .mobile-diagnostic-desc {
+    color: #f2f2f2;
+  }
+
+  .mobile-diagnostic-row[data-scroll-active="true"] .mobile-diagnostic-index {
+    color: #9e1b1e;
   }
 
   .mobile-diagnostic-row[data-scroll-active="true"] .mobile-diagnostic-dot {

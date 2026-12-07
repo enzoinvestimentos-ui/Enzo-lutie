@@ -8,6 +8,52 @@ import { handleSpotlightLeave, handleSpotlightMove } from '../utils/cursorSpotli
 import { useLanguage } from '../i18n/LanguageContext';
 import { INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_CONTACT_URL } from '../data/portfolioData';
 
+function ScenarioLedgerItem({
+  scenario,
+  idx,
+  isSmallMobile,
+}: {
+  scenario: string;
+  idx: number;
+  isSmallMobile: boolean;
+}) {
+  const { ref, isActive } = useMobileScrollActive<HTMLLIElement>({
+    mode: 'once',
+    delayMs: 50 + idx * 80,
+    rootMargin: '-10% 0px -18% 0px',
+    threshold: 0.25,
+    disabled: !isSmallMobile,
+  });
+
+  return (
+    <li
+      ref={ref}
+      onMouseMove={handleSpotlightMove}
+      onMouseLeave={handleSpotlightLeave}
+      className={`group/item desktop-spotlight-surface h-full w-full min-w-0 transition-colors duration-400 max-sm:border-b max-sm:px-0 max-sm:py-3 max-sm:first:border-t max-sm:first:border-t-[#1e1e1e] sm:rounded-xl sm:border sm:border-[#222222] sm:bg-[#111111] sm:p-3.5 md:p-4 sm:transition-[transform,border-color,background-color] md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212] ${
+        isActive ? 'max-sm:border-[#6e2426]' : 'max-sm:border-[#1e1e1e]'
+      }`}
+    >
+      <Reveal
+        delay={0.06 + idx * 0.04}
+        blur={2.4}
+        className="relative z-10 flex min-w-0 max-sm:flex-row max-sm:items-baseline max-sm:gap-3 sm:flex-col sm:gap-1.5"
+      >
+        <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
+          0{idx + 1}
+        </span>
+        <span
+          className={`min-w-0 break-words transition-colors duration-400 md:group-hover/item:text-[#f2f2f2] ${
+            isActive ? 'max-sm:text-[#ffffff]' : 'max-sm:text-[#c8c8c8]'
+          }`}
+        >
+          {scenario}
+        </span>
+      </Reveal>
+    </li>
+  );
+}
+
 export function ContactSection() {
   const { t } = useLanguage();
   const [name, setName] = useState('');
@@ -18,14 +64,23 @@ export function ContactSection() {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
-  const [selectedScenarioIdx, setSelectedScenarioIdx] = useState<number | null>(null);
+  const [isSmallMobile, setIsSmallMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const smMq = window.matchMedia('(max-width: 639px)');
     const update = () => setIsFinePointer(mq.matches);
+    const updateSm = () => setIsSmallMobile(smMq.matches);
     update();
+    updateSm();
     mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
+    smMq.addEventListener('change', updateSm);
+    return () => {
+      mq.removeEventListener('change', update);
+      smMq.removeEventListener('change', updateSm);
+    };
   }, []);
 
   const { ref: socialRowRef } = useMobileScrollActive<HTMLDivElement>({
@@ -118,39 +173,16 @@ export function ContactSection() {
                 </p>
               </Reveal>
 
-              {/* Chunking dos cenários de conversa: lista aberta com fio divisor no mobile (<640px) e grid 2x2 no sm+ */}
-              <ul className="grid max-w-[540px] grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-2.5 md:gap-3 text-[14.5px] leading-[1.48] text-[#dcdcdc]">
-                {t.contact.scenarios.map((scenario, idx) => {
-                  const isScenarioSelected = selectedScenarioIdx === idx;
-                  return (
-                    <li
-                      key={idx}
-                      onClick={() =>
-                        setSelectedScenarioIdx((prev) => (prev === idx ? null : idx))
-                      }
-                      onMouseMove={handleSpotlightMove}
-                      onMouseLeave={handleSpotlightLeave}
-                      className={`group/item desktop-spotlight-surface h-full min-w-0 transition-colors duration-300 max-sm:border-b max-sm:px-0 max-sm:py-3 max-sm:first:border-t max-sm:first:border-t-[#1e1e1e] sm:rounded-xl sm:border sm:border-[#222222] sm:bg-[#111111] sm:p-3.5 md:p-4 sm:transition-[transform,border-color,background-color] md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212] ${
-                        isScenarioSelected
-                          ? 'max-sm:border-[#6e2426]'
-                          : 'max-sm:border-[#1e1e1e]'
-                      }`}
-                    >
-                      <Reveal delay={0.06 + idx * 0.04} blur={0} className="relative z-10 flex min-w-0 max-sm:flex-row max-sm:items-baseline max-sm:gap-3 sm:flex-col sm:gap-1.5">
-                        <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
-                          0{idx + 1}
-                        </span>
-                        <span
-                          className={`min-w-0 break-words md:transition-colors md:duration-300 md:group-hover/item:text-[#f2f2f2] ${
-                            isScenarioSelected ? 'max-sm:text-[#ffffff]' : ''
-                          }`}
-                        >
-                          {scenario}
-                        </span>
-                      </Reveal>
-                    </li>
-                  );
-                })}
+              {/* Chunking dos cenários de conversa: lista aberta com revelação no scroll no mobile (<640px) e grid 2x2 no sm+ */}
+              <ul className="grid w-full max-w-[540px] grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-2.5 md:gap-3 text-[14.5px] leading-[1.48] text-[#dcdcdc]">
+                {t.contact.scenarios.map((scenario, idx) => (
+                  <ScenarioLedgerItem
+                    key={scenario}
+                    scenario={scenario}
+                    idx={idx}
+                    isSmallMobile={isSmallMobile}
+                  />
+                ))}
               </ul>
 
               <Reveal delay={0.14} blur={0}>

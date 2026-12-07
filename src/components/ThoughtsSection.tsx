@@ -101,7 +101,7 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
     <section className="relative w-full max-md:border-y max-md:border-[#1c1c1c] max-md:bg-[#0c0b0b] md:border-y md:border-[#1c1c1c] md:bg-[#0c0b0b] md:bg-[radial-gradient(ellipse_55%_48%_at_80%_20%,rgba(158,27,30,0.075)_0%,rgba(12,11,11,0)_74%)]">
       <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
         <div className="mb-8 md:mb-12 grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <Reveal blur={0} className="lg:col-span-5 flex flex-col gap-3">
+          <Reveal blur={2.4} className="lg:col-span-5 flex flex-col gap-3">
             <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.thoughts.kicker}
             </span>
@@ -109,12 +109,12 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
           </Reveal>
 
           <div className="lg:col-span-7 flex max-w-[60ch] flex-col gap-2.5 md:gap-3 tracking-[-0.015em]">
-            <Reveal delay={0.05} blur={0}>
+            <Reveal delay={0.05} blur={2.4}>
               <p className="text-[17px] md:text-[19.5px] font-medium leading-[1.45] text-[#f2f2f2]">
                 {t.thoughts.leadPrimary}
               </p>
             </Reveal>
-            <Reveal delay={0.1} blur={0}>
+            <Reveal delay={0.1} blur={2.4}>
               <p className="text-[15px] md:text-[17px] leading-[1.56] text-[#b0b0b0]">
                 {t.thoughts.leadSecondary}
               </p>
@@ -126,7 +126,7 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
           {/* Mobile: stack vertical fotográfico limpo sem bloqueio horizontal; Desktop: 2 colunas dentro do grid */}
           <div className="flex flex-col gap-4 md:contents">
             {featuredItems.map((article, idx) => (
-              <Reveal key={article.slug} delay={idx * 0.06} blur={0} className="min-w-0">
+              <Reveal key={article.slug} delay={idx * 0.06} blur={2.4} className="min-w-0">
                 <ArticleCard article={article} onSelect={onSelectArticle} index={idx} />
               </Reveal>
             ))}
@@ -135,7 +135,7 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
           {/* Mobile: Síntese tipográfica aberta sem card pesado */}
           <Reveal
             delay={0.1}
-            blur={0}
+            blur={2.4}
             className="md:hidden flex flex-col gap-3.5 border-t border-[#222222] pt-6"
           >
             <span className="text-[12.5px] font-medium tracking-[0.02em] text-[#9e1b1e]">
