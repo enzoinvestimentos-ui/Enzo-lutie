@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -30,10 +31,21 @@ function Word({
   );
 }
 
-function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }) {
+function ApproachStepCard({
+  step,
+  index,
+  mobileControlled = false,
+  isMobileFocused = false,
+}: {
+  step: ApproachStep;
+  index: number;
+  mobileControlled?: boolean;
+  isMobileFocused?: boolean;
+}) {
   const { ref } = useMobileScrollActive<HTMLDivElement>({
     mode: 'once',
     delayMs: index * 80,
+    disabled: mobileControlled,
   });
 
   const colonIdx = step.result ? step.result.indexOf(':') : -1;
@@ -41,16 +53,28 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
   const resultBody =
     colonIdx > 0 && step.result ? step.result.slice(colonIdx + 1).trimStart() : step.result;
 
+  const isFocusedStyle = mobileControlled && isMobileFocused;
+
   return (
     <div
       ref={ref}
       onMouseMove={handleSpotlightMove}
       onMouseLeave={handleSpotlightLeave}
-      className="card-interactive group flex h-full min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#252525] bg-[#121212] p-6 transition-[background-color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#e2dfd7] hover:bg-[#f1efe9]"
+      className={`card-interactive group flex h-full min-w-0 flex-col justify-between gap-5 rounded-2xl border p-6 transition-[background-color,border-color,transform,opacity,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-[#252525] md:bg-[#121212] md:hover:-translate-y-0.5 md:hover:border-[#e2dfd7] md:hover:bg-[#f1efe9] ${
+        mobileControlled
+          ? isFocusedStyle
+            ? 'border-[#e2dfd7] bg-[#f1efe9] shadow-[0_24px_48px_-22px_rgba(0,0,0,0.85)]'
+            : 'border-[#252525] bg-[#121212] opacity-55 scale-[0.95]'
+          : 'border-[#252525] bg-[#121212]'
+      }`}
     >
       <div className="card-hover-content relative z-10 flex h-full flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <span className="card-step-num text-[13px] font-semibold tabular-nums text-[#949494] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#9e1b1e]">
+          <span
+            className={`card-step-num text-[13px] font-semibold tabular-nums transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#949494] md:group-hover:translate-x-0.5 md:group-hover:text-[#9e1b1e] ${
+              isFocusedStyle ? 'text-[#9e1b1e]' : 'text-[#949494]'
+            }`}
+          >
             {step.number}.
           </span>
           <span
@@ -60,14 +84,28 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
         </div>
 
         <div className="flex flex-1 flex-col gap-3">
-          <h4 className="card-ink-title text-[20px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#111111]">
+          <h4
+            className={`card-ink-title text-[20px] font-semibold leading-[1.24] tracking-[-0.02em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#f2f2f2] md:group-hover:text-[#111111] ${
+              isFocusedStyle ? 'text-[#111111]' : 'text-[#f2f2f2]'
+            }`}
+          >
             {step.title}
           </h4>
-          <p className="card-ink-body text-[15px] leading-[1.58] tracking-[-0.014em] text-[#b0b0b0] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
+          <p
+            className={`card-ink-body text-[15px] leading-[1.58] tracking-[-0.014em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#b0b0b0] md:group-hover:text-[#2a2a28] ${
+              isFocusedStyle ? 'text-[#222220]' : 'text-[#b0b0b0]'
+            }`}
+          >
             {step.description}
           </p>
           {step.questions && step.questions.length > 0 && (
-            <ul className="card-divider card-ink-list mt-0.5 flex flex-col gap-1.5 border-t border-[#222222] pt-3 text-[13.5px] leading-[1.45] text-[#dcdcdc] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#2a2a28]">
+            <ul
+              className={`card-divider card-ink-list mt-0.5 flex flex-col gap-1.5 border-t pt-3 text-[13.5px] leading-[1.45] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-[#222222] md:text-[#dcdcdc] md:group-hover:border-[#d5d1c7] md:group-hover:text-[#2a2a28] ${
+                isFocusedStyle
+                  ? 'border-[#d5d1c7] text-[#222220]'
+                  : 'border-[#222222] text-[#dcdcdc]'
+              }`}
+            >
               {step.questions.map((q) => (
                 <li key={q} className="flex items-baseline gap-2">
                   <span
@@ -84,9 +122,19 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
         </div>
 
         {step.result && (
-          <p className="card-divider card-ink-result mt-auto border-t border-[#222222] pt-3.5 text-[14px] leading-[1.5] tracking-[-0.01em] text-[#cfcfcf] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#222220]">
+          <p
+            className={`card-divider card-ink-result mt-auto border-t pt-3.5 text-[14px] leading-[1.5] tracking-[-0.01em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:border-[#222222] md:text-[#cfcfcf] md:group-hover:border-[#d5d1c7] md:group-hover:text-[#222220] ${
+              isFocusedStyle
+                ? 'border-[#d5d1c7] text-[#222220]'
+                : 'border-[#222222] text-[#cfcfcf]'
+            }`}
+          >
             {resultLabel && (
-              <span className="card-ink-accent font-semibold text-[#f2f2f2] transition-colors duration-500 group-hover:text-[#9e1b1e]">
+              <span
+                className={`card-ink-accent font-semibold transition-colors duration-500 md:text-[#f2f2f2] md:group-hover:text-[#9e1b1e] ${
+                  isFocusedStyle ? 'text-[#9e1b1e]' : 'text-[#f2f2f2]'
+                }`}
+              >
                 {resultLabel}{' '}
               </span>
             )}
@@ -98,15 +146,19 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
   );
 }
 
+const MOBILE_METHOD_GAP = 14;
+
 export function QuoteSection() {
   const { lang, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
-  const mobileCardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const mobileRunwayRef = useRef<HTMLDivElement>(null);
+  const mobileStageRef = useRef<HTMLDivElement>(null);
   const [activeMobileStep, setActiveMobileStep] = useState(0);
+  const [stageDims, setStageDims] = useState({ cardW: 312, padX: 24 });
   const prefersReducedMotion = useReducedMotion();
   const isCompactMotion = useIsCompactMotion();
   const words = t.quote.manifesto.split(' ');
+  const stepsCount = t.quote.steps.length;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -121,36 +173,68 @@ export function QuoteSection() {
 
   const manifestoAuraOpacity = useTransform(smoothProgress, [0, 0.5, 1], [0.35, 0.85, 0.5]);
 
-  const handleTrackScroll = () => {
-    const track = mobileTrackRef.current;
-    if (!track) return;
-    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
-    let closestIdx = 0;
-    let closestDist = Infinity;
+  // Mobile sticky horizontal track controlled by vertical scroll
+  const { scrollYProgress: mobileMethodRaw } = useScroll({
+    target: mobileRunwayRef,
+    offset: ['start start', 'end end'],
+  });
 
-    mobileCardRefs.current.forEach((card, idx) => {
-      if (!card) return;
-      const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
-      const dist = Math.abs(cardCenter - trackCenter);
-      if (dist < closestDist) {
-        closestDist = dist;
-        closestIdx = idx;
-      }
-    });
+  const mobileMethodProgress = useSpring(mobileMethodRaw, {
+    stiffness: 165,
+    damping: 30,
+    mass: 0.45,
+  });
 
-    if (closestIdx !== activeMobileStep) {
-      setActiveMobileStep(closestIdx);
+  useEffect(() => {
+    const stageEl = mobileStageRef.current;
+    if (!stageEl) return;
+
+    const measure = () => {
+      const w = stageEl.clientWidth;
+      if (!w) return;
+      const cardW = Math.min(Math.round(w * 0.84), 336);
+      const padX = Math.max(16, Math.round((w - cardW) * 0.5));
+      setStageDims({ cardW, padX });
+    };
+
+    measure();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(stageEl);
     }
-  };
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  const stride = stageDims.cardW + MOBILE_METHOD_GAP;
+  const mobileTrackX = useTransform(
+    mobileMethodProgress,
+    [0.06, 0.94],
+    [0, -Math.max(0, stepsCount - 1) * stride]
+  );
+
+  useMotionValueEvent(mobileMethodProgress, 'change', (latest) => {
+    const normalized = Math.max(0, Math.min(1, (latest - 0.06) / 0.88));
+    const idx = Math.round(normalized * Math.max(0, stepsCount - 1));
+    if (idx !== activeMobileStep) {
+      setActiveMobileStep(idx);
+    }
+  });
 
   const scrollToStep = (idx: number) => {
-    setActiveMobileStep(idx);
-    const track = mobileTrackRef.current;
-    const targetCard = mobileCardRefs.current[idx];
-    if (!track || !targetCard) return;
-    const left = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
-    track.scrollTo({
-      left: Math.max(0, left),
+    const runway = mobileRunwayRef.current;
+    if (!runway) return;
+    const rect = runway.getBoundingClientRect();
+    const runwayTop = rect.top + window.scrollY;
+    const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const ratio = stepsCount > 1 ? idx / (stepsCount - 1) : 0;
+    const targetProgress = idx === 0 ? 0.04 : idx === stepsCount - 1 ? 0.96 : 0.06 + ratio * 0.88;
+    window.scrollTo({
+      top: Math.max(0, runwayTop + targetProgress * scrollable),
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   };
@@ -187,7 +271,7 @@ export function QuoteSection() {
           />
         </motion.div>
         <div className="relative flex flex-col items-start justify-center gap-6 md:gap-7 lg:sticky lg:top-0 lg:h-screen">
-          <Reveal>
+          <Reveal blur={0}>
             <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.quote.kicker}
             </span>
@@ -222,7 +306,7 @@ export function QuoteSection() {
             </div>
           )}
 
-          <Reveal delay={0.08} className="flex max-w-[660px] flex-col gap-3 border-t border-[#222222] pt-4">
+          <Reveal delay={0.08} blur={0} className="flex max-w-[660px] flex-col gap-3 border-t border-[#222222] pt-4">
             <p className="text-[17px] md:text-[20px] font-medium leading-[1.5] tracking-[-0.015em] text-[#ededed]">
               {t.quote.subcopy}
             </p>
@@ -236,113 +320,170 @@ export function QuoteSection() {
       {/* Três Etapas do Método */}
       <div id="method-section" className="mx-auto w-full max-w-[1180px] px-6 pb-16 md:pb-24">
         <HairlineRule />
-        <div className="pt-12 md:pt-16">
-          <Reveal className="mb-8 md:mb-10 flex max-w-[680px] flex-col gap-2.5">
+
+        {/* Mobile: Sequência horizontal guiada naturalmente pela rolagem vertical */}
+        {prefersReducedMotion ? (
+          <div className="pt-12 md:hidden">
+            <div className="mb-8 flex max-w-[680px] flex-col gap-2.5">
+              <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                {t.quote.approachKicker}
+              </span>
+              <h3 className="text-[24px] font-semibold leading-[1.14] tracking-[-0.022em] text-[#f2f2f2] text-balance">
+                {t.quote.approachTitle}
+              </h3>
+              <p className="text-[15.5px] leading-[1.5] text-[#b0b0b0]">
+                {t.quote.approachSubtitle}
+              </p>
+            </div>
+            <div className="flex flex-col gap-4">
+              {t.quote.steps.map((step, index) => (
+                <ApproachStepCard key={step.number} step={step} index={index} />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div ref={mobileRunwayRef} className="relative h-[225vh] md:hidden">
+            <div className="sticky top-[98px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-hidden py-4">
+              <div className="mb-4 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                    {t.quote.approachKicker}
+                  </span>
+                  <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
+                    0{activeMobileStep + 1} / 0{stepsCount}
+                  </span>
+                </div>
+                <h3 className="text-[22px] font-semibold leading-[1.16] tracking-[-0.022em] text-[#f2f2f2] text-balance">
+                  {t.quote.approachTitle}
+                </h3>
+                <p className="text-[14.5px] leading-[1.45] text-[#b0b0b0]">
+                  {t.quote.approachSubtitle}
+                </p>
+              </div>
+
+              {/* Barra interativa de estágios sincronizada com a rolagem vertical */}
+              <div className="mb-4">
+                <div className="relative flex items-center justify-between gap-2">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-4 right-5 left-5 h-px bg-[#252525]"
+                  >
+                    <div
+                      className="h-full bg-[#9e1b1e] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        width:
+                          stepsCount > 1
+                            ? `${(activeMobileStep / (stepsCount - 1)) * 100}%`
+                            : '0%',
+                      }}
+                    />
+                  </div>
+
+                  {t.quote.steps.map((step, idx) => {
+                    const isActive = idx === activeMobileStep;
+                    const isPassed = idx < activeMobileStep;
+                    return (
+                      <button
+                        key={step.number}
+                        type="button"
+                        onClick={() => scrollToStep(idx)}
+                        aria-pressed={isActive}
+                        className="relative z-10 flex min-w-0 flex-1 flex-col items-center gap-1 text-center cursor-pointer"
+                      >
+                        <span
+                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-300 ${
+                            isActive
+                              ? 'border-[#9e1b1e] bg-[#9e1b1e] text-[#ffffff] shadow-[0_0_0_4px_rgba(158,27,30,0.18)]'
+                              : isPassed
+                                ? 'border-[#5a2224] bg-[#1a1112] text-[#f2f2f2]'
+                                : 'border-[#292929] bg-[#121212] text-[#8e8e8e]'
+                          }`}
+                        >
+                          {step.number}
+                        </span>
+                        <span
+                          className={`line-clamp-1 max-w-full px-1 text-[11px] font-medium transition-colors duration-300 ${
+                            isActive ? 'text-[#f2f2f2]' : 'text-[#7e7e7e]'
+                          }`}
+                        >
+                          {step.title.split(' ').slice(0, 2).join(' ')}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Faixa horizontal conduzida exclusivamente por transform (nunca bloqueia toque vertical) */}
+              <div ref={mobileStageRef} className="-mx-6 overflow-hidden py-1">
+                <motion.div
+                  style={{
+                    x: mobileTrackX,
+                    paddingLeft: stageDims.padX,
+                    paddingRight: stageDims.padX,
+                    gap: MOBILE_METHOD_GAP,
+                  }}
+                  className="flex items-stretch will-change-transform"
+                >
+                  {t.quote.steps.map((step, index) => (
+                    <div
+                      key={step.number}
+                      style={{ width: stageDims.cardW }}
+                      className="shrink-0"
+                    >
+                      <ApproachStepCard
+                        step={step}
+                        index={index}
+                        mobileControlled
+                        isMobileFocused={index === activeMobileStep}
+                      />
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between">
+                <span className="text-[11.5px] font-medium text-[#8e8e8e]">
+                  {t.quote.mobileSwipeHint}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {t.quote.steps.map((step, idx) => (
+                    <button
+                      key={step.number}
+                      type="button"
+                      onClick={() => scrollToStep(idx)}
+                      aria-label={`${step.number} ${step.title}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activeMobileStep ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Desktop & Tablet: Grid editorial de 3 colunas preservado */}
+        <div className="hidden md:block pt-16">
+          <Reveal className="mb-10 flex max-w-[680px] flex-col gap-2.5">
             <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.quote.approachKicker}
             </span>
-            <h3 className="text-[24px] md:text-[32px] font-semibold leading-[1.14] tracking-[-0.022em] text-[#f2f2f2] text-balance">
+            <h3 className="text-[32px] font-semibold leading-[1.14] tracking-[-0.022em] text-[#f2f2f2] text-balance">
               {t.quote.approachTitle}
             </h3>
-            <p className="text-[15.5px] md:text-[17px] leading-[1.5] text-[#b0b0b0]">
+            <p className="text-[17px] leading-[1.5] text-[#b0b0b0]">
               {t.quote.approachSubtitle}
             </p>
-            <span className="text-[12px] font-medium text-[#8e8e8e] md:hidden">
-              {t.quote.mobileSwipeHint}
-            </span>
           </Reveal>
 
-          {/* Seletor interativo de estágios exclusivo no mobile */}
-          <div className="mb-5 md:hidden">
-            <div className="relative flex items-center justify-between gap-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-4 right-5 left-5 h-px bg-[#252525]"
-              >
-                <div
-                  className="h-full bg-[#9e1b1e] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    width:
-                      t.quote.steps.length > 1
-                        ? `${(activeMobileStep / (t.quote.steps.length - 1)) * 100}%`
-                        : '0%',
-                  }}
-                />
-              </div>
-
-              {t.quote.steps.map((step, idx) => {
-                const isActive = idx === activeMobileStep;
-                const isPassed = idx < activeMobileStep;
-                return (
-                  <button
-                    key={step.number}
-                    type="button"
-                    onClick={() => scrollToStep(idx)}
-                    aria-pressed={isActive}
-                    className="relative z-10 flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center cursor-pointer"
-                  >
-                    <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full border text-[11px] font-semibold tabular-nums transition-all duration-300 ${
-                        isActive
-                          ? 'border-[#9e1b1e] bg-[#9e1b1e] text-[#ffffff] shadow-[0_0_0_4px_rgba(158,27,30,0.18)]'
-                          : isPassed
-                            ? 'border-[#5a2224] bg-[#1a1112] text-[#f2f2f2]'
-                            : 'border-[#292929] bg-[#121212] text-[#8e8e8e]'
-                      }`}
-                    >
-                      {step.number}
-                    </span>
-                    <span
-                      className={`line-clamp-1 max-w-full px-1 text-[11px] font-medium transition-colors duration-300 ${
-                        isActive ? 'text-[#f2f2f2]' : 'text-[#7e7e7e]'
-                      }`}
-                    >
-                      {step.title.split(' ').slice(0, 2).join(' ')}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            ref={mobileTrackRef}
-            onScroll={handleTrackScroll}
-            className="no-scrollbar max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-3.5 max-md:-mx-6 max-md:px-6 max-md:pb-2 md:grid md:grid-cols-3 md:gap-4"
-          >
+          <div className="grid grid-cols-3 gap-4">
             {t.quote.steps.map((step, index) => (
-              <div
-                key={step.number}
-                ref={(el) => {
-                  mobileCardRefs.current[index] = el;
-                }}
-                className="max-md:w-[82vw] max-md:max-w-[320px] max-md:shrink-0 max-md:snap-center h-full"
-              >
-                <Reveal delay={index * 0.05} className="h-full">
-                  <ApproachStepCard step={step} index={index} />
-                </Reveal>
-              </div>
+              <Reveal key={step.number} delay={index * 0.05} className="h-full">
+                <ApproachStepCard step={step} index={index} />
+              </Reveal>
             ))}
-          </div>
-
-          {/* Indicador numérico discreto mobile abaixo dos cards */}
-          <div className="mt-4 flex items-center justify-between md:hidden">
-            <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
-              0{activeMobileStep + 1} / 0{t.quote.steps.length}
-            </span>
-            <div className="flex items-center gap-1.5">
-              {t.quote.steps.map((step, idx) => (
-                <button
-                  key={step.number}
-                  type="button"
-                  onClick={() => scrollToStep(idx)}
-                  aria-label={`${step.number} ${step.title}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeMobileStep ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
-                  }`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>

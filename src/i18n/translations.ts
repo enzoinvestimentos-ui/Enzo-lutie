@@ -251,9 +251,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Método Escolha Óbvia',
       headline: 'Seu cliente tem 50 opções. Eu faço ele te escolher.',
       leadPrimary:
-        'Enquanto você disputa atenção e preço, oportunidades estão se perdendo na operação. Mensagens sem resposta. Contatos que esfriam. Uma empresa que ainda depende demais de você.',
+        'Enquanto você disputa preço, clientes se perdem na operação. Mensagens sem resposta. Contatos que esfriam. Tudo dependendo demais de você.',
       leadSecondary:
-        'Sua empresa não precisa de mais uma ferramenta. Precisa ser a escolha óbvia. Eu identifico onde você perde clientes, organizo o que trava a operação e mostro o que realmente precisa ser feito.',
+        'Eu identifico onde você perde clientes, organizo o que trava a operação e mostro o que precisa ser feito antes de qualquer ferramenta.',
       leadThesis:
         'Eu não vendo ferramenta. Primeiro descubro o que está impedindo sua empresa de funcionar melhor.',
       ctaPrimary: 'Quero ser a Escolha Óbvia',
@@ -273,9 +273,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'O Problema',
       headline: 'Você não precisa de outro CRM. Precisa parar de perder clientes por desorganização.',
       intro:
-        'A equipe demora para responder no WhatsApp. Os contatos chegam e ninguém acompanha de verdade. A agenda trava quando você não está. Cada setor funciona de um jeito. E a empresa ainda depende demais da sua presença.',
+        'A equipe demora para responder no WhatsApp. Contatos chegam sem acompanhamento. Cada setor funciona de um jeito e a agenda trava quando você não está.',
       temptation:
-        'Aí vem a tentação: contratar um CRM, automatizar o atendimento, fazer um site novo. Mas a pergunta que quase ninguém faz é esta: se o processo está desorganizado, por que colocar uma ferramenta em cima dele resolveria alguma coisa?',
+        'Aí vem a tentação: contratar um CRM, automatizar o atendimento, fazer um site novo. Mas se o processo está desorganizado, colocar uma ferramenta em cima resolve alguma coisa?',
       rows: [
         {
           indexLabel: '01',
@@ -294,7 +294,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         },
       ],
       closing:
-        'Você só acelera a bagunça. O problema raramente é falta de ferramenta. É não saber o que precisa ser organizado antes de usá-la.',
+        'Você só acelera a bagunça. O problema raramente é falta de ferramenta, mas não saber o que organizar antes de usá-la.',
       cta: 'Quero fazer meu diagnóstico',
     },
     quote: {
@@ -308,7 +308,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       approachKicker: 'O Método',
       approachTitle: 'Antes de ser escolhido, seu negócio precisa funcionar como deveria.',
       approachSubtitle: 'O método acontece em três etapas:',
-      mobileSwipeHint: 'Deslize as etapas →',
+      mobileSwipeHint: 'Continue rolando para avançar ↓',
       steps: [
         {
           number: '01',
@@ -325,7 +325,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           number: '02',
           title: 'Organização',
           description:
-            'Estruturamos processos comerciais, atendimento e acompanhamento de contatos para reduzir a dependência do dono e fazer a empresa funcionar com mais autonomia.',
+            'Estruturamos atendimento, comercial e acompanhamento de contatos para dar mais autonomia à equipe e reduzir a dependência do dono.',
           result:
             'Resultado: operação mais clara, responsabilidades definidas e menos apagar incêndio.',
         },
@@ -333,7 +333,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           number: '03',
           title: 'Tornar-se a Escolha Óbvia',
           description:
-            'Com a operação organizada, alinhamos posicionamento, comunicação e presença digital. Ferramentas só entram quando fazem sentido para a estratégia.',
+            'Com a operação organizada, alinhamos posicionamento e comunicação digital. Ferramentas entram apenas quando servem à estratégia.',
           result:
             'Resultado: sua empresa deixa de disputar atenção e passa a ser escolhida com mais naturalidade.',
         },
@@ -343,7 +343,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Na prática',
       title: 'Onde atuamos para sua empresa funcionar sem travar',
       subtitle:
-        'Cada frente resolve um gargalo real antes de colocar qualquer ferramenta em cima da operação.',
+        'Cada frente resolve um gargalo real antes de adicionar tecnologia à operação.',
       items: [
         {
           id: 'atendimento',
@@ -379,9 +379,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Direcionamento aplicado',
       title: 'Projetos',
       cta: 'Explorar casos aplicados',
-      introBold: 'Ferramentas só entram quando fazem sentido para a estratégia.',
+      introBold: 'Tecnologia só entra depois que a operação faz sentido.',
       introSub:
-        'Cada projeto parte de um gargalo real de operação e percorre cinco camadas até tornar a empresa a escolha óbvia:',
+        'Cada projeto percorre cinco camadas para transformar gargalos em escolha natural:',
       viewStudy: 'Ver estudo',
       pillars: [
         {
@@ -561,9 +561,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     testimonials: {
       kicker: 'Por que ferramenta não resolve sozinha',
       title: 'O que precisa existir antes da ferramenta',
-      subtitle:
-        'Se o processo está desorganizado, colocar tecnologia em cima só acelera a bagunça.',
-      mobileCue: 'Toque para virar · Deslize →',
+      subtitle: 'Sem processo organizado, tecnologia só acelera a desorganização.',
+      mobileCue: 'Role para avançar · Toque no cartão para virar',
       cardKicker: 'Princípio do método',
       cardAriaSuffix: 'Alternar cartão para visualizar síntese.',
       marks: {
@@ -576,7 +575,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v1',
           statement:
-            'Site novo não resolve posicionamento fraco. Antes do layout, sua presença precisa comunicar valor com clareza para quem tem 50 opções.',
+            'Antes de um novo layout, sua presença precisa comunicar valor com clareza para quem tem 50 opções.',
           pillarTitle: 'Posicionamento Claro',
           pillarSubtitle: 'Comunicação de valor antes da vitrine',
           iconId: 'site',
@@ -584,7 +583,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v2',
           statement:
-            'CRM não organiza. Sem processo de atendimento e acompanhamento definido, ele apenas registra oportunidades que continuam esfriando.',
+            'Sem processo de atendimento e acompanhamento, o CRM apenas registra contatos que continuam esfriando.',
           pillarTitle: 'CRM não organiza',
           pillarSubtitle: 'Processo definido antes do sistema',
           iconId: 'crm',
@@ -592,7 +591,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v3',
           statement:
-            'Automação não corrige processo ruim. Automatizar atendimento ou rotinas sem organização faz você apenas acelerar a bagunça.',
+            'Automatizar atendimento ou rotinas sem organização apenas acelera os gargalos existentes.',
           pillarTitle: 'Sem acelerar a bagunça',
           pillarSubtitle: 'Organização antes de automatizar',
           iconId: 'automation',
@@ -610,14 +609,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     thoughts: {
       kicker: 'Quem conduz',
       title: 'Enzo Lutiê e Parcerias',
-      leadPrimary:
-        'Eu não vendo ferramenta. Primeiro descubro o que está impedindo sua empresa de funcionar melhor.',
+      leadPrimary: 'Primeiro entendemos o que impede sua empresa de funcionar melhor.',
       leadSecondary:
-        'Identifico onde você perde clientes, organizo o que trava a operação e conecto execução técnica (Lumo) com posicionamento e direção criativa (Krios Creative) apenas onde faz sentido para a estratégia.',
+        'Organizo o que trava a operação e conecto execução técnica (Lumo) com direção criativa e posicionamento (Krios Creative) apenas onde gera resultado.',
       synthesisTag: 'Método Escolha Óbvia',
-      synthesisTitle: 'Antes de ser escolhido, seu negócio precisa funcionar como deveria.',
+      synthesisTitle: 'Estratégia, execução técnica e posicionamento no mesmo ritmo.',
       synthesisBody:
-        'O problema raramente é falta de ferramenta. É não saber o que precisa ser organizado antes de usá-la.',
+        'Quando operação e comunicação falam a mesma língua, sua empresa deixa de disputar atenção e se torna a escolha natural.',
       synthesisCta: 'Ver visão completa',
       articles: [
         {
@@ -709,9 +707,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       socialEmailLabel: 'E-mail',
       formTitle: 'Sua empresa está sendo escolhida ou apenas tentando convencer?',
       formSubtitle:
-        'Enquanto você disputa atenção e preço, pode existir algo na operação impedindo o negócio de ocupar o lugar que poderia ocupar. Talvez não falte demanda, falte organização, clareza e um processo que acompanhe as oportunidades que já chegam.',
+        'Enquanto você disputa atenção e preço, algo na operação pode estar travando o crescimento. Muitas vezes não falta demanda, falta organização e acompanhamento.',
       formClosing:
-        'Você não precisa descobrir tudo sozinho. Vamos identificar o que está travando e o que precisa mudar. Quem é óbvio não precisa convencer.',
+        'Vamos identificar o que está travando e o que precisa mudar primeiro. Quem é óbvio não precisa convencer.',
       nameLabel: 'Nome',
       namePlaceholder: 'Seu nome',
       emailLabel: 'E-mail',
@@ -785,9 +783,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Obvious Choice Method',
       headline: 'Your customer has 50 options. I make them choose you.',
       leadPrimary:
-        'While you compete for attention and price, real opportunities are slipping away inside your operation. Unanswered messages. Leads going cold. A company that still depends far too much on you.',
+        'While you compete on price, opportunities leak inside your operation. Unanswered messages. Leads going cold. A business relying too heavily on you.',
       leadSecondary:
-        'Your business does not need one more tool. It needs to be the obvious choice. I identify where you lose clients, organize what slows operations down, and show what truly needs to be done.',
+        'I identify where you lose clients, organize what blocks operations, and show what truly needs fixing before adding any tool.',
       leadThesis:
         'I do not sell tools. First I uncover what is keeping your business from running the way it should.',
       ctaPrimary: 'Become the Obvious Choice',
@@ -807,9 +805,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'The Problem',
       headline: 'You do not need another CRM. You need to stop losing clients to disorganization.',
       intro:
-        'The team takes too long to reply on WhatsApp. Leads arrive and nobody follows up properly. Scheduling stalls whenever you step away. Every department runs differently. And the business still relies heavily on your presence.',
+        'The team replies late on WhatsApp. Leads arrive without real follow-up. Every department runs differently and scheduling stalls whenever you step away.',
       temptation:
-        'Then comes the temptation: buy a CRM, automate customer replies, launch a new website. Yet almost nobody asks the real question: if the process is disorganized, why would layering a tool on top of it fix anything?',
+        'Then comes the temptation: buy a CRM, automate replies, launch a new website. Yet if the process is disorganized, why would layering a tool on top fix anything?',
       rows: [
         {
           indexLabel: '01',
@@ -828,7 +826,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         },
       ],
       closing:
-        'You only accelerate the mess. The issue is rarely a lack of software. It is not knowing what needs to be organized before putting it to work.',
+        'You only accelerate the mess. The issue is rarely a lack of software, but not knowing what needs organizing first.',
       cta: 'Request my diagnosis',
     },
     quote: {
@@ -842,7 +840,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       approachKicker: 'The Method',
       approachTitle: 'Before being chosen, your business has to work the way it should.',
       approachSubtitle: 'The method unfolds in three stages:',
-      mobileSwipeHint: 'Swipe stages →',
+      mobileSwipeHint: 'Keep scrolling to advance ↓',
       steps: [
         {
           number: '01',
@@ -859,7 +857,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           number: '02',
           title: 'Organization',
           description:
-            'We structure sales workflows, response routines, and lead follow-ups to reduce owner dependency and give the company real autonomy.',
+            'We structure response routines, sales workflows, and follow-ups so the team gains autonomy and owner dependency drops.',
           result:
             'Outcome: clearer execution, defined ownership, and far less daily firefighting.',
         },
@@ -867,7 +865,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
           number: '03',
           title: 'Become the Obvious Choice',
           description:
-            'With operations organized, we align positioning, messaging, and digital presence. Tools only enter when they serve the strategy.',
+            'With operations organized, we align positioning and digital messaging. Tools only enter when they serve the strategy.',
           result:
             'Outcome: your business stops fighting for attention and gets chosen naturally.',
         },
@@ -876,8 +874,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     services: {
       kicker: 'In practice',
       title: 'What we organize before adding any tool',
-      subtitle:
-        'Without clear operations, adding software only speeds up chaos. We structure the fronts that unlock autonomy and clear value.',
+      subtitle: 'Each front resolves a real operational bottleneck before adding technology.',
       items: [
         {
           id: 'atendimento',
@@ -913,9 +910,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       kicker: 'Applied direction',
       title: 'Projects',
       cta: 'Explore applied cases',
-      introBold: 'Tools only enter when they make sense for the strategy.',
+      introBold: 'Technology only enters once operations make sense.',
       introSub:
-        'Each engagement starts from a real operational bottleneck and moves across five layers until the business becomes the obvious choice:',
+        'Each engagement moves across five layers to turn bottlenecks into natural preference:',
       viewStudy: 'View study',
       pillars: [
         {
@@ -1095,9 +1092,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     testimonials: {
       kicker: 'Why tools alone fall short',
       title: 'What must come before the tool',
-      subtitle:
-        'If the process is disorganized, layering software on top only speeds up the mess.',
-      mobileCue: 'Tap to flip · Swipe →',
+      subtitle: 'Without an organized process, technology only speeds up disorganization.',
+      mobileCue: 'Scroll to advance · Tap card to flip',
       cardKicker: 'Method principle',
       cardAriaSuffix: 'Flip card to view summary.',
       marks: {
@@ -1110,7 +1106,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v1',
           statement:
-            'A new website does not fix weak positioning. Before redesigning pages, your presence must communicate value clearly among 50 options.',
+            'Before redesigning pages, your presence must communicate value clearly among 50 options.',
           pillarTitle: 'Clear Positioning',
           pillarSubtitle: 'Value clarity before the storefront',
           iconId: 'site',
@@ -1118,7 +1114,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v2',
           statement:
-            'A CRM does not organize. Without defined response and follow-up workflows, it only logs opportunities while they still go cold.',
+            'Without defined response and follow-up workflows, a CRM only logs opportunities while they go cold.',
           pillarTitle: 'CRM Does Not Organize',
           pillarSubtitle: 'Process defined before software',
           iconId: 'crm',
@@ -1126,7 +1122,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         {
           id: 'v3',
           statement:
-            'Automation does not fix a bad process. Automating without structure simply makes the mess move faster.',
+            'Automating customer replies or routines without structure simply speeds up existing bottlenecks.',
           pillarTitle: 'Never Speed Up Chaos',
           pillarSubtitle: 'Organize first, automate second',
           iconId: 'automation',
@@ -1144,14 +1140,13 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
     thoughts: {
       kicker: 'Who leads it',
       title: 'Enzo Lutiê & Partnerships',
-      leadPrimary:
-        'I do not sell tools. First I uncover what is keeping your business from running better.',
+      leadPrimary: 'First we uncover what is keeping your business from running better.',
       leadSecondary:
-        'I identify where clients slip away, organize what blocks operations, and connect engineering execution (Lumo) with positioning and creative direction (Krios Creative) only where it serves the strategy.',
+        'I organize what blocks operations and connect engineering execution (Lumo) with creative direction and positioning (Krios Creative) only where it delivers results.',
       synthesisTag: 'Obvious Choice Method',
-      synthesisTitle: 'Before being chosen, your business has to work the way it should.',
+      synthesisTitle: 'Strategy, technical execution, and positioning moving in sync.',
       synthesisBody:
-        'The bottleneck is rarely a missing tool. It is not knowing what needs to be organized before using it.',
+        'When operations and communication speak the same language, your business stops fighting for attention and becomes the natural choice.',
       synthesisCta: 'Explore full perspective',
       articles: [
         {
@@ -1243,9 +1238,9 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       socialEmailLabel: 'Email',
       formTitle: 'Is your business being chosen or just trying to convince?',
       formSubtitle:
-        'While you compete for attention and price, something inside the operation may be keeping your business from taking its rightful place. You might not lack demand. You may lack structure, clarity, and a process that follows through on incoming leads.',
+        'While you compete for attention and price, something in your operation may be capping your growth. Often demand is not the issue, structure and follow-through are.',
       formClosing:
-        'You do not have to figure it all out alone. Let us pinpoint what is holding things back and what needs to change. Whoever is obvious never has to convince.',
+        'Let us pinpoint what is stalling operations and what should change first. Whoever is obvious never has to convince.',
       nameLabel: 'Name',
       namePlaceholder: 'Your name',
       emailLabel: 'Email',

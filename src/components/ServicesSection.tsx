@@ -46,32 +46,20 @@ function ServiceCard({
             }
           : undefined
       }
-      className={`card-interactive group min-w-0 rounded-2xl border px-5 py-5 transition-[background-color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 md:py-7 lg:px-9 lg:py-8 md:border-[#252525] md:bg-[#121212] md:hover:-translate-y-0.5 md:hover:border-[#e2dfd7] md:hover:bg-[#f1efe9] ${
+      className={`card-interactive group min-w-0 rounded-xl md:rounded-2xl border px-4.5 py-4.5 transition-[background-color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 md:py-7 lg:px-9 lg:py-8 md:border-[#252525] md:bg-[#121212] md:hover:-translate-y-0.5 md:hover:border-[#e2dfd7] md:hover:bg-[#f1efe9] ${
         isMobileFocused
-          ? 'max-md:-translate-y-0.5 max-md:border-[#e2dfd7] max-md:bg-[#f1efe9] max-md:py-6 max-md:shadow-[0_24px_48px_-22px_rgba(0,0,0,0.85)]'
-          : 'max-md:border-[#242424] max-md:bg-[#121212] max-md:cursor-pointer'
+          ? 'max-md:border-[#6e2426] max-md:bg-[#161212] max-md:py-5 max-md:shadow-[0_18px_40px_-24px_rgba(158,27,30,0.35)]'
+          : 'max-md:border-[#222222] max-md:bg-[#111111] max-md:cursor-pointer'
       }`}
     >
-      <div className="card-hover-content relative z-10 flex min-w-0 flex-col gap-4 md:gap-5 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div
-          className={`card-service-body flex min-w-0 max-w-[600px] flex-col gap-2 lg:col-span-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-1 ${
-            isMobileFocused ? 'max-md:translate-x-0.5' : ''
-          }`}
-        >
+      <div className="card-hover-content relative z-10 flex min-w-0 flex-col gap-3.5 md:gap-5 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="card-service-body flex min-w-0 max-w-[600px] flex-col gap-2 lg:col-span-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-1">
           <div className="flex min-w-0 items-center justify-between gap-3">
             <div className="flex min-w-0 items-baseline gap-3">
-              <span
-                className={`card-ink-muted shrink-0 text-[13px] font-semibold tabular-nums transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#949494] md:group-hover:text-[#9e1b1e] ${
-                  isMobileFocused ? 'max-md:text-[#9e1b1e]' : 'max-md:text-[#9e1b1e]'
-                }`}
-              >
+              <span className="card-ink-muted shrink-0 text-[13px] font-semibold tabular-nums transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:text-[#9e1b1e] md:text-[#949494] md:group-hover:text-[#9e1b1e]">
                 0{idx + 1}
               </span>
-              <h3
-                className={`card-ink-title type-card-h3 min-w-0 break-words transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#f2f2f2] md:group-hover:text-[#111111] ${
-                  isMobileFocused ? 'max-md:text-[#111111]' : 'max-md:text-[#f2f2f2]'
-                }`}
-              >
+              <h3 className="card-ink-title type-card-h3 min-w-0 break-words text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:text-[#111111]">
                 {service.title}
               </h3>
             </div>
@@ -80,8 +68,8 @@ function ServiceCard({
               aria-hidden="true"
               className={`md:hidden inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                 isMobileFocused
-                  ? 'rotate-180 border-[#d5d1c7] bg-[#111111] text-[#f1efe9]'
-                  : 'border-[#2b2b2b] bg-[#181818] text-[#9a9a9a]'
+                  ? 'rotate-180 border-[#6e2426] bg-[#231012] text-[#f2f2f2]'
+                  : 'border-[#292929] bg-[#161616] text-[#9a9a9a]'
               }`}
             >
               <ChevronDown className="h-3.5 w-3.5" strokeWidth={2} />
@@ -89,8 +77,8 @@ function ServiceCard({
           </div>
 
           <p
-            className={`card-ink-body text-[15px] md:text-[16px] leading-[1.58] tracking-[-0.014em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#b0b0b0] md:group-hover:text-[#2a2a28] ${
-              isMobileFocused ? 'max-md:text-[#222220]' : 'max-md:text-[#b0b0b0]'
+            className={`card-ink-body text-[14.5px] md:text-[16px] leading-[1.56] tracking-[-0.014em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#b0b0b0] md:group-hover:text-[#2a2a28] ${
+              isMobileFocused ? 'max-md:text-[#d6d6d6]' : 'max-md:text-[#a8a8a8]'
             }`}
           >
             {service.description}
@@ -98,15 +86,13 @@ function ServiceCard({
         </div>
 
         <div
-          className={`card-divider flex w-full min-w-0 items-center justify-between gap-4 border-t pt-3.5 lg:col-span-5 lg:border-t-0 lg:pt-0 transition-all duration-300 md:border-[#222222] md:group-hover:border-[#d5d1c7] ${
-            isMobileFocused
-              ? 'max-md:border-[#d5d1c7]'
-              : 'max-md:hidden'
+          className={`card-divider flex w-full min-w-0 items-center justify-between gap-4 border-t pt-3 lg:col-span-5 lg:border-t-0 lg:pt-0 transition-all duration-300 md:border-[#222222] md:group-hover:border-[#d5d1c7] ${
+            isMobileFocused ? 'max-md:border-[#2a1d1e]' : 'max-md:hidden'
           }`}
         >
           <div
             className={`card-ink-caps flex w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] md:text-[14.5px] font-medium tracking-[-0.012em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:text-[#949494] md:group-hover:text-[#3a3a38] ${
-              isMobileFocused ? 'max-md:text-[#363634]' : 'max-md:text-[#949494]'
+              isMobileFocused ? 'max-md:text-[#dcdcdc]' : 'max-md:text-[#949494]'
             }`}
           >
             {service.capabilities.map((cap, index) => (
@@ -157,25 +143,25 @@ export function ServicesSection() {
       className="relative w-full md:bg-[radial-gradient(ellipse_52%_48%_at_14%_14%,rgba(158,27,30,0.065)_0%,rgba(8,8,8,0)_74%)]"
     >
       <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
-        <div className="mb-10 md:mb-12 flex max-w-[680px] flex-col gap-3.5">
-          <Reveal>
+        <div className="mb-8 md:mb-12 flex max-w-[680px] flex-col gap-3">
+          <Reveal blur={0}>
             <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.services.kicker}
             </span>
           </Reveal>
-          <Reveal delay={0.04}>
+          <Reveal delay={0.04} blur={0}>
             <h2 className="type-section-h2 text-[#f2f2f2]">{t.services.title}</h2>
           </Reveal>
-          <Reveal delay={0.08}>
-            <p className="max-w-[56ch] text-[16.5px] md:text-[18.5px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
+          <Reveal delay={0.08} blur={0}>
+            <p className="max-w-[56ch] text-[16px] md:text-[18.5px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
               {t.services.subtitle}
             </p>
           </Reveal>
         </div>
 
-        <div className="flex flex-col gap-3.5 md:gap-4">
+        <div className="flex flex-col gap-3 md:gap-4">
           {t.services.items.map((service, idx) => (
-            <Reveal key={service.id} delay={idx * 0.05}>
+            <Reveal key={service.id} delay={idx * 0.05} blur={0}>
               <ServiceCard
                 service={service}
                 idx={idx}
@@ -190,4 +176,3 @@ export function ServicesSection() {
     </section>
   );
 }
-

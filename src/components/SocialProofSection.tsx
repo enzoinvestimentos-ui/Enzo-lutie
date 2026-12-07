@@ -843,7 +843,7 @@ export function SocialProofSection() {
       </div>
 
       {/* Conteúdo editorial flutuando com leveza sobre as ondas */}
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 pt-20 pb-48 md:pt-28 md:pb-56">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 pt-16 pb-40 md:pt-28 md:pb-56">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-4 max-w-[600px] lg:col-span-7">
             <Reveal y={14} blur={4} duration={0.78}>
@@ -907,19 +907,19 @@ export function SocialProofSection() {
                   type="button"
                   onClick={() => setMobileProofFocus('before')}
                   aria-pressed={mobileProofFocus === 'before'}
-                  className={`flex w-full flex-col gap-2.5 rounded-2xl border p-4.5 text-left transition-all duration-300 cursor-pointer ${
+                  className={`flex w-full flex-col gap-2 rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                     mobileProofFocus === 'before'
-                      ? 'border-[#afa89a] bg-[#ece8de] shadow-[0_14px_32px_-20px_rgba(17,17,17,0.22)]'
-                      : 'border-[#d2cdc1] bg-[#e6e2d8]/90'
+                      ? 'border-[#b8b1a3] bg-[#ece8de]'
+                      : 'border-[#d6d1c5] bg-[#e7e3d9]/85'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#4e4e4a]">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#4e4e4a]">
                       {t.socialProof.beforeLabel}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[#787872]" aria-hidden="true" />
                   </div>
-                  <ul className="flex flex-col gap-2 text-[14.5px] leading-[1.48] text-[#2f2f2c]">
+                  <ul className="flex flex-col gap-1.5 text-[14px] leading-[1.48] text-[#2f2f2c]">
                     {t.socialProof.beforeItems.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#787872]" />
@@ -929,7 +929,7 @@ export function SocialProofSection() {
                   </ul>
                 </button>
 
-                <div aria-hidden="true" className="flex items-center justify-center gap-2 py-0.5">
+                <div aria-hidden="true" className="flex items-center justify-center gap-2">
                   <span className="h-px flex-1 bg-[#d5d1c7]" />
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#9e1b1e]/35 bg-[#ffffff] text-[#9e1b1e]">
                     <ArrowDown className="h-3 w-3" strokeWidth={2.2} />
@@ -941,19 +941,19 @@ export function SocialProofSection() {
                   type="button"
                   onClick={() => setMobileProofFocus('after')}
                   aria-pressed={mobileProofFocus === 'after'}
-                  className={`flex w-full flex-col gap-2.5 rounded-2xl border p-4.5 text-left transition-all duration-300 cursor-pointer ${
+                  className={`flex w-full flex-col gap-2 rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                     mobileProofFocus === 'after'
-                      ? 'border-[#9e1b1e]/50 bg-[#ffffff] shadow-[0_18px_38px_-18px_rgba(158,27,30,0.28)]'
+                      ? 'border-[#9e1b1e]/45 bg-[#ffffff] shadow-[0_14px_30px_-20px_rgba(158,27,30,0.24)]'
                       : 'border-[#d8d3c8] bg-[#faf8f4]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#9e1b1e]">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#9e1b1e]">
                       {t.socialProof.afterLabel}
                     </span>
                     <span className="h-2 w-2 rounded-full bg-[#9e1b1e]" aria-hidden="true" />
                   </div>
-                  <ul className="flex flex-col gap-2 text-[15px] font-medium leading-[1.48] text-[#111111]">
+                  <ul className="flex flex-col gap-1.5 text-[14.5px] font-medium leading-[1.48] text-[#111111]">
                     {t.socialProof.afterItems.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9e1b1e]" />

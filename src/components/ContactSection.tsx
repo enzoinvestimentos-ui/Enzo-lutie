@@ -118,8 +118,8 @@ export function ContactSection() {
                 </p>
               </Reveal>
 
-              {/* Chunking dos cenários de conversa: lista respirada no mobile (<640px) e grid 2x2 no sm+ */}
-              <ul className="grid max-w-[540px] grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3 text-[14px] md:text-[14.5px] leading-[1.45] text-[#dcdcdc]">
+              {/* Chunking dos cenários de conversa: lista aberta com fio divisor no mobile (<640px) e grid 2x2 no sm+ */}
+              <ul className="grid max-w-[540px] grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-2.5 md:gap-3 text-[14.5px] leading-[1.48] text-[#dcdcdc]">
                 {t.contact.scenarios.map((scenario, idx) => {
                   const isScenarioSelected = selectedScenarioIdx === idx;
                   return (
@@ -130,19 +130,19 @@ export function ContactSection() {
                       }
                       onMouseMove={handleSpotlightMove}
                       onMouseLeave={handleSpotlightLeave}
-                      className={`group/item desktop-spotlight-surface h-full min-w-0 rounded-xl border p-3.5 md:p-4 transition-colors duration-300 md:border-[#222222] md:bg-[#111111] md:transition-[transform,border-color,background-color] md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212] ${
+                      className={`group/item desktop-spotlight-surface h-full min-w-0 transition-colors duration-300 max-sm:border-b max-sm:px-0 max-sm:py-3 max-sm:first:border-t max-sm:first:border-t-[#1e1e1e] sm:rounded-xl sm:border sm:border-[#222222] sm:bg-[#111111] sm:p-3.5 md:p-4 sm:transition-[transform,border-color,background-color] md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212] ${
                         isScenarioSelected
-                          ? 'max-md:border-[#522528] max-md:bg-[#171212]'
-                          : 'max-md:border-[#222222] max-md:bg-[#111111]'
+                          ? 'max-sm:border-[#6e2426]'
+                          : 'max-sm:border-[#1e1e1e]'
                       }`}
                     >
-                      <Reveal delay={0.06 + idx * 0.04} className="relative z-10 flex min-w-0 max-md:flex-row max-md:items-baseline max-md:gap-3 md:flex-col md:gap-1.5">
+                      <Reveal delay={0.06 + idx * 0.04} blur={0} className="relative z-10 flex min-w-0 max-sm:flex-row max-sm:items-baseline max-sm:gap-3 sm:flex-col sm:gap-1.5">
                         <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
                           0{idx + 1}
                         </span>
                         <span
                           className={`min-w-0 break-words md:transition-colors md:duration-300 md:group-hover/item:text-[#f2f2f2] ${
-                            isScenarioSelected ? 'max-md:text-[#f5f5f5]' : ''
+                            isScenarioSelected ? 'max-sm:text-[#ffffff]' : ''
                           }`}
                         >
                           {scenario}
@@ -153,8 +153,8 @@ export function ContactSection() {
                 })}
               </ul>
 
-              <Reveal delay={0.14}>
-                <p className="max-w-[520px] border-t border-[#242424] pt-4 text-[15.5px] md:text-[16px] font-medium leading-[1.55] tracking-[-0.015em] text-[#f2f2f2]">
+              <Reveal delay={0.14} blur={0}>
+                <p className="max-w-[520px] sm:border-t sm:border-[#242424] sm:pt-4 text-[15.5px] md:text-[16px] font-medium leading-[1.55] tracking-[-0.015em] text-[#f2f2f2]">
                   {t.contact.closing}
                 </p>
               </Reveal>

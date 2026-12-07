@@ -4,7 +4,9 @@ import {
   animate,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
 } from 'motion/react';
@@ -74,8 +76,19 @@ function PerspectiveMark({ id }: { id: ValuePerspectiveItem['iconId'] }) {
 }
 
 const CARD_FLIP_EASE = [0.37, 0, 0.63, 1] as const;
+const MOBILE_CARD_GAP = 14;
 
-function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: number }) {
+function PerspectiveCard({
+  item,
+  index,
+  mobileControlled = false,
+  isMobileFocused = true,
+}: {
+  item: ValuePerspectiveItem;
+  index: number;
+  mobileControlled?: boolean;
+  isMobileFocused?: boolean;
+}) {
   const { t } = useLanguage();
   const [flipped, setFlipped] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
@@ -89,6 +102,7 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
   const { ref: cardObserveRef, isActive: scrollGlimpse } = useMobileScrollActive<HTMLDivElement>({
     mode: 'once',
     delayMs: index * 110,
+    disabled: mobileControlled,
   });
 
   const rotateY = useMotionValue(0);
@@ -163,9 +177,16 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
     };
   }, [flipped, prefersReducedMotion, isCompactMotion, rotateY]);
 
-  // Adaptação 3D sutil no mobile: leve inclinação de presença ao entrar na tela (sem virar automaticamente)
+  // Adaptação 3D sutil quando não controlado pelo trilho mobile
   useEffect(() => {
-    if (!scrollGlimpse || isFinePointer || prefersReducedMotion || hasInteractedRef.current || flipped) {
+    if (
+      mobileControlled ||
+      !scrollGlimpse ||
+      isFinePointer ||
+      prefersReducedMotion ||
+      hasInteractedRef.current ||
+      flipped
+    ) {
       return;
     }
 
@@ -181,7 +202,7 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
     return () => {
       controls.stop();
     };
-  }, [scrollGlimpse, isFinePointer, prefersReducedMotion, flipped, rotateY]);
+  }, [mobileControlled, scrollGlimpse, isFinePointer, prefersReducedMotion, flipped, rotateY]);
 
   const handleMouseEnter = () => {
     if (!isFinePointer) return;
@@ -223,7 +244,9 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group/card perspective-1200 h-[356px] sm:h-[364px] w-full"
+      className={`group/card perspective-1200 h-[332px] sm:h-[364px] w-full transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        mobileControlled && !isMobileFocused ? 'opacity-60 scale-[0.94]' : 'opacity-100 scale-100'
+      }`}
     >
       <motion.div
         style={
@@ -250,7 +273,9 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
           {/* Face Frontal: Escura #121212 */}
           <div
             style={{ transform: 'rotateY(0deg) translateZ(1px)' }}
-            className="desktop-spotlight-surface backface-hidden absolute inset-0 rounded-2xl border border-[#252525] bg-[#121212] p-6 text-[#f2f2f2] transition-colors duration-500 group-hover/card:border-[#3b2223]"
+            className={`desktop-spotlight-surface backface-hidden absolute inset-0 rounded-2xl border bg-[#121212] p-5.5 sm:p-6 text-[#f2f2f2] transition-colors duration-500 group-hover/card:border-[#3b2223] ${
+              mobileControlled && isMobileFocused ? 'border-[#3a2526]' : 'border-[#252525]'
+            }`}
           >
             <motion.div
               style={{ filter: motionBlur }}
@@ -266,44 +291,44 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
                 />
               </div>
 
-            <div className="flex flex-col gap-2.5">
-              <h3 className="text-[18.5px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2]">
-                {item.pillarTitle}
-              </h3>
-              <p className="text-[14.5px] font-normal leading-[1.56] tracking-[-0.012em] text-[#b4b4b4]">
-                {item.statement}
-              </p>
-            </div>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="text-[18.5px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2]">
+                  {item.pillarTitle}
+                </h3>
+                <p className="text-[14.5px] font-normal leading-[1.56] tracking-[-0.012em] text-[#b4b4b4]">
+                  {item.statement}
+                </p>
+              </div>
 
-            <div className="border-t border-[#252525] pt-3.5">
-              <p className="text-[13px] font-medium text-[#949494]">{item.pillarSubtitle}</p>
-            </div>
-          </motion.div>
-        </div>
+              <div className="border-t border-[#252525] pt-3.5">
+                <p className="text-[13px] font-medium text-[#949494]">{item.pillarSubtitle}</p>
+              </div>
+            </motion.div>
+          </div>
 
-        {/* Face Traseira: Síntese em off-white quente #F1EFE9 */}
-        <div
-          className="backface-hidden absolute inset-0 rounded-2xl border border-[#e2dfd7] bg-[#f1efe9] p-6 text-[#111111]"
-          style={{ transform: 'rotateY(180deg) translateZ(1px)' }}
-        >
-          <motion.div
-            style={{ filter: motionBlur }}
-            className="flex h-full w-full flex-col items-start justify-between"
+          {/* Face Traseira: Síntese em off-white quente #F1EFE9 */}
+          <div
+            className="backface-hidden absolute inset-0 rounded-2xl border border-[#e2dfd7] bg-[#f1efe9] p-5.5 sm:p-6 text-[#111111]"
+            style={{ transform: 'rotateY(180deg) translateZ(1px)' }}
           >
-            <span className="text-[12px] font-medium tracking-[0.02em] text-[#52524e]">
-              {item.pillarTitle}
-            </span>
+            <motion.div
+              style={{ filter: motionBlur }}
+              className="flex h-full w-full flex-col items-start justify-between"
+            >
+              <span className="text-[12px] font-medium tracking-[0.02em] text-[#52524e]">
+                {item.pillarTitle}
+              </span>
 
-            <div className="my-auto">
-              <PerspectiveMark id={item.iconId} />
-            </div>
+              <div className="my-auto">
+                <PerspectiveMark id={item.iconId} />
+              </div>
 
-            <div className="flex w-full items-center justify-between gap-2 border-t border-[#d5d1c7] pt-4">
-              <span className="text-[13px] font-medium text-[#3f3f3c]">{item.pillarSubtitle}</span>
-              <RotateCw className="h-3.5 w-3.5 shrink-0 text-[#111111]" aria-hidden="true" />
-            </div>
-          </motion.div>
-        </div>
+              <div className="flex w-full items-center justify-between gap-2 border-t border-[#d5d1c7] pt-4">
+                <span className="text-[13px] font-medium text-[#3f3f3c]">{item.pillarSubtitle}</span>
+                <RotateCw className="h-3.5 w-3.5 shrink-0 text-[#111111]" aria-hidden="true" />
+              </div>
+            </motion.div>
+          </div>
         </motion.button>
       </motion.div>
     </div>
@@ -315,105 +340,194 @@ export function TestimonialsSection() {
   const isCompactMotion = useIsCompactMotion();
   const prefersReducedMotion = useReducedMotion();
   const [activeCardIdx, setActiveCardIdx] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const mobileRunwayRef = useRef<HTMLDivElement>(null);
+  const mobileStageRef = useRef<HTMLDivElement>(null);
+  const [stageDims, setStageDims] = useState({ cardW: 296, padX: 24 });
+  const cardCount = t.testimonials.items.length;
 
-  const handleTrackScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
-    let closestIdx = 0;
-    let closestDist = Infinity;
+  const { scrollYProgress: mobileRaw } = useScroll({
+    target: mobileRunwayRef,
+    offset: ['start start', 'end end'],
+  });
 
-    cardRefs.current.forEach((card, idx) => {
-      if (!card) return;
-      const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
-      const dist = Math.abs(cardCenter - trackCenter);
-      if (dist < closestDist) {
-        closestDist = dist;
-        closestIdx = idx;
-      }
-    });
+  const mobileProgress = useSpring(mobileRaw, {
+    stiffness: 165,
+    damping: 30,
+    mass: 0.45,
+  });
 
-    if (closestIdx !== activeCardIdx) {
-      setActiveCardIdx(closestIdx);
+  useEffect(() => {
+    const stageEl = mobileStageRef.current;
+    if (!stageEl) return;
+
+    const measure = () => {
+      const w = stageEl.clientWidth;
+      if (!w) return;
+      const cardW = Math.min(Math.round(w * 0.8), 300);
+      const padX = Math.max(16, Math.round((w - cardW) * 0.5));
+      setStageDims({ cardW, padX });
+    };
+
+    measure();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(stageEl);
     }
-  };
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+
+  const stride = stageDims.cardW + MOBILE_CARD_GAP;
+  const mobileTrackX = useTransform(
+    mobileProgress,
+    [0.06, 0.94],
+    [0, -Math.max(0, cardCount - 1) * stride]
+  );
+
+  useMotionValueEvent(mobileProgress, 'change', (latest) => {
+    const normalized = Math.max(0, Math.min(1, (latest - 0.06) / 0.88));
+    const idx = Math.round(normalized * Math.max(0, cardCount - 1));
+    if (idx !== activeCardIdx) {
+      setActiveCardIdx(idx);
+    }
+  });
 
   const scrollToCard = (idx: number) => {
-    setActiveCardIdx(idx);
-    const track = trackRef.current;
-    const targetCard = cardRefs.current[idx];
-    if (!track || !targetCard) return;
-    const left = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
-    track.scrollTo({
-      left: Math.max(0, left),
+    const runway = mobileRunwayRef.current;
+    if (!runway) return;
+    const rect = runway.getBoundingClientRect();
+    const runwayTop = rect.top + window.scrollY;
+    const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const ratio = cardCount > 1 ? idx / (cardCount - 1) : 0;
+    const targetProgress = idx === 0 ? 0.04 : idx === cardCount - 1 ? 0.96 : 0.06 + ratio * 0.88;
+    window.scrollTo({
+      top: Math.max(0, runwayTop + targetProgress * scrollable),
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   };
 
   return (
     <section className="relative w-full max-md:border-t max-md:border-[#1c1c1c] md:border-t md:border-[#1c1c1c] md:bg-[radial-gradient(ellipse_60%_46%_at_50%_6%,rgba(158,27,30,0.075)_0%,rgba(8,8,8,0)_74%)]">
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
-        <div className="mb-10 md:mb-12 flex max-w-[680px] flex-col gap-3.5">
-          <Reveal>
-            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
-              {t.testimonials.kicker}
-            </span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="type-section-h2 text-[#f2f2f2]">{t.testimonials.title}</h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-[56ch] text-[16.5px] md:text-[18.5px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
-              {t.testimonials.subtitle}
-            </p>
-          </Reveal>
-          <p className="sm:hidden text-[12px] font-medium tracking-[0.02em] text-[#9e1b1e]">
-            {t.testimonials.mobileCue}
-          </p>
-        </div>
+      <div className="mx-auto w-full max-w-[1180px] px-6 py-14 sm:py-16 md:py-24">
+        {/* Mobile (<640px): Sequência horizontal conduzida pela rolagem vertical sem bloquear o dedo */}
+        {prefersReducedMotion ? (
+          <div className="sm:hidden">
+            <div className="mb-8 flex max-w-[680px] flex-col gap-3">
+              <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                {t.testimonials.kicker}
+              </span>
+              <h2 className="type-section-h2 text-[#f2f2f2]">{t.testimonials.title}</h2>
+              <p className="max-w-[56ch] text-[16px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
+                {t.testimonials.subtitle}
+              </p>
+            </div>
+            <div className="flex flex-col gap-4">
+              {t.testimonials.items.map((item, idx) => (
+                <PerspectiveCard key={item.id} item={item} index={idx} />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div ref={mobileRunwayRef} className="relative h-[245vh] sm:hidden">
+            <div className="sticky top-[98px] flex min-h-[calc(100svh-112px)] flex-col justify-center overflow-hidden py-4">
+              <div className="mb-4 flex max-w-[680px] flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                    {t.testimonials.kicker}
+                  </span>
+                  <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
+                    0{activeCardIdx + 1} / 0{cardCount}
+                  </span>
+                </div>
+                <h2 className="text-[24px] font-semibold leading-[1.12] tracking-[-0.023em] text-[#f2f2f2] text-balance">
+                  {t.testimonials.title}
+                </h2>
+                <p className="text-[14.5px] leading-[1.48] tracking-[-0.014em] text-[#b0b0b0]">
+                  {t.testimonials.subtitle}
+                </p>
+              </div>
 
-        <div
-          ref={trackRef}
-          onScroll={handleTrackScroll}
-          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-6 px-6 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible xl:grid-cols-4"
-        >
-          {t.testimonials.items.map((item, idx) => (
-            <div
-              key={item.id}
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
-              className="w-[78vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none"
-            >
+              <div ref={mobileStageRef} className="-mx-6 overflow-hidden py-1">
+                <motion.div
+                  style={{
+                    x: mobileTrackX,
+                    paddingLeft: stageDims.padX,
+                    paddingRight: stageDims.padX,
+                    gap: MOBILE_CARD_GAP,
+                  }}
+                  className="flex items-stretch will-change-transform"
+                >
+                  {t.testimonials.items.map((item, idx) => (
+                    <div
+                      key={item.id}
+                      style={{ width: stageDims.cardW }}
+                      className="shrink-0"
+                    >
+                      <PerspectiveCard
+                        item={item}
+                        index={idx}
+                        mobileControlled
+                        isMobileFocused={idx === activeCardIdx}
+                      />
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
+
+              <div className="mt-3.5 flex items-center justify-between">
+                <span className="text-[11.5px] font-medium text-[#9e1b1e]">
+                  {t.testimonials.mobileCue}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {t.testimonials.items.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToCard(idx)}
+                      aria-label={item.pillarTitle}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activeCardIdx ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tablet & Desktop (sm+): Grid de cartões 3D preservado */}
+        <div className="hidden sm:block">
+          <div className="mb-10 md:mb-12 flex max-w-[680px] flex-col gap-3.5">
+            <Reveal>
+              <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                {t.testimonials.kicker}
+              </span>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 className="type-section-h2 text-[#f2f2f2]">{t.testimonials.title}</h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="max-w-[56ch] text-[16.5px] md:text-[18.5px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
+                {t.testimonials.subtitle}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+            {t.testimonials.items.map((item, idx) => (
               <Reveal
+                key={item.id}
                 delay={idx * 0.06}
                 blur={isCompactMotion ? 2.4 : 0}
                 className="h-full w-full"
               >
                 <PerspectiveCard item={item} index={idx} />
               </Reveal>
-            </div>
-          ))}
-        </div>
-
-        {/* Indicador de progresso do carrossel exclusivo no mobile */}
-        <div className="mt-4 flex items-center justify-between sm:hidden">
-          <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
-            0{activeCardIdx + 1} / 0{t.testimonials.items.length}
-          </span>
-          <div className="flex items-center gap-1.5">
-            {t.testimonials.items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToCard(idx)}
-                aria-label={item.pillarTitle}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeCardIdx ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
-                }`}
-              />
             ))}
           </div>
         </div>
