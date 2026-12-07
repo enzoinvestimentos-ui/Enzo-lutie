@@ -36,6 +36,11 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
     delayMs: index * 80,
   });
 
+  const colonIdx = step.result ? step.result.indexOf(':') : -1;
+  const resultLabel = colonIdx > 0 && step.result ? step.result.slice(0, colonIdx + 1) : '';
+  const resultBody =
+    colonIdx > 0 && step.result ? step.result.slice(colonIdx + 1).trimStart() : step.result;
+
   return (
     <div
       ref={ref}
@@ -43,9 +48,9 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
       onMouseLeave={handleSpotlightLeave}
       className="card-interactive group flex h-full min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#252525] bg-[#121212] p-6 transition-[background-color,border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#e2dfd7] hover:bg-[#f1efe9]"
     >
-      <div className="card-hover-content relative z-10 flex h-full flex-col justify-between gap-5">
+      <div className="card-hover-content relative z-10 flex h-full flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <span className="card-step-num text-[13px] font-semibold tabular-nums text-[#8e8e8e] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#9e1b1e]">
+          <span className="card-step-num text-[13px] font-semibold tabular-nums text-[#949494] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#9e1b1e]">
             {step.number}.
           </span>
           <span
@@ -54,26 +59,40 @@ function ApproachStepCard({ step, index }: { step: ApproachStep; index: number }
           />
         </div>
 
-        <div className="flex flex-col gap-3">
-          <h4 className="card-ink-title text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#111111]">
+        <div className="flex flex-1 flex-col gap-3">
+          <h4 className="card-ink-title text-[20px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#111111]">
             {step.title}
           </h4>
-          <p className="card-ink-body text-[15px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
+          <p className="card-ink-body text-[15px] leading-[1.58] tracking-[-0.014em] text-[#b0b0b0] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
             {step.description}
           </p>
           {step.questions && step.questions.length > 0 && (
-            <ul className="flex flex-col gap-1 border-t border-[#222222] pt-2.5 text-[14px] leading-[1.45] text-[#d4d4d4] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#2a2a28]">
+            <ul className="mt-0.5 flex flex-col gap-1.5 border-t border-[#222222] pt-3 text-[13.5px] leading-[1.45] text-[#dcdcdc] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#2a2a28]">
               {step.questions.map((q) => (
-                <li key={q}>{q}</li>
+                <li key={q} className="flex items-baseline gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="text-[#9e1b1e] transition-colors duration-500 group-hover:text-[#9e1b1e]"
+                  >
+                    ·
+                  </span>
+                  <span>{q}</span>
+                </li>
               ))}
             </ul>
           )}
-          {step.result && (
-            <p className="border-t border-[#222222] pt-3 text-[14px] font-medium leading-[1.48] tracking-[-0.01em] text-[#d4d4d4] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#111111]">
-              {step.result}
-            </p>
-          )}
         </div>
+
+        {step.result && (
+          <p className="card-divider mt-auto border-t border-[#222222] pt-3.5 text-[14px] leading-[1.5] tracking-[-0.01em] text-[#cfcfcf] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7] group-hover:text-[#222220]">
+            {resultLabel && (
+              <span className="card-ink-cta font-semibold text-[#f2f2f2] transition-colors duration-500 group-hover:text-[#9e1b1e]">
+                {resultLabel}{' '}
+              </span>
+            )}
+            <span>{resultBody}</span>
+          </p>
+        )}
       </div>
     </div>
   );
@@ -132,15 +151,12 @@ export function QuoteSection() {
         </motion.div>
         <div className="relative flex flex-col items-start justify-center gap-6 md:gap-7 lg:sticky lg:top-0 lg:h-screen">
           <Reveal>
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-[2px] w-4 bg-[#9e1b1e] md:hidden" />
-              <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
-                {t.quote.kicker}
-              </span>
-            </div>
+            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+              {t.quote.kicker}
+            </span>
           </Reveal>
 
-          <p className="type-manifesto max-w-[840px] text-[#f2f2f2] max-md:text-[26px] max-md:leading-[1.2]">
+          <p className="type-manifesto max-w-[820px] text-[#f2f2f2] max-md:text-[26px] max-md:leading-[1.2]">
             {prefersReducedMotion
               ? t.quote.manifesto
               : words.map((word, index) => {
@@ -169,11 +185,11 @@ export function QuoteSection() {
             </div>
           )}
 
-          <Reveal delay={0.08} className="flex max-w-[700px] flex-col gap-3 max-md:border-l-2 max-md:border-[#2a2a2a] max-md:pl-3.5 md:border-t md:border-[#222222] md:pt-4">
-            <p className="text-[17px] md:text-[20px] font-medium leading-[1.55] tracking-[-0.015em] text-[#d4d4d4]">
+          <Reveal delay={0.08} className="flex max-w-[660px] flex-col gap-3 border-t border-[#222222] pt-4">
+            <p className="text-[17px] md:text-[20px] font-medium leading-[1.5] tracking-[-0.015em] text-[#ededed]">
               {t.quote.subcopy}
             </p>
-            <p className="text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
+            <p className="text-[15.5px] md:text-[17.5px] leading-[1.58] tracking-[-0.014em] text-[#b0b0b0]">
               {t.quote.subcopySecondary}
             </p>
           </Reveal>
@@ -183,18 +199,18 @@ export function QuoteSection() {
       {/* Três Etapas do Método */}
       <div id="method-section" className="mx-auto w-full max-w-[1180px] px-6 pb-16 md:pb-24">
         <HairlineRule />
-        <div className="pt-12 md:pt-14">
-          <Reveal className="mb-6 md:mb-8 flex flex-col gap-2">
-            <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+        <div className="pt-12 md:pt-16">
+          <Reveal className="mb-8 md:mb-10 flex max-w-[680px] flex-col gap-2.5">
+            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.quote.approachKicker}
             </span>
-            <h3 className="text-[24px] md:text-[32px] font-semibold tracking-[-0.022em] text-[#f2f2f2]">
+            <h3 className="text-[24px] md:text-[32px] font-semibold leading-[1.14] tracking-[-0.022em] text-[#f2f2f2] text-balance">
               {t.quote.approachTitle}
             </h3>
-            <p className="text-[15px] md:text-[16px] text-[#a1a1a1]">
+            <p className="text-[15.5px] md:text-[17px] leading-[1.5] text-[#b0b0b0]">
               {t.quote.approachSubtitle}
             </p>
-            <span className="text-[12px] font-medium text-[#787878] md:hidden">
+            <span className="text-[12px] font-medium text-[#8e8e8e] md:hidden">
               {t.quote.mobileSwipeHint}
             </span>
           </Reveal>

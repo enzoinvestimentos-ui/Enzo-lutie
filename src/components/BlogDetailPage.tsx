@@ -23,10 +23,10 @@ export function BlogDetailPage({ slug, onBack }: BlogDetailPageProps) {
         <span>{t.thoughts.blogDetail.backLabel}</span>
       </button>
 
-      <article className="mx-auto max-w-[820px]">
+      <article className="mx-auto max-w-[720px]">
         <header className="mb-10 flex flex-col gap-5">
           <Reveal>
-            <div className="text-[14px] text-[#8e8e8e]">
+            <div className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               <span>{article.tag}</span>
             </div>
           </Reveal>
@@ -36,7 +36,7 @@ export function BlogDetailPage({ slug, onBack }: BlogDetailPageProps) {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="text-[20px] leading-[1.5] tracking-[-0.015em] text-[#d4d4d4]">
+            <p className="text-[19px] md:text-[21px] leading-[1.52] tracking-[-0.015em] text-[#dcdcdc]">
               {article.excerpt}
             </p>
           </Reveal>
@@ -55,22 +55,22 @@ export function BlogDetailPage({ slug, onBack }: BlogDetailPageProps) {
         <div className="flex flex-col gap-10">
           {article.sections.map((section, idx) => (
             <Reveal key={idx} delay={idx * 0.06}>
-              <section className="flex flex-col gap-4">
+              <section className="flex flex-col gap-4 border-b border-[#222222] pb-8 last:border-b-0">
                 {section.heading && (
-                  <h2 className="text-[26px] md:text-[30px] font-semibold tracking-[-0.02em] text-[#f5f5f5]">
+                  <h2 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.02em] text-[#f5f5f5]">
                     {section.heading}
                   </h2>
                 )}
                 {section.paragraphs.map((p, pIdx) => (
                   <p
                     key={pIdx}
-                    className="text-[17px] leading-[1.65] tracking-[-0.01em] text-[#a1a1a1]"
+                    className="text-[16.5px] md:text-[17px] leading-[1.68] tracking-[-0.01em] text-[#b8b8b8]"
                   >
                     {p}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="mt-2 flex flex-col gap-2.5 pl-5 list-disc text-[17px] leading-[1.55] text-[#a1a1a1]">
+                  <ul className="mt-2 flex flex-col gap-2.5 pl-5 list-disc text-[16.5px] md:text-[17px] leading-[1.6] text-[#b8b8b8]">
                     {section.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}

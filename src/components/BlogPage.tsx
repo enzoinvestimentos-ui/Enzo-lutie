@@ -11,15 +11,15 @@ export function BlogPage({ onSelectArticle }: BlogPageProps) {
 
   return (
     <main id="blog-hero" className="mx-auto w-full max-w-[1180px] px-6 pt-28 pb-16 md:pt-36 md:pb-20">
-      <div className="mb-10 md:mb-14 max-w-[740px]">
+      <div className="mb-10 md:mb-12 max-w-[680px]">
         <Reveal className="flex flex-col gap-3">
-          <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+          <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
             {t.thoughts.blogPage.kicker}
           </span>
           <h1 className="type-display-lg text-[#f2f2f2]">{t.thoughts.blogPage.title}</h1>
         </Reveal>
         <Reveal delay={0.06}>
-          <p className="mt-4 text-[17px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
+          <p className="mt-4 max-w-[56ch] text-[17px] md:text-[18px] leading-[1.56] tracking-[-0.015em] text-[#b0b0b0]">
             {t.thoughts.blogPage.subtitle}
           </p>
         </Reveal>

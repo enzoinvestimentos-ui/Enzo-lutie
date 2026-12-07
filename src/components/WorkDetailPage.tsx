@@ -75,14 +75,19 @@ export function WorkDetailPage({ slug, onBack, onSelectProject }: WorkDetailPage
       </div>
 
       {/* Estrutura de 5 decisões da copy oficial */}
-      <div className="mx-auto flex max-w-[760px] flex-col gap-10 pb-20">
+      <div className="mx-auto flex max-w-[700px] flex-col gap-9 pb-20">
         {structuredBlocks.map((block, idx) => (
           <Reveal key={block.key} delay={idx * 0.06}>
             <section className="flex flex-col gap-3 border-b border-[#252525] pb-8 last:border-b-0">
-              <h2 className="text-[26px] md:text-[30px] font-semibold tracking-[-0.02em] text-[#f5f5f5]">
-                {block.heading}
-              </h2>
-              <p className="text-[17px] leading-[1.65] tracking-[-0.01em] text-[#a1a1a1]">
+              <div className="flex items-baseline gap-3">
+                <span className="text-[13px] font-semibold tabular-nums text-[#9e1b1e]">
+                  0{idx + 1}
+                </span>
+                <h2 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.02em] text-[#f5f5f5]">
+                  {block.heading}
+                </h2>
+              </div>
+              <p className="text-[16.5px] md:text-[17px] leading-[1.68] tracking-[-0.01em] text-[#b8b8b8]">
                 {block.text}
               </p>
             </section>

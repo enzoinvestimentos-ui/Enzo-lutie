@@ -223,7 +223,7 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group/card perspective-1200 h-[340px] w-full"
+      className="group/card perspective-1200 h-[356px] sm:h-[364px] w-full"
     >
       <motion.div
         style={
@@ -254,29 +254,29 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
           >
             <motion.div
               style={{ filter: motionBlur }}
-              className="relative z-10 flex h-full flex-col justify-between"
+              className="relative z-10 flex h-full flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+                <span className="text-[12px] font-medium tracking-[0.02em] text-[#949494]">
                   {t.testimonials.cardKicker}
                 </span>
                 <RotateCw
-                  className="h-3.5 w-3.5 shrink-0 text-[#a1a1a1]/60 transition-colors duration-300 group-hover/card:text-[#9e1b1e]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#a1a1a1]/65 transition-colors duration-300 group-hover/card:text-[#9e1b1e]"
                   aria-hidden="true"
                 />
               </div>
 
             <div className="flex flex-col gap-2.5">
-              <h3 className="text-[19px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f2f2f2]">
+              <h3 className="text-[18.5px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2]">
                 {item.pillarTitle}
               </h3>
-              <p className="text-[15px] font-normal leading-[1.52] tracking-[-0.012em] text-[#a1a1a1]">
+              <p className="text-[14.5px] font-normal leading-[1.56] tracking-[-0.012em] text-[#b4b4b4]">
                 {item.statement}
               </p>
             </div>
 
-            <div className="border-t border-[#252525] pt-4">
-              <p className="text-[13px] font-medium text-[#8e8e8e]">{item.pillarSubtitle}</p>
+            <div className="border-t border-[#252525] pt-3.5">
+              <p className="text-[13px] font-medium text-[#949494]">{item.pillarSubtitle}</p>
             </div>
           </motion.div>
         </div>
@@ -315,10 +315,10 @@ export function TestimonialsSection() {
 
   return (
     <section className="relative w-full max-md:border-t max-md:border-[#1c1c1c] md:border-t md:border-[#1c1c1c] md:bg-[radial-gradient(ellipse_60%_46%_at_50%_6%,rgba(158,27,30,0.075)_0%,rgba(8,8,8,0)_74%)]">
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-14 md:py-24">
-        <div className="mb-8 md:mb-12 flex flex-col gap-3.5 max-w-[740px]">
+      <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
+        <div className="mb-10 md:mb-12 flex max-w-[680px] flex-col gap-3.5">
           <Reveal>
-            <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.testimonials.kicker}
             </span>
           </Reveal>
@@ -326,7 +326,7 @@ export function TestimonialsSection() {
             <h2 className="type-section-h2 text-[#f2f2f2]">{t.testimonials.title}</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-[17px] md:text-[19px] leading-[1.5] tracking-[-0.015em] text-[#a1a1a1]">
+            <p className="max-w-[56ch] text-[16.5px] md:text-[18.5px] leading-[1.54] tracking-[-0.015em] text-[#b0b0b0]">
               {t.testimonials.subtitle}
             </p>
           </Reveal>

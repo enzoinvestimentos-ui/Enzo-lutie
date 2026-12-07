@@ -58,8 +58,8 @@ export function ProjectCard({
       </div>
 
       <div className="card-hover-content relative z-10 flex min-w-0 flex-1 flex-col justify-between gap-4 px-1.5 pb-1.5">
-        <div className="card-project-body flex min-w-0 flex-col gap-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
-          <div className="card-ink-muted flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-[#8e8e8e] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#52524e]">
+        <div className="card-project-body flex min-w-0 flex-col gap-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5">
+          <div className="card-ink-muted flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-[#949494] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#52524e]">
             <span>{project.category}</span>
             <span aria-hidden="true">·</span>
             <span>{project.scope}</span>
@@ -69,16 +69,16 @@ export function ProjectCard({
             {project.title}
           </h3>
 
-          <p className="card-ink-body text-[15px] leading-[1.52] tracking-[-0.012em] text-[#a1a1a1] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
+          <p className="card-ink-body text-[15px] leading-[1.56] tracking-[-0.012em] text-[#b0b0b0] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
             {project.summary}
           </p>
         </div>
 
-        <div className="card-divider flex min-w-0 items-center justify-between gap-3 border-t border-[#222222] pt-3 text-[13px] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7]">
-          <span className="card-ink-sub min-w-0 text-[#8e8e8e] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#444440]">
+        <div className="card-divider flex min-w-0 items-baseline justify-between gap-3 border-t border-[#222222] pt-3.5 text-[13px] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-[#d5d1c7]">
+          <span className="card-ink-sub min-w-0 leading-[1.4] text-[#949494] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#444440]">
             {project.subtitle}
           </span>
-          <span className="card-ink-cta shrink-0 font-medium text-[#d4d4d4] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#9e1b1e]">
+          <span className="card-ink-cta shrink-0 font-medium text-[#e0e0e0] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:text-[#9e1b1e]">
             {t.projects.viewStudy}
           </span>
         </div>
@@ -96,10 +96,10 @@ export function ProjectsSection({ onSelectProject, onViewAllWork }: ProjectsSect
       id="work-section"
       className="relative w-full max-md:border-t max-md:border-[#1c1c1c] max-md:bg-[#0c0c0d] md:border-t md:border-[#1c1c1c] md:bg-[#0c0c0d] md:bg-[radial-gradient(ellipse_55%_42%_at_82%_8%,rgba(158,27,30,0.08)_0%,rgba(12,12,13,0)_74%)]"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-14 md:py-24">
-        <div className="mb-8 md:mb-10 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+      <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
+        <div className="mb-10 md:mb-12 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
           <Reveal className="flex flex-col gap-3">
-            <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.projects.kicker}
             </span>
             <h2 className="type-section-h2 max-w-[560px] text-[#f2f2f2]">{t.projects.title}</h2>
@@ -111,23 +111,23 @@ export function ProjectsSection({ onSelectProject, onViewAllWork }: ProjectsSect
 
         {/* Síntese e estrutura de decisão dos casos */}
         <HairlineRule />
-        <div className="mb-10 md:mb-12 flex flex-col gap-6 py-7 md:py-8">
-          <Reveal delay={0.04} className="flex flex-col gap-2 max-w-[740px]">
-            <p className="text-[17px] md:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-[#f2f2f2] max-md:border-l-2 max-md:border-[#9e1b1e]/80 max-md:pl-3.5">
+        <div className="flex flex-col gap-6 py-8 md:py-9">
+          <Reveal delay={0.04} className="flex flex-col gap-2 max-w-[680px]">
+            <p className="text-[17px] md:text-[19px] font-medium leading-[1.45] tracking-[-0.015em] text-[#f2f2f2]">
               {t.projects.introBold}
             </p>
-            <p className="text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
+            <p className="text-[15.5px] md:text-[16.5px] leading-[1.56] tracking-[-0.014em] text-[#b0b0b0]">
               {t.projects.introSub}
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
             {t.projects.pillars.map((pillar, idx) => (
               <div
                 key={idx}
                 onMouseMove={handleSpotlightMove}
                 onMouseLeave={handleSpotlightLeave}
-                className={`group/pillar desktop-spotlight-surface min-w-0 max-sm:rounded-xl max-sm:border max-sm:border-[#1f1f1f] max-sm:bg-[#121212]/80 max-sm:p-3 sm:rounded-xl sm:border sm:border-[#202020] sm:bg-[#121212]/75 sm:p-4 sm:transition-[transform,border-color,background-color] sm:duration-300 sm:hover:-translate-y-0.5 sm:hover:border-[#422325] sm:hover:bg-[#161212] ${
+                className={`group/pillar desktop-spotlight-surface min-w-0 rounded-xl border border-[#202020] bg-[#121212]/78 p-3.5 sm:p-4 sm:transition-[transform,border-color,background-color] sm:duration-300 sm:hover:-translate-y-0.5 sm:hover:border-[#422325] sm:hover:bg-[#161212] ${
                   idx === 4 ? 'max-sm:col-span-2' : ''
                 }`}
               >
@@ -136,11 +136,11 @@ export function ProjectsSection({ onSelectProject, onViewAllWork }: ProjectsSect
                     <span className="min-w-0 break-words text-[14px] font-semibold text-[#f2f2f2]">
                       {pillar.label}
                     </span>
-                    <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] sm:text-[#5c5c5c] sm:transition-colors sm:duration-300 sm:group-hover/pillar:text-[#9e1b1e]">
+                    <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] sm:text-[#6e6e6e] sm:transition-colors sm:duration-300 sm:group-hover/pillar:text-[#9e1b1e]">
                       0{idx + 1}
                     </span>
                   </div>
-                  <span className="text-[13px] leading-[1.45] text-[#8e8e8e] sm:transition-colors sm:duration-300 sm:group-hover/pillar:text-[#b4b4b4]">
+                  <span className="text-[13px] leading-[1.48] text-[#9a9a9a] sm:transition-colors sm:duration-300 sm:group-hover/pillar:text-[#c4c4c4]">
                     {pillar.description}
                   </span>
                 </Reveal>
@@ -148,6 +148,7 @@ export function ProjectsSection({ onSelectProject, onViewAllWork }: ProjectsSect
             ))}
           </div>
         </div>
+        <HairlineRule className="mb-10 md:mb-12" />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {featured.map((project, idx) => (

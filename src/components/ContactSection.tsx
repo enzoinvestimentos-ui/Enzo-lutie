@@ -97,37 +97,37 @@ export function ContactSection() {
       id="contact"
       className="relative w-full md:bg-[radial-gradient(ellipse_54%_52%_at_18%_82%,rgba(158,27,30,0.085)_0%,rgba(8,8,8,0)_76%)]"
     >
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-14 md:py-24">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch">
+      <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-12">
           {/* Coluna Esquerda: Narrativa em camadas para decisão de contato */}
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
             <div className="flex flex-col gap-5">
               <Reveal className="flex flex-col gap-3">
-                <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+                <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
                   {t.contact.kicker}
                 </span>
-                <h2 className="type-display-lg text-[#f2f2f2]">
+                <h2 className="type-hero-h1 max-w-[540px] text-[#f2f2f2]">
                   {t.contact.headline}
                 </h2>
               </Reveal>
 
               <Reveal delay={0.05}>
-                <p className="max-w-[520px] text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
+                <p className="max-w-[520px] text-[16px] md:text-[17.5px] leading-[1.55] tracking-[-0.015em] text-[#b0b0b0]">
                   {t.contact.intro}
                 </p>
               </Reveal>
 
               {/* Chunking dos cenários de conversa: grid interativo no mobile e desktop */}
-              <ul className="grid max-w-[540px] grid-cols-2 gap-2.5 md:gap-3 text-[13px] md:text-[14px] leading-[1.4] md:leading-[1.48] text-[#d4d4d4]">
+              <ul className="grid max-w-[540px] grid-cols-2 gap-2.5 md:gap-3 text-[13.5px] md:text-[14.5px] leading-[1.45] text-[#dcdcdc]">
                 {t.contact.scenarios.map((scenario, idx) => (
                   <li
                     key={idx}
                     onMouseMove={handleSpotlightMove}
                     onMouseLeave={handleSpotlightLeave}
-                    className="group/item desktop-spotlight-surface min-w-0 rounded-xl border border-[#222222] bg-[#111111] p-3.5 md:p-4 md:transition-[transform,border-color,background-color] md:duration-300 md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212]"
+                    className="group/item desktop-spotlight-surface h-full min-w-0 rounded-xl border border-[#222222] bg-[#111111] p-3.5 md:p-4 md:transition-[transform,border-color,background-color] md:duration-300 md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212]"
                   >
                     <Reveal delay={0.06 + idx * 0.04} className="relative z-10 flex min-w-0 flex-col gap-1.5">
-                      <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#666666] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
+                      <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
                         0{idx + 1}
                       </span>
                       <span className="min-w-0 break-words md:transition-colors md:duration-300 md:group-hover/item:text-[#f2f2f2]">
@@ -139,7 +139,7 @@ export function ContactSection() {
               </ul>
 
               <Reveal delay={0.14}>
-                <p className="max-w-[520px] text-[16px] font-medium leading-[1.55] tracking-[-0.015em] text-[#f2f2f2] max-md:border-l-2 max-md:border-[#9e1b1e]/75 max-md:pl-3.5 md:border-t md:border-[#242424] md:pt-4">
+                <p className="max-w-[520px] border-t border-[#242424] pt-4 text-[15.5px] md:text-[16px] font-medium leading-[1.55] tracking-[-0.015em] text-[#f2f2f2]">
                   {t.contact.closing}
                 </p>
               </Reveal>
@@ -235,29 +235,63 @@ export function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-                <div className="flex flex-col gap-2 pb-1">
-                  <h3
-                    className={`text-[21px] md:text-[23px] font-semibold leading-[1.24] tracking-[-0.02em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isEngaged ? 'text-[#111111]' : 'text-[#f2f2f2]'
-                    }`}
-                  >
-                    {t.contact.formTitle}
-                  </h3>
-                  <p
-                    className={`text-[14px] leading-[1.5] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isEngaged ? 'text-[#444440]' : 'text-[#a1a1a1]'
-                    }`}
-                  >
-                    {t.contact.formSubtitle}
-                  </p>
-                  <p
-                    className={`text-[14px] font-medium leading-[1.5] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isEngaged ? 'text-[#111111]' : 'text-[#f2f2f2]'
-                    }`}
-                  >
-                    {t.contact.formClosing}
-                  </p>
-                </div>
+                {(() => {
+                  const subtitleSentences = t.contact.formSubtitle
+                    .split(/(?<=[.?])\s+/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  const closingSentences = t.contact.formClosing
+                    .split(/(?<=[.?])\s+/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  const closingLead =
+                    closingSentences.length > 1
+                      ? closingSentences.slice(0, -1).join(' ')
+                      : '';
+                  const closingHighlight =
+                    closingSentences.length > 1
+                      ? closingSentences[closingSentences.length - 1]
+                      : t.contact.formClosing;
+
+                  return (
+                    <div
+                      className={`flex flex-col gap-3 border-b pb-5 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isEngaged ? 'border-[#dad6cc]' : 'border-[#232323]'
+                      }`}
+                    >
+                      <h3
+                        className={`text-[21px] md:text-[23px] font-semibold leading-[1.22] tracking-[-0.02em] text-balance transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isEngaged ? 'text-[#111111]' : 'text-[#f2f2f2]'
+                        }`}
+                      >
+                        {t.contact.formTitle}
+                      </h3>
+                      <div
+                        className={`flex flex-col gap-2 text-[14px] md:text-[14.5px] leading-[1.55] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isEngaged ? 'text-[#444440]' : 'text-[#b0b0b0]'
+                        }`}
+                      >
+                        {subtitleSentences.map((sentence) => (
+                          <p key={sentence}>{sentence}</p>
+                        ))}
+                      </div>
+                      <p
+                        className={`text-[14px] md:text-[14.5px] leading-[1.55] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isEngaged ? 'text-[#2a2a28]' : 'text-[#dcdcdc]'
+                        }`}
+                      >
+                        {closingLead && <span>{closingLead} </span>}
+                        <span
+                          className={`font-semibold transition-colors duration-500 ${
+                            isEngaged ? 'text-[#111111]' : 'text-[#f5f5f5]'
+                          }`}
+                        >
+                          {closingHighlight}
+                        </span>
+                      </p>
+                    </div>
+                  );
+                })()}
 
                 <div className="flex flex-col gap-2">
                   <label

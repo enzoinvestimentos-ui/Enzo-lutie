@@ -30,14 +30,14 @@ export function Footer({ onNavigate }: FooterProps) {
       <div ref={linksContainerRef} className="pt-12 pb-12 md:pt-14 md:pb-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Assinatura e posicionamento à esquerda */}
-          <Reveal className="md:col-span-5 flex flex-col gap-3">
-            <p className="max-w-[360px] text-[22px] md:text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#f2f2f2]">
+          <Reveal className="md:col-span-5 flex flex-col gap-2.5">
+            <p className="max-w-[360px] text-[22px] md:text-[26px] font-medium leading-[1.22] tracking-[-0.02em] text-[#f2f2f2]">
               {t.footer.headline}
             </p>
-            <p className="text-[15px] font-semibold tracking-[-0.015em] text-[#d4d4d4]">
+            <p className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#d4d4d4]">
               {t.footer.subheadline}
             </p>
-            <p className="max-w-[360px] text-[15px] leading-[1.5] tracking-[-0.015em] text-[#a1a1a1]">
+            <p className="max-w-[360px] text-[14.5px] leading-[1.55] tracking-[-0.014em] text-[#9a9a9a]">
               {t.footer.description}
             </p>
           </Reveal>

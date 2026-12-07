@@ -147,20 +147,20 @@ function MobileDiagnosticRow({
       onMouseLeave={handleSpotlightLeave}
       className="mobile-diagnostic-row desktop-spotlight-surface group/diag py-3.5 transition-[background-color,border-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:rounded-xl max-md:border max-md:border-[#222222] max-md:bg-[#101010] max-md:px-4 max-md:py-3.5 md:-mx-4 md:rounded-xl md:border md:border-transparent md:px-4 md:py-4 md:hover:-translate-y-0.5 md:hover:border-[#362021] md:hover:bg-[#141111]/90"
     >
-      <Reveal delay={delay} className="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3">
-        <div className="flex items-center gap-2 sm:w-[138px] sm:shrink-0">
+      <Reveal delay={delay} className="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:w-[152px] sm:shrink-0">
           <span
             aria-hidden="true"
             className="mobile-diagnostic-dot inline-block h-1.5 w-1.5 rounded-full bg-[#4a4a4a] transition-[background-color,box-shadow] duration-500 md:hidden"
           />
-          <span className="text-[11px] font-semibold tabular-nums text-[#787878] md:text-[#5c5c5c] md:transition-colors md:duration-300 md:group-hover/diag:text-[#9e1b1e]">
+          <span className="text-[12px] font-semibold tabular-nums text-[#8e8e8e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/diag:text-[#9e1b1e]">
             {indexLabel}
           </span>
-          <span className="text-[14px] font-semibold text-[#f2f2f2] md:transition-transform md:duration-300 md:group-hover/diag:translate-x-0.5">
+          <span className="text-[14.5px] font-semibold text-[#f2f2f2] md:transition-transform md:duration-300 md:group-hover/diag:translate-x-0.5">
             {title}
           </span>
         </div>
-        <span className="text-[15px] leading-[1.5] text-[#a1a1a1] md:transition-colors md:duration-300 md:group-hover/diag:text-[#d4d4d4]">
+        <span className="text-[15px] leading-[1.5] text-[#b0b0b0] md:transition-colors md:duration-300 md:group-hover/diag:text-[#e5e5e5]">
           {description}
         </span>
       </Reveal>
@@ -361,6 +361,32 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
     };
   }, []);
 
+  const splitSentences = (text: string): string[] =>
+    text
+      .split(/(?<=[.?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const leadPrimarySentences = splitSentences(t.hero.leadPrimary);
+  const heroContextLine = leadPrimarySentences[0] ?? t.hero.leadPrimary;
+  const heroSymptoms = leadPrimarySentences.slice(1);
+
+  const leadSecondarySentences = splitSentences(t.hero.leadSecondary);
+  const heroPivotLine =
+    leadSecondarySentences.length >= 2
+      ? `${leadSecondarySentences[0]} ${leadSecondarySentences[1]}`
+      : t.hero.leadSecondary;
+  const heroActionLine =
+    leadSecondarySentences.length > 2 ? leadSecondarySentences.slice(2).join(' ') : '';
+
+  const diagnosisIntroSentences = splitSentences(t.diagnosis.intro);
+  const diagnosisTemptationSentences = splitSentences(t.diagnosis.temptation);
+  const temptationLead = diagnosisTemptationSentences[0] ?? t.diagnosis.temptation;
+  const temptationQuestion =
+    diagnosisTemptationSentences.length > 1
+      ? diagnosisTemptationSentences.slice(1).join(' ')
+      : '';
+
   return (
     <div ref={containerRef} className="relative w-full">
       {/* Camada Sticky 3D do Retrato montada somente no desktop */}
@@ -373,21 +399,21 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
         id="hero-section"
         className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1180px] flex-col justify-between px-6 pt-24 pb-8 md:pt-28 md:pb-10 lg:min-h-screen"
       >
-        <div className="my-auto grid w-full grid-cols-1 items-center gap-8 py-4 md:gap-10 md:py-6 lg:grid-cols-12">
-          {/* Coluna Esquerda: Hierarquia clara em camadas (Kicker -> H1 -> Posicionamento -> CTA) */}
-          <div className="lg:col-span-7 flex flex-col items-start gap-5 md:gap-6">
+        <div className="my-auto grid w-full grid-cols-1 items-center gap-8 py-3 md:gap-10 md:py-5 lg:grid-cols-12">
+          {/* Coluna Esquerda: Hierarquia clara em camadas (Kicker -> H1 -> Contexto escaneável -> Tese -> CTA) */}
+          <div className="lg:col-span-7 flex flex-col items-start gap-4 md:gap-5">
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
               className="flex items-center"
             >
-              <span className="text-[13px] font-medium tracking-[0.02em] text-[#a1a1a1]">
+              <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
                 {t.hero.kicker}
               </span>
             </motion.div>
 
-            <h1 className="type-display-lg text-[#f2f2f2]">
+            <h1 className="type-hero-h1 max-w-[610px] text-[#f2f2f2]">
               {headlineWords.map((word, idx) => (
                 <Fragment key={idx}>
                   {idx > 0 && ' '}
@@ -405,11 +431,40 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.06, ease: EDITORIAL_EASE }}
-              className="flex max-w-[560px] flex-col gap-3 text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]"
+              className="flex max-w-[550px] flex-col gap-3.5 tracking-[-0.015em]"
             >
-              <p>{t.hero.leadPrimary}</p>
-              <p>{t.hero.leadSecondary}</p>
-              <p className="font-medium text-[#f2f2f2] max-md:border-l-2 max-md:border-[#9e1b1e] max-md:pl-3.5 md:border-t md:border-[#222222] md:pt-3.5">
+              <div className="flex flex-col gap-2">
+                <p className="text-[16px] md:text-[17.5px] leading-[1.52] text-[#b0b0b0]">
+                  {heroContextLine}
+                </p>
+                {heroSymptoms.length > 0 && (
+                  <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1 text-[14.5px] md:text-[15.5px] font-medium leading-[1.42] text-[#e0e0e0]">
+                    {heroSymptoms.map((symptom, idx) => (
+                      <Fragment key={symptom}>
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="hidden sm:inline text-[#9e1b1e]">
+                            ·
+                          </span>
+                        )}
+                        <span>{symptom}</span>
+                      </Fragment>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <p className="text-[16px] md:text-[17.5px] font-medium leading-[1.48] text-[#ededed]">
+                  {heroPivotLine}
+                </p>
+                {heroActionLine && (
+                  <p className="text-[15px] md:text-[16px] leading-[1.58] text-[#a4a4a4]">
+                    {heroActionLine}
+                  </p>
+                )}
+              </div>
+
+              <p className="border-t border-[#242424] pt-3 text-[15.5px] md:text-[16.5px] font-medium leading-[1.52] text-[#f2f2f2]">
                 {t.hero.leadThesis}
               </p>
             </motion.div>
@@ -418,7 +473,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.12, ease: EDITORIAL_EASE }}
-              className="flex flex-col items-start gap-2.5 pt-1 md:pt-2"
+              className="flex flex-col items-start gap-2.5 pt-1"
             >
               <div className="flex flex-wrap items-center gap-3.5 md:gap-4">
                 <ArrowButton label={t.hero.ctaPrimary} href={WHATSAPP_CONTACT_URL} variant="primary" />
@@ -431,7 +486,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                   <RollingText text={t.hero.ctaSecondary} />
                 </button>
               </div>
-              <p className="text-[13px] font-medium tracking-[0.01em] text-[#8e8e8e]">
+              <p className="text-[13px] font-medium tracking-[0.01em] text-[#969696]">
                 {t.hero.ctaNote}
               </p>
             </motion.div>
@@ -480,32 +535,45 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
         id="bio-section"
         className="relative z-10 w-full max-md:border-t max-md:border-[#1a1a1a] max-md:bg-[radial-gradient(ellipse_90%_55%_at_50%_0%,rgba(158,27,30,0.085)_0%,rgba(8,8,8,0)_100%)] md:border-t md:border-[#1a1a1a]/90 md:bg-[radial-gradient(ellipse_55%_55%_at_76%_24%,rgba(158,27,30,0.09)_0%,rgba(8,8,8,0)_74%)]"
       >
-        <div className="mx-auto flex w-full max-w-[1180px] items-center px-6 py-14 md:py-20 lg:min-h-screen lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1180px] items-center px-6 py-16 md:py-24 lg:min-h-screen">
           <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Espaçador Esquerdo ocupado visualmente pelo Retrato Sticky no Desktop */}
             <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
 
-            {/* Coluna Direita: Leitura por camadas com chunking dos diagnósticos */}
+            {/* Coluna Direita: Leitura por camadas com escaneabilidade dos sinais de gargalo */}
             <div className="lg:col-span-6 flex flex-col items-start gap-5 md:gap-6 max-w-[560px]">
               <Reveal className="flex flex-col gap-3">
-                <div className="flex items-center gap-2">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#9e1b1e] md:hidden" />
-                  <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
-                    {t.diagnosis.kicker}
-                  </span>
-                </div>
-                <h2 className="text-[30px] sm:text-[38px] md:text-[46px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#f2f2f2] text-balance">
+                <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
+                  {t.diagnosis.kicker}
+                </span>
+                <h2 className="text-[28px] sm:text-[36px] md:text-[42px] font-semibold leading-[1.1] tracking-[-0.025em] text-[#f2f2f2] text-balance">
                   {t.diagnosis.headline}
                 </h2>
               </Reveal>
 
-              <Reveal delay={0.05} className="flex flex-col gap-3">
-                <p className="text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
-                  {t.diagnosis.intro}
-                </p>
-                <p className="text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em] text-[#d4d4d4]">
-                  {t.diagnosis.temptation}
-                </p>
+              <Reveal delay={0.05} className="flex w-full flex-col gap-4">
+                <ul className="flex flex-col divide-y divide-[#1a1a1a] border-y border-[#1a1a1a] text-[15px] md:text-[16px] leading-[1.5] tracking-[-0.012em]">
+                  {diagnosisIntroSentences.map((sentence, idx) => {
+                    const isLast = idx === diagnosisIntroSentences.length - 1;
+                    return (
+                      <li
+                        key={sentence}
+                        className={`py-2 ${
+                          isLast ? 'font-medium text-[#ededed]' : 'text-[#b0b0b0]'
+                        }`}
+                      >
+                        {sentence}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em]">
+                  <p className="text-[#a4a4a4]">{temptationLead}</p>
+                  {temptationQuestion && (
+                    <p className="font-medium text-[#f2f2f2]">{temptationQuestion}</p>
+                  )}
+                </div>
               </Reveal>
 
               {/* Chunking visual dos 3 contrastes centrais com revelação progressiva no scroll */}
@@ -522,8 +590,8 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                 ))}
               </div>
 
-              <Reveal delay={0.14}>
-                <p className="text-[16px] md:text-[17px] leading-[1.55] tracking-[-0.015em] text-[#d4d4d4] max-md:rounded-xl max-md:border max-md:border-[#242424] max-md:bg-[#121212]/90 max-md:p-4 md:rounded-xl md:border md:border-[#242424] md:bg-[#121212]/75 md:p-5 md:transition-colors md:duration-500 md:hover:border-[#3c2324] md:hover:bg-[#151212]">
+              <Reveal delay={0.14} className="w-full">
+                <p className="text-[15.5px] md:text-[16.5px] leading-[1.55] tracking-[-0.015em] text-[#e0e0e0] rounded-xl border border-[#242424] bg-[#121212]/80 p-4 md:p-5 md:transition-colors md:duration-500 md:hover:border-[#3c2324] md:hover:bg-[#151212]">
                   {t.diagnosis.closing}
                 </p>
               </Reveal>

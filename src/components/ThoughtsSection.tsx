@@ -46,8 +46,8 @@ export function ArticleCard({
           entranceDelay={index * 0.06}
           className="card-media-img h-full w-full object-cover opacity-90 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
-        <div className="card-scrim-dark absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/60 to-[#080808]/20 opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-0" />
-        <div className="card-scrim-light absolute inset-0 bg-gradient-to-t from-[#f1efe9] via-[#f1efe9]/90 to-[#f1efe9]/25 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100" />
+        <div className="card-scrim-dark absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/76 to-[#080808]/25 opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-0" />
+        <div className="card-scrim-light absolute inset-0 bg-gradient-to-t from-[#f1efe9] via-[#f1efe9]/92 to-[#f1efe9]/25 opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100" />
       </div>
 
       <span
@@ -57,16 +57,16 @@ export function ArticleCard({
         <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
       </span>
 
-      <div className="card-hover-content card-hover-content-lift relative z-10 flex min-w-0 flex-col gap-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
-        <div className="card-ink-muted text-[13px] font-normal text-[#a1a1a1] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#52524e]">
+      <div className="card-hover-content card-hover-content-lift relative z-10 flex min-w-0 flex-col gap-2.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
+        <div className="card-ink-muted text-[13px] font-medium text-[#b0b0b0] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#52524e]">
           <span>{article.tag}</span>
         </div>
 
-        <h3 className="card-ink-title text-[22px] md:text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#111111]">
+        <h3 className="card-ink-title text-[21px] md:text-[23px] font-semibold leading-[1.22] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#111111]">
           {article.title}
         </h3>
 
-        <p className="card-ink-body text-[15px] leading-[1.5] tracking-[-0.015em] text-[#d4d4d4] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
+        <p className="card-ink-body text-[15px] leading-[1.54] tracking-[-0.012em] text-[#dcdcdc] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-[#2a2a28]">
           {article.excerpt}
         </p>
       </div>
@@ -84,23 +84,25 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
 
   return (
     <section className="relative w-full max-md:border-y max-md:border-[#1c1c1c] max-md:bg-[#0c0b0b] md:border-y md:border-[#1c1c1c] md:bg-[#0c0b0b] md:bg-[radial-gradient(ellipse_55%_48%_at_80%_20%,rgba(158,27,30,0.075)_0%,rgba(12,11,11,0)_74%)]">
-      <div className="mx-auto w-full max-w-[1180px] px-6 py-14 md:py-24">
-        <div className="mb-10 md:mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div className="mx-auto w-full max-w-[1180px] px-6 py-16 md:py-24">
+        <div className="mb-10 md:mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <Reveal className="lg:col-span-5 flex flex-col gap-3">
-            <span className="text-[13px] font-medium tracking-[0.02em] text-[#8e8e8e]">
+            <span className="text-[13px] font-medium tracking-[0.02em] text-[#9a9a9a]">
               {t.thoughts.kicker}
             </span>
             <h2 className="type-section-h2 text-[#f2f2f2]">{t.thoughts.title}</h2>
           </Reveal>
 
-          <div className="lg:col-span-7 flex flex-col gap-3 text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
+          <div className="lg:col-span-7 flex max-w-[60ch] flex-col gap-3 tracking-[-0.015em]">
             <Reveal delay={0.05}>
-              <p className="font-medium text-[#f2f2f2] max-md:border-l-2 max-md:border-[#9e1b1e]/80 max-md:pl-3.5 md:border-t md:border-[#242424] md:pt-4">
+              <p className="text-[17.5px] md:text-[19.5px] font-medium leading-[1.45] text-[#f2f2f2]">
                 {t.thoughts.leadPrimary}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p>{t.thoughts.leadSecondary}</p>
+              <p className="text-[15.5px] md:text-[17px] leading-[1.58] text-[#b0b0b0]">
+                {t.thoughts.leadSecondary}
+              </p>
             </Reveal>
           </div>
         </div>
@@ -121,15 +123,15 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
               className="card-interactive group/card flex h-full min-h-[300px] min-w-0 md:min-h-[460px] flex-col justify-between gap-6 rounded-2xl border border-[#252525] bg-[#151515] p-6 text-[#f2f2f2] transition-[transform,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#e2dfd7] hover:bg-[#f1efe9] hover:shadow-[0_26px_54px_-24px_rgba(0,0,0,0.85)]"
             >
               <div className="card-hover-content relative z-10 flex min-w-0 flex-1 flex-col justify-between gap-6">
-                <div className="card-ink-muted text-[13px] font-medium text-[#8e8e8e] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#52524e]">
+                <div className="card-ink-muted text-[13px] font-medium text-[#949494] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#52524e]">
                   <span>{t.thoughts.synthesisTag}</span>
                 </div>
 
                 <div className="my-auto flex flex-col gap-3.5">
-                  <h3 className="card-ink-title text-[22px] md:text-[24px] font-semibold leading-[1.22] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#111111]">
+                  <h3 className="card-ink-title text-[21px] md:text-[23px] font-semibold leading-[1.24] tracking-[-0.02em] text-[#f2f2f2] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#111111]">
                     {t.thoughts.synthesisTitle}
                   </h3>
-                  <p className="card-ink-caps text-[15px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#3a3a38]">
+                  <p className="card-ink-caps text-[15px] leading-[1.56] tracking-[-0.014em] text-[#b0b0b0] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:text-[#3a3a38]">
                     {t.thoughts.synthesisBody}
                   </p>
                 </div>
