@@ -842,9 +842,9 @@ export function SocialProofSection() {
       </div>
 
       {/* Conteúdo editorial flutuando com leveza sobre as ondas */}
-      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 py-14 md:py-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 pt-20 pb-48 md:pt-28 md:pb-56">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-3.5 max-w-[600px] lg:col-span-7">
+          <div className="flex flex-col gap-4 max-w-[620px] lg:col-span-7">
             <Reveal y={14} blur={4} duration={0.78}>
               <motion.div
                 style={
@@ -890,10 +890,48 @@ export function SocialProofSection() {
                 }
                 className="origin-left md:will-change-transform"
               >
-                <p className="text-[17px] md:text-[19px] leading-[1.5] tracking-[-0.015em] text-[#3f3f3c]">
+                <p className="text-[18px] md:text-[21px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#111111]">
                   {t.socialProof.subtitle}
                 </p>
               </motion.div>
+            </Reveal>
+
+            <Reveal delay={0.12} y={12} blur={0} duration={0.7}>
+              <div className="grid grid-cols-1 gap-4 border-y border-[#d5d1c7] py-4 sm:grid-cols-2 sm:gap-6">
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#52524e]">
+                    {t.socialProof.beforeLabel}
+                  </span>
+                  <ul className="flex flex-col gap-2 text-[15px] leading-[1.48] text-[#3f3f3c]">
+                    {t.socialProof.beforeItems.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#787872]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#9e1b1e]">
+                    {t.socialProof.afterLabel}
+                  </span>
+                  <ul className="flex flex-col gap-2 text-[15px] font-medium leading-[1.48] text-[#111111]">
+                    {t.socialProof.afterItems.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9e1b1e]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15} y={12} blur={0} duration={0.7}>
+              <p className="text-[16px] md:text-[17px] font-medium leading-[1.52] tracking-[-0.015em] text-[#111111]">
+                {t.socialProof.closing}
+              </p>
             </Reveal>
           </div>
 

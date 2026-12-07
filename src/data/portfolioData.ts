@@ -9,6 +9,8 @@ export interface ApproachStep {
   number: string;
   title: string;
   description: string;
+  questions?: string[];
+  result?: string;
 }
 
 export interface ProjectDecisionPillar {

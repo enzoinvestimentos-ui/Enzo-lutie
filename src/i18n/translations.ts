@@ -43,8 +43,10 @@ export interface SiteTranslations {
     kicker: string;
     headline: string;
     leadPrimary: string;
+    leadSecondary: string;
     leadThesis: string;
     ctaPrimary: string;
+    ctaNote: string;
     ctaSecondary: string;
     portraitAria: string;
     portraitMobileHint: string;
@@ -60,6 +62,7 @@ export interface SiteTranslations {
     kicker: string;
     headline: string;
     intro: string;
+    temptation: string;
     rows: [
       { indexLabel: string; title: string; description: string },
       { indexLabel: string; title: string; description: string },
@@ -73,8 +76,10 @@ export interface SiteTranslations {
     kicker: string;
     manifesto: string;
     subcopy: string;
+    subcopySecondary: string;
     approachKicker: string;
     approachTitle: string;
+    approachSubtitle: string;
     mobileSwipeHint: string;
     steps: ApproachStep[];
   };
@@ -116,6 +121,11 @@ export interface SiteTranslations {
     kicker: string;
     title: string;
     subtitle: string;
+    beforeLabel: string;
+    beforeItems: string[];
+    afterLabel: string;
+    afterItems: string[];
+    closing: string;
     video: VideoTestimonialItem;
     placeholderBadge: string;
     watchLabel: string;
@@ -165,9 +175,11 @@ export interface SiteTranslations {
     intro: string;
     scenarios: [string, string, string, string];
     closing: string;
+    ctaPrimary: string;
     socialEmailLabel: string;
     formTitle: string;
     formSubtitle: string;
+    formClosing: string;
     nameLabel: string;
     namePlaceholder: string;
     emailLabel: string;
@@ -176,6 +188,7 @@ export interface SiteTranslations {
     projectPlaceholder: string;
     errorRequired: string;
     submitLabel: string;
+    submitNote: string;
     successTitle: string;
     successBodyPrefix: string;
     successBodySuffix: string;
@@ -184,6 +197,7 @@ export interface SiteTranslations {
   footer: {
     headline: string;
     subheadline: string;
+    description: string;
     navTitle: string;
     navItems: {
       home: string;
@@ -193,6 +207,7 @@ export interface SiteTranslations {
       contact: string;
     };
     channelsTitle: string;
+    handle: string;
     emailChannel: string;
     signatureTitle: string;
     signatureSubtitle: string;
@@ -204,15 +219,15 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
   pt: {
     seo: {
       htmlLang: 'pt-BR',
-      title: 'Estratégia de negócios, processos e tecnologia',
+      title: 'Método Escolha Óbvia · Enzo Lutiê',
       description:
-        'Ajudo empresas a identificar oportunidades, superar gargalos e transformar necessidades de negócio em soluções que conectam estratégia comercial, processos e tecnologia.',
-      ogTitle: 'Estratégia de negócios, processos e tecnologia',
+        'Seu cliente tem 50 opções. Eu faço ele te escolher. Identifico onde você perde clientes, organizo o que trava a operação e transformo sua empresa na escolha óbvia.',
+      ogTitle: 'Método Escolha Óbvia · Enzo Lutiê',
       ogDescription:
-        'Negócios primeiro. Tecnologia com propósito. Estratégia, processos e soluções digitais.',
+        'Estratégia, organização e posicionamento para empresas que querem ser escolhidas.',
     },
     intro: {
-      subtitle: 'Estratégia · Processos · Tecnologia',
+      subtitle: 'Método Escolha Óbvia',
     },
     nav: {
       brand: 'Enzo Lutiê',
@@ -225,251 +240,262 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       switchToEnAria: 'Alternar idioma para Inglês',
       items: {
         home: 'Início',
-        diagnosis: 'Diagnóstico',
-        practice: 'Atuação',
+        diagnosis: 'O Problema',
+        practice: 'Método',
         projects: 'Projetos',
         about: 'Sobre',
       },
-      cta: 'Vamos conversar',
+      cta: 'Fazer diagnóstico',
     },
     hero: {
-      kicker: 'Enzo Lutiê · Negócios, estratégia comercial e tecnologia',
-      headline: 'Estratégia de negócios, processos e tecnologia.',
+      kicker: 'Método Escolha Óbvia',
+      headline: 'Seu cliente tem 50 opções. Eu faço ele te escolher.',
       leadPrimary:
-        'Ajudo empresas a identificar oportunidades, superar gargalos e conectar estratégia comercial, operação e soluções digitais para melhorar resultados.',
-      leadThesis: 'A tecnologia entra como parte da solução, não como ponto de partida.',
-      ctaPrimary: 'Vamos conversar',
-      ctaSecondary: 'Conhecer projetos',
+        'Enquanto você disputa atenção e preço, oportunidades estão se perdendo na operação. Mensagens sem resposta. Contatos que esfriam. Uma empresa que ainda depende demais de você.',
+      leadSecondary:
+        'Sua empresa não precisa de mais uma ferramenta. Precisa ser a escolha óbvia. Eu identifico onde você perde clientes, organizo o que trava a operação e mostro o que realmente precisa ser feito.',
+      leadThesis:
+        'Eu não vendo ferramenta. Primeiro descubro o que está impedindo sua empresa de funcionar melhor.',
+      ctaPrimary: 'Quero ser a Escolha Óbvia',
+      ctaNote: 'Diagnóstico gratuito de 30 minutos. Sem compromisso.',
+      ctaSecondary: 'Conhecer o método',
       portraitAria: 'Alternar cartão do retrato',
       portraitMobileHint: 'Toque ou role para girar',
       portraitDesktopHint: 'Clique para girar',
       portraitFrontAlt: 'Retrato editorial em preto e branco',
       portraitBackAlt: 'Retrato editorial em fundo vermelho',
-      portraitFallback: 'Estratégia & Tecnologia',
-      bottomKeywords: 'Estratégia · Processos · Tecnologia',
-      bottomPartners: 'Lumo · Krios Creative',
+      portraitFallback: 'Método Escolha Óbvia',
+      bottomKeywords: 'Estratégia · Organização · Posicionamento',
+      bottomPartners: '@enzolutie',
       bottomYear: '©2026',
     },
     diagnosis: {
-      kicker: 'Diagnóstico',
-      headline: 'O problema, muitas vezes, está antes da tecnologia.',
+      kicker: 'O Problema',
+      headline: 'Você não precisa de outro CRM. Precisa parar de perder clientes por desorganização.',
       intro:
-        'É comum empresas investirem em sites, sistemas e automações sem resolver o que motivou o investimento:',
+        'A equipe demora para responder no WhatsApp. Os contatos chegam e ninguém acompanha de verdade. A agenda trava quando você não está. Cada setor funciona de um jeito. E a empresa ainda depende demais da sua presença.',
+      temptation:
+        'Aí vem a tentação: contratar um CRM, automatizar o atendimento, fazer um site novo. Mas a pergunta que quase ninguém faz é esta: se o processo está desorganizado, por que colocar uma ferramenta em cima dele resolveria alguma coisa?',
       rows: [
         {
           indexLabel: '01',
-          title: 'Novo CRM',
-          description: 'Não organiza, por si só, um processo comercial desestruturado.',
+          title: 'CRM',
+          description: 'CRM não organiza.',
         },
         {
           indexLabel: '02',
-          title: 'Novo site',
-          description: 'Não resolve uma comunicação que não deixa claro o valor da empresa.',
+          title: 'Automação',
+          description: 'Automação não corrige processo ruim.',
         },
         {
           indexLabel: '03',
-          title: 'Automação',
-          description: 'Não corrige um processo que nunca foi bem definido.',
+          title: 'Site novo',
+          description: 'Site novo não resolve posicionamento fraco.',
         },
       ],
       closing:
-        'Por isso, minha primeira preocupação é entender a operação, os objetivos e a experiência dos clientes para direcionar soluções que realmente evoluem o negócio.',
-      cta: 'Vamos conversar',
+        'Você só acelera a bagunça. O problema raramente é falta de ferramenta. É não saber o que precisa ser organizado antes de usá-la.',
+      cta: 'Quero fazer meu diagnóstico',
     },
     quote: {
-      sectionAria: 'Abordagem e Critério',
-      kicker: 'Critério de Trabalho',
-      manifesto:
-        'Não acredito em aplicar ferramentas ou metodologias simplesmente porque estão em alta.',
+      sectionAria: 'A Grande Ideia e O Método',
+      kicker: 'A Grande Ideia',
+      manifesto: 'O cliente não escolhe o melhor. Ele escolhe o óbvio.',
       subcopy:
-        'Cada empresa possui uma realidade, estrutura e momento próprios. Antes de definir o que fazer, compreendo o contexto para identificar onde uma mudança gera valor real.',
-      approachKicker: 'Método em quatro etapas',
-      approachTitle: 'Como transformo diagnóstico em execução',
+        'Quem é óbvio não precisa convencer o tempo todo. Não disputa preço. Não fica refém de comparação.',
+      subcopySecondary:
+        'A Escolha Óbvia é o método que faz sua empresa ser percebida e escolhida com mais naturalidade — porque a operação funciona e a presença comunica valor com clareza.',
+      approachKicker: 'O Método',
+      approachTitle: 'Antes de ser escolhido, seu negócio precisa funcionar como deveria.',
+      approachSubtitle: 'O método acontece em três etapas:',
       mobileSwipeHint: 'Deslize as etapas →',
       steps: [
         {
           number: '01',
-          title: 'Entendimento do negócio',
-          description:
-            'Conhecer a empresa, seus objetivos, operação, clientes e os desafios que fazem parte da rotina.',
+          title: 'Diagnóstico do Gargalo',
+          description: 'Descobrimos exatamente onde as oportunidades estão sendo perdidas.',
+          questions: [
+            'Onde trava?',
+            'Quem decide de verdade?',
+            'O que já existe e não está sendo usado direito?',
+          ],
+          result: 'Resultado: clareza sobre o principal gargalo — antes de qualquer ferramenta.',
         },
         {
           number: '02',
-          title: 'Diagnóstico de gargalos',
+          title: 'Organização',
           description:
-            'Identificar oportunidades comerciais, processos ineficientes e pontos de desconexão entre estratégia e execução.',
+            'Estruturamos processos comerciais, atendimento e acompanhamento de contatos para reduzir a dependência do dono e fazer a empresa funcionar com mais autonomia.',
+          result:
+            'Resultado: operação mais clara, responsabilidades definidas e menos apagar incêndio.',
         },
         {
           number: '03',
-          title: 'Direcionamento integrado',
+          title: 'Tornar-se a Escolha Óbvia',
           description:
-            'Estruturar um caminho coerente conectando estratégia, comunicação, processos e tecnologia.',
-        },
-        {
-          number: '04',
-          title: 'Coordenação e entrega',
-          description:
-            'Transformar o direcionamento em soluções concretas, conectando as competências necessárias para tirar as ideias do papel.',
+            'Com a operação organizada, alinhamos posicionamento, comunicação e presença digital. Ferramentas só entram quando fazem sentido para a estratégia.',
+          result:
+            'Resultado: sua empresa deixa de disputar atenção e passa a ser escolhida com mais naturalidade.',
         },
       ],
     },
     services: {
-      kicker: 'Frentes integradas',
-      title: 'Áreas de Atuação',
+      kicker: 'Na prática',
+      title: 'Onde atuamos para sua empresa funcionar sem travar',
       subtitle:
-        'Áreas que costumam ser tratadas de forma isolada, mas que precisam operar juntas para gerar resultado.',
+        'Cada frente resolve um gargalo real antes de colocar qualquer ferramenta em cima da operação.',
       items: [
         {
-          id: 'comercial',
-          title: 'Estratégia Comercial',
+          id: 'atendimento',
+          title: 'Atendimento e WhatsApp',
           description:
-            'Mapeamento da jornada do cliente e estruturação do processo de vendas para ampliar aquisição e oportunidades de conversão.',
-          capabilities: ['Jornada do cliente', 'Processos de venda', 'Conversão'],
+            'Fluxo claro de resposta e acompanhamento para que mensagens não se percam e contatos não esfriem na entrada.',
+          capabilities: ['Resposta ágil', 'Acompanhamento', 'Zero contatos perdidos'],
         },
         {
-          id: 'processos',
-          title: 'Processos e Operação',
+          id: 'comercial',
+          title: 'Processo Comercial',
           description:
-            'Análise e organização de fluxos de trabalho para reduzir gargalos e integrar atividades entre diferentes áreas da empresa.',
-          capabilities: ['Fluxos de trabalho', 'Gargalos', 'Integração'],
+            'Critérios de condução, responsabilidades definidas e visibilidade real sobre cada oportunidade até o fechamento.',
+          capabilities: ['Etapas claras', 'Previsibilidade', 'Menos improviso'],
+        },
+        {
+          id: 'operacao',
+          title: 'Autonomia Operacional',
+          description:
+            'Alinhamento entre setores e agenda para reduzir a dependência da sua presença constante e evitar o apagar incêndio.',
+          capabilities: ['Responsabilidades', 'Agenda fluida', 'Autonomia da equipe'],
         },
         {
           id: 'posicionamento',
-          title: 'Posicionamento e Experiência Digital',
+          title: 'Posicionamento e Presença Digital',
           description:
-            'Direcionamento de experiências digitais que fortalecem o posicionamento, comunicam valor com clareza e facilitam a relação com clientes.',
-          capabilities: ['Posicionamento', 'Comunicação de ofertas', 'Relacionamento'],
-        },
-        {
-          id: 'tecnologia',
-          title: 'Tecnologia e Implementação',
-          description:
-            'Desenvolvimento de sites, sistemas, CRM, integrações e automações sempre orientados às necessidades e objetivos reais da operação.',
-          capabilities: ['Sites e sistemas', 'CRM', 'Integrações e automações'],
+            'Comunicação clara de valor e ferramentas escolhidas sob medida para que sua empresa seja percebida como a escolha óbvia.',
+          capabilities: ['Clareza de valor', 'Presença digital', 'Tecnologia com critério'],
         },
       ],
     },
     projects: {
       kicker: 'Direcionamento aplicado',
       title: 'Projetos',
-      cta: 'Explorar projetos selecionados',
-      introBold: 'Uma boa ideia só gera valor quando consegue se transformar em algo concreto.',
+      cta: 'Explorar casos aplicados',
+      introBold: 'Ferramentas só entram quando fazem sentido para a estratégia.',
       introSub:
-        'Cada projeto parte de um desafio real e apresenta o raciocínio por trás das decisões em cinco camadas:',
+        'Cada projeto parte de um gargalo real de operação e percorre cinco camadas até tornar a empresa a escolha óbvia:',
       viewStudy: 'Ver estudo',
       pillars: [
         {
           label: 'Contexto',
-          description: 'a realidade da empresa e sua necessidade.',
+          description: 'a realidade da operação e o que estava travando.',
         },
         {
-          label: 'Desafio',
-          description: 'o problema ou oportunidade identificada.',
+          label: 'Gargalo',
+          description: 'onde oportunidades estavam sendo perdidas.',
         },
         {
-          label: 'Direcionamento',
-          description: 'as decisões e estratégias adotadas.',
+          label: 'Organização',
+          description: 'o que foi alinhado antes de qualquer ferramenta.',
         },
         {
-          label: 'Solução',
-          description: 'o que foi planejado, desenvolvido ou implementado.',
+          label: 'Implementação',
+          description: 'posicionamento, processo ou tecnologia aplicada.',
         },
         {
-          label: 'Impacto',
-          description: 'os resultados alcançados, sempre que houver dados disponíveis.',
+          label: 'Resultado',
+          description: 'mais clareza, autonomia e escolha natural.',
         },
       ],
       items: [
         {
           slug: 'site-posicionamento-digital',
           title: 'Posicionamento e Presença Digital',
-          subtitle: 'Comunicação de valor, clareza de oferta e aquisição',
-          category: 'Sites e Experiência Digital',
-          scope: 'Posicionamento & Web',
+          subtitle: 'Clareza de valor para parar de disputar preço',
+          category: 'Posicionamento & Presença',
+          scope: 'Escolha Óbvia & Web',
           image: '/src/assets/images/project_verbena_1795526752076.jpg',
           featured: true,
           summary:
-            'Estruturação de presença digital orientada a clareza de posicionamento, comunicação objetiva de ofertas e geração qualificada de oportunidades comerciais.',
+            'Alinhamento de comunicação e presença digital para empresas que já entregam bom serviço, mas ainda parecem iguais às outras 50 opções.',
           decisionDetails: {
             contexto:
-              'Empresas que já entregam bom serviço na operação, mas percebem que sua presença digital não traduz com clareza o valor da oferta para novos clientes.',
+              'Empresas sólidas na entrega, mas que dependem de esforço constante para convencer e acabam empurradas para comparação de preço.',
             desafio:
-              'Um site novo não resolve uma comunicação que não deixa claro o valor da empresa. O desafio está em alinhar discurso comercial, jornada do visitante e hierarquia visual antes da construção.',
+              'Site novo não resolve posicionamento fraco. Era preciso deixar claro por que o cliente deveria escolher a empresa antes de refazer a interface.',
             direcionamento:
-              'Organizar a narrativa a partir das dúvidas reais dos clientes, definindo proposta de valor, estrutura de páginas e pontos objetivos de conversão.',
+              'Estruturar a narrativa ao redor dos gargalos reais do cliente, evidenciando valor, critério e próximo passo imediato.',
             solucao:
-              'Direcionamento e desenvolvimento de site institucional orientado a posicionamento, comunicação clara das soluções e integração direta com o canal comercial.',
+              'Direcionamento e construção de presença digital orientada à Escolha Óbvia e integrada diretamente ao atendimento comercial.',
             impacto:
-              'Clareza imediata na apresentação da empresa e redução de atrito entre o primeiro contato digital e o início da conversa comercial, conforme acompanhamento disponível em cada operação.',
+              'Comunicação clara desde o primeiro contato, menos atrito na conversa inicial e percepção natural de autoridade.',
           },
         },
         {
           slug: 'estruturacao-crm-comercial',
-          title: 'CRM e Processo Comercial',
-          subtitle: 'Organização do funil, visibilidade e cadência de vendas',
-          category: 'Estratégia Comercial & CRM',
-          scope: 'Comercial & Processos',
+          title: 'CRM e Acompanhamento Comercial',
+          subtitle: 'Fim das mensagens perdidas e contatos que esfriam',
+          category: 'Organização & Comercial',
+          scope: 'Atendimento & CRM',
           image: '/src/assets/images/project_pulsegrid_1795526752150.jpg',
           featured: true,
           summary:
-            'Desenho e implementação de processo comercial integrado a CRM, garantindo rastreabilidade de oportunidades e ritmo consistente de atendimento.',
+            'Organização de rotina comercial e acompanhamento de contatos para transformar CRM em ferramenta de clareza, não em repositório de bagunça.',
           decisionDetails: {
             contexto:
-              'Operações comerciais com crescimento de demanda que dependem de controles dispersos, dificultando o acompanhamento de propostas e histórico de clientes.',
+              'Demanda chegando pelo WhatsApp e formulários, mas com respostas lentas, repasses soltos e ninguém acompanhando de verdade.',
             desafio:
-              'Um novo CRM não organiza, por si só, um processo comercial desestruturado. Era necessário definir etapas, critérios de passagem e responsabilidades antes da ferramenta.',
+              'CRM não organiza processo ruim. Sem definir quem responde, quando acompanha e como a agenda gira, a ferramenta não resolve.',
             direcionamento:
-              'Mapear a jornada do cliente do primeiro contato ao fechamento, estabelecendo definições claras de cada etapa e indicadores de acompanhamento.',
+              'Desenhar primeiro o fluxo de entrada, acompanhamento e passagem entre atendimento e agenda antes de configurar o sistema.',
             solucao:
-              'Estruturação de fluxo comercial e configuração de CRM alinhada à rotina real da equipe, conectando entrada de contatos, acompanhamento e histórico.',
+              'Processo comercial estruturado com papéis claros e CRM configurado exatamente para a rotina da equipe.',
             impacto:
-              'Maior visibilidade sobre oportunidades em andamento, previsibilidade no acompanhamento comercial e base organizada para decisões de crescimento.',
+              'Contatos acompanhados até a decisão, menos dependência de memória e muito mais previsibilidade.',
           },
         },
         {
           slug: 'automacoes-fluxos-operacionais',
-          title: 'Automações e Fluxos Operacionais',
-          subtitle: 'Eliminação de gargalos manuais e integração entre áreas',
-          category: 'Processos & Automações',
-          scope: 'Operação & Integrações',
+          title: 'Processos e Autonomia da Operação',
+          subtitle: 'Menos dependência do dono e menos apagar incêndio',
+          category: 'Operação & Processos',
+          scope: 'Autonomia & Fluxos',
           image: '/src/assets/images/project_solis_1795526752655.jpg',
           featured: true,
           summary:
-            'Revisão de rotinas operacionais e implementação de integrações e automações para reduzir retrabalho manual entre atendimento, comercial e entrega.',
+            'Padronização de setores e fluxos internos para que a operação continue rodando com segurança mesmo quando você não está presente.',
           decisionDetails: {
             contexto:
-              'Equipes sobrecarregadas com repasses manuais de informação entre formulários, planilhas, atendimento e controles internos.',
+              'Cada setor funcionando de um jeito, agenda travando na ausência da liderança e decisões básicas voltando sempre para a mesma pessoa.',
             desafio:
-              'Uma automação não corrige um processo que nunca foi bem definido. Automatizar sem critério apenas acelera inconsistências já existentes.',
+              'Automação não corrige processo ruim — automatizar sem critério só acelera a bagunça existente.',
             direcionamento:
-              'Diagnosticar os pontos de gargalo e padronizar o fluxo de trabalho entre as áreas envolvidas antes de escolher quais integrações seriam construídas.',
+              'Mapear onde a operação travava, definir responsabilidades objetivas e simplificar handoffs entre atendimento e execução.',
             solucao:
-              'Desenho de fluxo integrado e implantação de automações conectando captação, registro de dados, notificações e rotinas operacionais.',
+              'Rotina operacional organizada com alertas, registros e automações pontuais somente onde geram ganho real.',
             impacto:
-              'Operação mais fluida, menor dependência de tarefas repetitivas e mais tempo da equipe dedicado a atividades estratégicas e de relacionamento.',
+              'Equipe com autonomia para conduzir o dia a dia, agenda destravada e tranquilidade para a liderança focar no crescimento.',
           },
         },
         {
           slug: 'arquitetura-sistemas-experiencias',
-          title: 'Sistemas e Experiência Integrada',
-          subtitle: 'Conexão entre necessidade de negócio e execução técnica',
-          category: 'Sistemas & Direção Criativa',
-          scope: 'Negócios & Tecnologia',
+          title: 'Estratégia, Marca e Tecnologia Integradas',
+          subtitle: 'Quando operação clara e presença forte caminham juntas',
+          category: 'Método Escolha Óbvia',
+          scope: 'Estratégia & Tecnologia',
           image: '/src/assets/images/project_monolith_1795526752876.jpg',
           featured: true,
           summary:
-            'Condução de projetos digitais multidisciplinares unindo entendimento de negócio, direção criativa e desenvolvimento técnico sob medida.',
+            'Integração entre diagnóstico operacional, direção criativa e execução técnica sob medida para consolidar posicionamento e entrega.',
           decisionDetails: {
             contexto:
-              'Iniciativas que exigem coordenar estratégia de negócio, identidade visual, experiência de uso e implementação técnica em um mesmo projeto.',
+              'Negócios que contrataram fornecedores isolados — um para site, outro para tráfego, outro para sistema — sem unidade estratégica.',
             desafio:
-              'Evitar a desconexão comum entre quem planeja a estratégia, quem desenha a interface e quem desenvolve o sistema final.',
+              'Evitar ferramentas desconectadas e garantir que tecnologia, processo e comunicação respondam ao mesmo objetivo.',
             direcionamento:
-              'Atuar como ponte entre a realidade da empresa e a execução técnica — conduzindo projetos na Lumo com visão técnica e na Krios Creative com direção criativa e posicionamento.',
+              'Aplicar as três etapas do Método Escolha Óbvia conectando execução técnica (Lumo) e direção criativa (Krios Creative).',
             solucao:
-              'Coordenação de ponta a ponta: levantamento de requisitos reais, arquitetura da solução, alinhamento visual e entrega estruturada.',
+              'Coordenação completa: diagnóstico do gargalo, organização interna e entregas digitais coerentes.',
             impacto:
-              'Soluções digitais coerentes com o momento da empresa, prontas para sustentar processos comerciais e operacionais sem complexidade desnecessária.',
+              'Operação que sustenta o crescimento e marca percebida como a escolha natural do cliente.',
           },
         },
       ],
@@ -477,7 +503,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         kicker: 'Direcionamento aplicado',
         title: 'Projetos Selecionados',
         subtitle:
-          'Projetos que conectam necessidades reais de negócio a soluções digitais, estruturados com foco em raciocínio estratégico e execução consistente.',
+          'Aplicações práticas do Método Escolha Óbvia conectando diagnóstico operacional, organização e posicionamento.',
       },
       workDetail: {
         backLabel: 'Todos os projetos',
@@ -485,242 +511,257 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         scopeLabel: 'Escopo',
         headings: {
           contexto: 'Contexto',
-          desafio: 'Desafio',
-          direcionamento: 'Direcionamento',
-          solucao: 'Solução',
-          impacto: 'Impacto',
+          desafio: 'Gargalo',
+          direcionamento: 'Organização',
+          solucao: 'Implementação',
+          impacto: 'Resultado',
         },
         moreProjects: 'Outros Projetos',
       },
     },
     socialProof: {
-      kicker: 'O que dizem sobre o trabalho',
-      title: 'A experiência também fala.',
-      subtitle: 'Resultados, relações e experiências compartilhadas por quem já trabalhou comigo.',
+      kicker: 'A Prova',
+      title: 'Ferramenta nenhuma resolve quando a empresa ainda depende de uma única pessoa.',
+      subtitle: 'O caso da Dra. Bruna',
+      beforeLabel: 'Antes',
+      beforeItems: [
+        'Mensagens se perdiam no WhatsApp',
+        'A agenda travava quando ela precisava trabalhar sozinha',
+        'Havia receio de crescer e perder o controle',
+        'A clínica dependia demais da presença dela',
+      ],
+      afterLabel: 'Depois',
+      afterItems: [
+        'A equipe passou a conduzir a operação com autonomia',
+        'As mensagens deixaram de se perder',
+        'A clínica funcionava mesmo na ausência dela',
+        'Ela ganhou tranquilidade para se dedicar a outras responsabilidades',
+      ],
+      closing:
+        'O ponto não era implementar uma ferramenta. Era organizar a operação para que a clínica pudesse funcionar sem depender de uma única pessoa para tudo.',
       video: {
         id: 'video-principal',
-        label: 'Depoimento em vídeo · Principal',
+        label: 'A Prova · Depoimento em vídeo',
         orientation: 'portrait',
-        authorName: 'Depoimento Dra. Bruna',
-        authorRole: 'Médica · Clínica especializada em odontologia',
-        context: 'Presença digital e estruturação de CRM',
+        authorName: 'O caso da Dra. Bruna',
+        authorRole: 'Clínica especializada em odontologia',
+        context: 'Organização operacional e autonomia da equipe',
         durationHint: 'Formato 9:16 · Depoimento em vídeo',
         videoUrl: 'https://youtube.com/shorts/lrhIuCBxF9g?feature=share',
         posterUrl: 'https://i.ytimg.com/vi/lrhIuCBxF9g/hqdefault.jpg',
       },
       placeholderBadge: 'Espaço reservado',
-      watchLabel: 'Assistir depoimento',
-      placeholderLabel: 'Depoimento em vídeo',
+      watchLabel: 'Assistir ao depoimento',
+      placeholderLabel: 'Assistir ao depoimento',
       inlineMissingHint: 'Adicione o arquivo ou link do vídeo em src/data/socialProofData.ts.',
       playAriaPrefix: 'Reproduzir',
       infoAriaPrefix: 'Visualizar informações do',
       closeModalAria: 'Fechar visualização',
     },
     testimonials: {
-      kicker: 'Critério de decisão',
-      title: 'O valor de cada solução',
+      kicker: 'Por que ferramenta não resolve sozinha',
+      title: 'O que precisa existir antes da ferramenta',
       subtitle:
-        'É essa perspectiva que orienta minhas decisões e a forma como participo de cada projeto.',
+        'Se o processo está desorganizado, colocar tecnologia em cima só acelera a bagunça.',
       mobileCue: 'Toque para virar · Deslize →',
-      cardKicker: 'Perspectiva de valor',
+      cardKicker: 'Princípio do método',
       cardAriaSuffix: 'Alternar cartão para visualizar síntese.',
       marks: {
-        site: 'Site',
+        site: 'Posicionamento',
         crm: 'CRM',
-        automation: 'Fluxos',
-        strategy: 'Negócios',
+        automation: 'Automação',
+        strategy: 'Óbvio',
       },
       items: [
         {
           id: 'v1',
           statement:
-            'Um site pode ser muito mais do que uma presença digital: pode ser uma ferramenta de posicionamento, comunicação e aquisição de clientes.',
-          pillarTitle: 'Site e Posicionamento',
-          pillarSubtitle: 'Comunicação clara e aquisição de clientes',
+            'Site novo não resolve posicionamento fraco. Antes do layout, sua presença precisa comunicar valor com clareza para quem tem 50 opções.',
+          pillarTitle: 'Posicionamento Claro',
+          pillarSubtitle: 'Comunicação de valor antes da vitrine',
           iconId: 'site',
         },
         {
           id: 'v2',
           statement:
-            'Um CRM pode ser muito mais do que uma lista de contatos: pode estruturar o relacionamento comercial e dar visibilidade às oportunidades.',
-          pillarTitle: 'CRM e Processo Comercial',
-          pillarSubtitle: 'Relacionamento estruturado e visibilidade',
+            'CRM não organiza. Sem processo de atendimento e acompanhamento definido, ele apenas registra oportunidades que continuam esfriando.',
+          pillarTitle: 'CRM não organiza',
+          pillarSubtitle: 'Processo definido antes do sistema',
           iconId: 'crm',
         },
         {
           id: 'v3',
           statement:
-            'Uma automação pode ser muito mais do que eliminar tarefas manuais: pode tornar uma operação mais eficiente e liberar tempo para atividades que realmente importam.',
-          pillarTitle: 'Automação com Critério',
-          pillarSubtitle: 'Eficiência operacional e foco no essencial',
+            'Automação não corrige processo ruim. Automatizar atendimento ou rotinas sem organização faz você apenas acelerar a bagunça.',
+          pillarTitle: 'Sem acelerar a bagunça',
+          pillarSubtitle: 'Organização antes de automatizar',
           iconId: 'automation',
         },
         {
           id: 'v4',
           statement:
-            'O valor de uma solução não está apenas naquilo que ela faz, mas na maneira como contribui para os objetivos da empresa.',
-          pillarTitle: 'Negócios em Primeiro Lugar',
-          pillarSubtitle: 'Decisões guiadas pelo contexto real',
+            'Quem é óbvio não precisa convencer o tempo todo. Não disputa preço e não fica refém de comparação.',
+          pillarTitle: 'A Escolha Óbvia',
+          pillarSubtitle: 'Operação fluida e escolha natural',
           iconId: 'strategy',
         },
       ],
     },
     thoughts: {
-      kicker: 'Sobre mim',
-      title: 'Sobre e Parcerias',
+      kicker: 'Quem conduz',
+      title: 'Enzo Lutiê e Parcerias',
       leadPrimary:
-        'Atuo na interseção entre negócios, desenvolvimento comercial, direcionamento de projetos e construção de soluções digitais.',
+        'Eu não vendo ferramenta. Primeiro descubro o que está impedindo sua empresa de funcionar melhor.',
       leadSecondary:
-        'Compreendo necessidades empresariais e conecto diferentes competências — da execução técnica à direção criativa — para transformar problemas em projetos bem direcionados.',
-      synthesisTag: 'Visão de Negócio',
-      synthesisTitle: 'Entender como a empresa gera valor antes de escolher a ferramenta.',
+        'Identifico onde você perde clientes, organizo o que trava a operação e conecto execução técnica (Lumo) com posicionamento e direção criativa (Krios Creative) apenas onde faz sentido para a estratégia.',
+      synthesisTag: 'Método Escolha Óbvia',
+      synthesisTitle: 'Antes de ser escolhido, seu negócio precisa funcionar como deveria.',
       synthesisBody:
-        'Boas soluções não dependem apenas de conhecimento técnico, mas da capacidade de compreender operação, clientes e decisões para fazer as escolhas certas.',
-      synthesisCta: 'Conhecer visão completa',
+        'O problema raramente é falta de ferramenta. É não saber o que precisa ser organizado antes de usá-la.',
+      synthesisCta: 'Ver visão completa',
       articles: [
         {
           slug: 'conducao-de-projetos-na-lumo',
-          tag: 'Atuação Técnica e Comercial',
-          title: 'Lumo: aproximando necessidades do negócio da execução técnica',
+          tag: 'Execução e Tecnologia · Lumo',
+          title: 'Lumo: tecnologia só entra quando faz sentido para a estratégia',
           excerpt:
-            'Na Lumo, participo da condução de projetos envolvendo desenvolvimento de sites, sistemas, CRM e automações, aproximando as necessidades dos clientes da execução técnica.',
+            'Na Lumo, sites, CRM e automações são implementados depois do diagnóstico do gargalo e da organização do processo — nunca antes.',
           image: '/src/assets/images/blog_editorial_1_1795526753222.jpg',
           featuredOnHome: true,
           sections: [
             {
-              heading: 'Negócios e execução técnica caminhando juntos',
+              heading: 'Primeiro entendemos. Depois implementamos.',
               paragraphs: [
-                'Sou profissional da área de negócios e tecnologia, com atuação no desenvolvimento comercial, direcionamento de projetos e construção de soluções digitais.',
-                'Meu trabalho envolve compreender necessidades empresariais, identificar oportunidades e conectar diferentes competências para transformar problemas em projetos bem direcionados.',
-                'Na Lumo, participo da condução de projetos envolvendo desenvolvimento de sites, sistemas, CRM e automações, aproximando as necessidades dos clientes da execução técnica.',
+                'CRM não organiza. Automação não corrige processo ruim. Antes de escrever código ou configurar sistemas, mapeamos onde as oportunidades estão se perdendo.',
+                'Na Lumo, participo da condução de projetos envolvendo sites, sistemas, CRM e automações sempre depois de alinhar o processo real da empresa.',
               ],
             },
             {
-              heading: 'Compreender antes de implementar',
+              heading: 'Ferramenta certa no gargalo certo',
               paragraphs: [
-                'Tenho interesse especial em entender como as empresas funcionam: como conquistam clientes, organizam suas operações, tomam decisões e encontram oportunidades de crescimento.',
-                'Acredito que boas soluções não dependem apenas de conhecimento técnico. Dependem, principalmente, da capacidade de compreender o contexto e fazer as escolhas certas.',
+                'Quando a operação já tem clareza e responsabilidades definidas, a tecnologia deixa de acelerar a bagunça e passa a sustentar o crescimento com autonomia.',
               ],
             },
           ],
         },
         {
           slug: 'parceria-na-krios-creative',
-          tag: 'Posicionamento e Direção Criativa',
-          title: 'Krios Creative: comunicação, identidade visual e experiência digital',
+          tag: 'Posicionamento · Krios Creative',
+          title: 'Krios Creative: tornar a empresa percebida como a escolha óbvia',
           excerpt:
-            'Também sou parceiro na Krios Creative, onde a comunicação, a identidade visual e a direção criativa complementam minha visão sobre posicionamento e experiência digital.',
+            'Na Krios Creative, comunicação, identidade visual e presença digital traduzem o valor real da operação para que o cliente escolha você com naturalidade.',
           image: '/src/assets/images/blog_editorial_2_1795526752783.jpg',
           featuredOnHome: true,
           sections: [
             {
-              heading: 'Quando estratégia e estética se encontram',
+              heading: 'Quem é óbvio não disputa preço',
               paragraphs: [
-                'Também sou parceiro na Krios Creative, onde a comunicação, a identidade visual e a direção criativa complementam minha visão sobre posicionamento e experiência digital.',
-                'Uma estratégia comercial bem estruturada ganha força quando é acompanhada por uma comunicação visual consistente e uma experiência digital que facilita a relação com os clientes.',
-              ],
-            },
-            {
-              heading: 'Clareza como base de decisão',
-              paragraphs: [
-                'O valor de uma solução não está apenas naquilo que ela faz, mas na maneira como contribui para os objetivos da empresa. É essa perspectiva que orienta minhas decisões e a forma como participo de cada projeto.',
+                'O cliente tem 50 opções e não escolhe o melhor — escolhe o óbvio. Quando a presença digital não comunica valor com clareza, até empresas excelentes ficam reféns de comparação.',
+                'Na Krios Creative, alinhamos identidade visual, discurso e experiência digital à operação organizada para eliminar ruído e fortalecer a percepção de valor.',
               ],
             },
           ],
         },
         {
           slug: 'o-problema-antes-da-tecnologia',
-          tag: 'Visão de Negócio',
-          title: 'Por que o problema muitas vezes está antes da tecnologia',
+          tag: 'O Problema',
+          title: 'Por que contratar mais ferramentas só acelera a bagunça',
           excerpt:
-            'Um novo CRM não organiza um processo comercial desestruturado. Um site novo não resolve uma comunicação sem clareza de valor.',
+            'Se o processo está desorganizado, por que colocar um CRM, uma automação ou um site novo em cima dele resolveria alguma coisa?',
           image: '/src/assets/images/project_verbena_1795526752076.jpg',
           featuredOnHome: false,
           sections: [
             {
-              heading: 'Entender a empresa antes de escolher a ferramenta',
+              heading: 'O problema raramente é falta de ferramenta',
               paragraphs: [
-                'É comum encontrar empresas que investem em sites, ferramentas, sistemas e automações sem necessariamente resolver aquilo que motivou o investimento.',
-                'Um novo CRM não organiza, por si só, um processo comercial desestruturado. Um site novo não resolve uma comunicação que não deixa claro o valor da empresa. Uma automação não corrige um processo que nunca foi bem definido.',
-                'O problema, muitas vezes, está antes da tecnologia.',
-                'Por isso, minha primeira preocupação é entender o negócio: sua operação, seus objetivos, a experiência dos clientes e a maneira como as diferentes áreas se conectam.',
-                'É a partir dessa visão que identifico oportunidades e direciono soluções que realmente contribuem para a evolução da empresa.',
+                'A equipe demora para responder no WhatsApp. Os contatos chegam e ninguém acompanha de verdade. A agenda trava quando você não está.',
+                'Aí vem a tentação de contratar um CRM, automatizar o atendimento ou refazer o site. Mas sem processo organizado, você apenas acelera a desorganização.',
+                'Primeiro entendemos onde trava. Organizamos a operação. Só então escolhemos o que realmente precisa ser implementado.',
               ],
             },
           ],
         },
       ],
       blogPage: {
-        kicker: 'Sobre mim',
-        title: 'Sobre e Visão de Trabalho',
+        kicker: 'Método Escolha Óbvia',
+        title: 'Visão, Método e Parcerias',
         subtitle:
-          'Atuação entre negócios, desenvolvimento comercial, direcionamento de projetos e construção de soluções digitais em parceria com a Lumo e a Krios Creative.',
+          'Como diagnóstico operacional, execução técnica (Lumo) e posicionamento (Krios Creative) atuam juntos para tornar sua empresa a escolha óbvia.',
       },
       blogDetail: {
         backLabel: 'Voltar para Sobre',
       },
     },
     contact: {
-      kicker: 'Próximo passo',
-      headline: 'Vamos entender o que seu negócio precisa.',
+      kicker: 'Como começa',
+      headline: 'O primeiro passo não é um projeto. É uma conversa.',
       intro:
-        'Nem sempre o caminho está claro desde o início. O primeiro passo é entender o cenário para descobrir o que precisa mudar e quais frentes fazem sentido:',
+        'O Diagnóstico da Escolha Óbvia é uma conversa gratuita de 30 minutos, sem compromisso. Nela vamos entender:',
       scenarios: [
-        'Apresentação de serviços e fortalecimento da presença digital',
-        'Organização de processo comercial e estruturação de CRM',
-        'Redução de tarefas manuais e gargalos na operação',
-        'Estrutura digital alinhada ao momento atual da empresa',
+        'Onde sua empresa está perdendo oportunidades',
+        'Por que isso está acontecendo',
+        'O que faz mais sentido resolver primeiro',
+        'Clareza sobre o cenário atual e direcionamento inicial dos próximos passos',
       ],
       closing:
-        'Se existe algo que precisa ser compreendido, organizado ou desenvolvido, podemos começar por uma conversa.',
+        'Sem obrigação de contratar. Sem começar empurrando ferramenta. Primeiro entendemos. Depois decidimos.',
+      ctaPrimary: 'Quero fazer meu diagnóstico',
       socialEmailLabel: 'E-mail',
-      formTitle: 'Envie uma mensagem',
-      formSubtitle: 'Compartilhe o momento da empresa para iniciarmos a conversa.',
+      formTitle: 'Sua empresa está sendo escolhida ou apenas tentando convencer?',
+      formSubtitle:
+        'Enquanto você disputa atenção e preço, pode existir algo na operação impedindo o negócio de ocupar o lugar que poderia ocupar. Talvez não falte demanda — falte organização, clareza e um processo que acompanhe as oportunidades que já chegam.',
+      formClosing:
+        'Você não precisa descobrir tudo sozinho. Vamos identificar o que está travando e o que precisa mudar. Quem é óbvio não precisa convencer.',
       nameLabel: 'Nome',
       namePlaceholder: 'Seu nome',
       emailLabel: 'E-mail',
       emailPlaceholder: 'voce@empresa.com.br',
-      projectLabel: 'Cenário ou projeto',
+      projectLabel: 'Onde sua operação trava hoje?',
       projectPlaceholder:
-        'Conte sobre o momento da empresa, desafios ou o que precisa ser estruturado...',
+        'Conte brevemente sobre o atendimento, acompanhamento de contatos, agenda ou dependência da operação...',
       errorRequired: 'Por favor, preencha todos os campos antes de enviar.',
-      submitLabel: 'Iniciar uma conversa',
-      successTitle: 'Conversa iniciada.',
+      submitLabel: 'Quero fazer meu diagnóstico',
+      submitNote: 'Diagnóstico gratuito de 30 minutos. Sem compromisso.',
+      successTitle: 'Diagnóstico solicitado.',
       successBodyPrefix: 'Obrigado, ',
       successBodySuffix:
-        '. Suas informações foram registradas para entendermos o cenário e os próximos passos da sua empresa.',
-      resetLabel: 'Enviar nova mensagem',
+        '. Recebemos seus dados para entendermos onde sua operação trava e quais são os próximos passos.',
+      resetLabel: 'Enviar outra mensagem',
     },
     footer: {
-      headline: 'Negócios primeiro. Tecnologia com propósito.',
-      subheadline: 'Estratégia, processos e soluções digitais.',
+      headline: 'Diferente dos iguais. Torne-se único.',
+      subheadline: 'Método Escolha Óbvia',
+      description:
+        'Estratégia, organização e posicionamento para empresas que querem ser escolhidas.',
       navTitle: 'Navegação',
       navItems: {
         home: 'Início',
-        diagnosis: 'Diagnóstico',
-        practice: 'Atuação',
+        diagnosis: 'O Problema',
+        practice: 'O Método',
         projects: 'Projetos',
-        contact: 'Contato',
+        contact: 'Diagnóstico',
       },
       channelsTitle: 'Canais',
+      handle: '@enzolutie',
       emailChannel: 'E-mail',
-      signatureTitle: 'Enzo Lutie',
-      signatureSubtitle: 'Estratégias, Processos e Soluções Digitais',
+      signatureTitle: 'Escolha Óbvia',
+      signatureSubtitle:
+        'Estratégia, organização e posicionamento para empresas que querem ser escolhidas.',
       copyright: '© 2026 — Todos os direitos reservados.',
     },
   },
   en: {
     seo: {
       htmlLang: 'en',
-      title: 'Business Strategy, Processes & Technology',
+      title: 'Obvious Choice Method · Enzo Lutiê',
       description:
-        'I help companies spot opportunities, remove bottlenecks, and turn business needs into solutions that connect commercial strategy, processes, and technology.',
-      ogTitle: 'Business Strategy, Processes & Technology',
+        'Your customer has 50 options. I make them choose you. I pinpoint where you lose clients, organize what stalls your operation, and make your business the obvious choice.',
+      ogTitle: 'Obvious Choice Method · Enzo Lutiê',
       ogDescription:
-        'Business first. Technology with purpose. Strategy, processes, and digital solutions.',
+        'Strategy, operational structure, and positioning for companies that want to be chosen.',
     },
     intro: {
-      subtitle: 'Strategy · Processes · Technology',
+      subtitle: 'Obvious Choice Method',
     },
     nav: {
       brand: 'Enzo Lutiê',
@@ -733,251 +774,262 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       switchToEnAria: 'Switch language to English',
       items: {
         home: 'Home',
-        diagnosis: 'Diagnosis',
-        practice: 'Practice',
+        diagnosis: 'The Problem',
+        practice: 'Method',
         projects: 'Projects',
         about: 'About',
       },
-      cta: "Let's talk",
+      cta: 'Book diagnosis',
     },
     hero: {
-      kicker: 'Enzo Lutiê · Business, commercial strategy & technology',
-      headline: 'Business strategy, processes, and technology.',
+      kicker: 'Obvious Choice Method',
+      headline: 'Your customer has 50 options. I make them choose you.',
       leadPrimary:
-        'I help companies uncover opportunities, clear operational bottlenecks, and connect commercial strategy, operations, and digital solutions to drive real results.',
-      leadThesis: 'Technology enters as part of the solution — never as the starting point.',
-      ctaPrimary: "Let's talk",
-      ctaSecondary: 'Explore projects',
+        'While you compete for attention and price, real opportunities are slipping away inside your operation. Unanswered messages. Leads going cold. A company that still depends far too much on you.',
+      leadSecondary:
+        'Your business does not need one more tool. It needs to be the obvious choice. I identify where you lose clients, organize what slows operations down, and show what truly needs to be done.',
+      leadThesis:
+        'I do not sell tools. First I uncover what is keeping your business from running the way it should.',
+      ctaPrimary: 'Become the Obvious Choice',
+      ctaNote: 'Free 30-minute diagnosis. No strings attached.',
+      ctaSecondary: 'Explore the method',
       portraitAria: 'Flip portrait card',
       portraitMobileHint: 'Tap or scroll to flip',
       portraitDesktopHint: 'Click to flip',
       portraitFrontAlt: 'Black-and-white editorial portrait',
       portraitBackAlt: 'Editorial portrait on crimson backdrop',
-      portraitFallback: 'Strategy & Technology',
-      bottomKeywords: 'Strategy · Processes · Technology',
-      bottomPartners: 'Lumo · Krios Creative',
+      portraitFallback: 'Obvious Choice Method',
+      bottomKeywords: 'Strategy · Operations · Positioning',
+      bottomPartners: '@enzolutie',
       bottomYear: '©2026',
     },
     diagnosis: {
-      kicker: 'Diagnosis',
-      headline: 'More often than not, the problem sits upstream of technology.',
+      kicker: 'The Problem',
+      headline: 'You do not need another CRM. You need to stop losing clients to disorganization.',
       intro:
-        'Companies frequently invest in websites, software, and automation without resolving what prompted the investment in the first place:',
+        'The team takes too long to reply on WhatsApp. Leads arrive and nobody follows up properly. Scheduling stalls whenever you step away. Every department runs differently. And the business still relies heavily on your presence.',
+      temptation:
+        'Then comes the temptation: buy a CRM, automate customer replies, launch a new website. Yet almost nobody asks the real question: if the process is disorganized, why would layering a tool on top of it fix anything?',
       rows: [
         {
           indexLabel: '01',
-          title: 'New CRM',
-          description: 'Cannot organize an unstructured sales process on its own.',
+          title: 'CRM',
+          description: 'A CRM does not organize.',
         },
         {
           indexLabel: '02',
-          title: 'New website',
-          description: 'Cannot fix messaging that fails to communicate the company’s value.',
+          title: 'Automation',
+          description: 'Automation does not fix a broken process.',
         },
         {
           indexLabel: '03',
-          title: 'Automation',
-          description: 'Cannot repair a workflow that was never properly defined.',
+          title: 'New website',
+          description: 'A new website does not solve weak positioning.',
         },
       ],
       closing:
-        'That is why my first step is always understanding the operation, business goals, and customer experience — so every solution genuinely moves the business forward.',
-      cta: "Let's talk",
+        'You only accelerate the mess. The issue is rarely a lack of software. It is not knowing what needs to be organized before putting it to work.',
+      cta: 'Request my diagnosis',
     },
     quote: {
-      sectionAria: 'Approach and Principles',
-      kicker: 'Working Principle',
-      manifesto:
-        'I do not believe in adopting tools or frameworks simply because they happen to be trending.',
+      sectionAria: 'The Big Idea and The Method',
+      kicker: 'The Big Idea',
+      manifesto: 'Customers do not choose the best. They choose the obvious.',
       subcopy:
-        'Every company has its own reality, structure, and stage of growth. Before deciding what to build, I examine the context to pinpoint where change creates real value.',
-      approachKicker: 'Four-step method',
-      approachTitle: 'How diagnosis turns into execution',
-      mobileSwipeHint: 'Swipe steps →',
+        'Whoever is obvious does not have to convince all the time. They do not compete on price. They are not trapped in endless comparisons.',
+      subcopySecondary:
+        'The Obvious Choice is the method that makes your business perceived and chosen naturally — because operations work and your presence communicates value clearly.',
+      approachKicker: 'The Method',
+      approachTitle: 'Before being chosen, your business has to work the way it should.',
+      approachSubtitle: 'The method unfolds in three stages:',
+      mobileSwipeHint: 'Swipe stages →',
       steps: [
         {
           number: '01',
-          title: 'Business understanding',
-          description:
-            'Getting to know the company, its goals, operations, customers, and the real challenges behind day-to-day execution.',
+          title: 'Bottleneck Diagnosis',
+          description: 'We uncover exactly where commercial opportunities are leaking.',
+          questions: [
+            'Where does it stall?',
+            'Who actually makes decisions?',
+            'What already exists that is not being used properly?',
+          ],
+          result: 'Outcome: clarity on the core bottleneck — before touching any tool.',
         },
         {
           number: '02',
-          title: 'Bottleneck diagnosis',
+          title: 'Organization',
           description:
-            'Spotting commercial opportunities, inefficient workflows, and points of friction between strategy and delivery.',
+            'We structure sales workflows, response routines, and lead follow-ups to reduce owner dependency and give the company real autonomy.',
+          result:
+            'Outcome: clearer execution, defined ownership, and far less daily firefighting.',
         },
         {
           number: '03',
-          title: 'Integrated direction',
+          title: 'Become the Obvious Choice',
           description:
-            'Mapping a coherent path that aligns strategy, messaging, processes, and technology.',
-        },
-        {
-          number: '04',
-          title: 'Coordination & delivery',
-          description:
-            'Turning direction into tangible solutions by connecting the capabilities required to bring ideas to life.',
+            'With operations organized, we align positioning, messaging, and digital presence. Tools only enter when they serve the strategy.',
+          result:
+            'Outcome: your business stops fighting for attention and gets chosen naturally.',
         },
       ],
     },
     services: {
-      kicker: 'Integrated fronts',
-      title: 'Areas of Practice',
+      kicker: 'In practice',
+      title: 'What we organize before adding any tool',
       subtitle:
-        'Disciplines that are often handled in silos, yet need to operate together to produce measurable results.',
+        'Without clear operations, adding software only speeds up chaos. We structure the fronts that unlock autonomy and clear value.',
       items: [
         {
-          id: 'comercial',
-          title: 'Commercial Strategy',
+          id: 'atendimento',
+          title: 'Response & WhatsApp',
           description:
-            'Mapping the customer journey and structuring the sales pipeline to expand acquisition and conversion opportunities.',
-          capabilities: ['Customer journey', 'Sales processes', 'Conversion'],
+            'Clear first-response and follow-up cadence so inquiries never slip through the cracks or go cold.',
+          capabilities: ['Fast replies', 'Follow-up cadence', 'Zero lost leads'],
         },
         {
-          id: 'processos',
-          title: 'Processes & Operations',
+          id: 'comercial',
+          title: 'Commercial Process',
           description:
-            'Reviewing and organizing workflows to eliminate bottlenecks and connect activities across different teams.',
-          capabilities: ['Workflows', 'Bottlenecks', 'Integration'],
+            'Defined pipeline criteria, clear ownership, and real visibility over every opportunity through close.',
+          capabilities: ['Clear stages', 'Predictability', 'Less guesswork'],
+        },
+        {
+          id: 'operacao',
+          title: 'Operational Autonomy',
+          description:
+            'Cross-team alignment and scheduling workflows so the business runs smoothly without constant supervision.',
+          capabilities: ['Clear ownership', 'Fluid scheduling', 'Team autonomy'],
         },
         {
           id: 'posicionamento',
-          title: 'Positioning & Digital Experience',
+          title: 'Positioning & Digital Presence',
           description:
-            'Shaping digital experiences that sharpen positioning, communicate offers with clarity, and make customer interaction effortless.',
-          capabilities: ['Positioning', 'Offer clarity', 'Relationships'],
-        },
-        {
-          id: 'tecnologia',
-          title: 'Technology & Implementation',
-          description:
-            'Developing websites, systems, CRMs, integrations, and automations grounded in the real needs and goals of the operation.',
-          capabilities: ['Sites & systems', 'CRM', 'Integrations & automation'],
+            'Sharp value communication and purposeful tools so clients immediately see your business as the obvious choice.',
+          capabilities: ['Clear value', 'Digital presence', 'Intentional tech'],
         },
       ],
     },
     projects: {
       kicker: 'Applied direction',
       title: 'Projects',
-      cta: 'Explore selected projects',
-      introBold: 'A strong idea only creates value when it becomes something concrete.',
+      cta: 'Explore applied cases',
+      introBold: 'Tools only enter when they make sense for the strategy.',
       introSub:
-        'Each project starts from a real operational challenge and breaks down the reasoning behind key decisions across five layers:',
+        'Each engagement starts from a real operational bottleneck and moves across five layers until the business becomes the obvious choice:',
       viewStudy: 'View study',
       pillars: [
         {
           label: 'Context',
-          description: 'the company’s reality and underlying need.',
+          description: 'the reality of the operation and what was stuck.',
         },
         {
-          label: 'Challenge',
-          description: 'the problem or opportunity uncovered.',
+          label: 'Bottleneck',
+          description: 'where commercial opportunities were leaking.',
         },
         {
-          label: 'Direction',
-          description: 'the strategic choices and path taken.',
+          label: 'Organization',
+          description: 'what was aligned before choosing any tool.',
         },
         {
-          label: 'Solution',
-          description: 'what was planned, built, or implemented.',
+          label: 'Implementation',
+          description: 'positioning, workflow, or technology applied.',
         },
         {
-          label: 'Impact',
-          description: 'the outcomes achieved whenever measurable data is available.',
+          label: 'Outcome',
+          description: 'greater clarity, autonomy, and natural choice.',
         },
       ],
       items: [
         {
           slug: 'site-posicionamento-digital',
           title: 'Positioning & Digital Presence',
-          subtitle: 'Value communication, offer clarity, and acquisition',
-          category: 'Websites & Digital Experience',
-          scope: 'Positioning & Web',
+          subtitle: 'Clear value so you stop competing on price',
+          category: 'Positioning & Presence',
+          scope: 'Obvious Choice & Web',
           image: '/src/assets/images/project_verbena_1795526752076.jpg',
           featured: true,
           summary:
-            'Structuring a digital presence built around sharp positioning, clear offer messaging, and qualified commercial lead generation.',
+            'Messaging and digital presence alignment for businesses that already deliver strong work yet still look like the other 50 options.',
           decisionDetails: {
             contexto:
-              'Companies that already deliver strong service in practice, yet find that their digital presence fails to communicate the real value of their offering to new clients.',
+              'Solid companies in delivery that end up working overtime to convince prospects and get dragged into price comparisons.',
             desafio:
-              'A new website cannot fix unclear messaging. The real challenge is aligning commercial positioning, visitor flow, and visual hierarchy before writing a line of code.',
+              'A new website does not solve weak positioning. The reason clients should choose the business had to be crystal clear before redesigning pages.',
             direcionamento:
-              'Restructure the narrative around real client questions, defining the value proposition, page architecture, and purposeful conversion points.',
+              'Rebuild the narrative around real buyer bottlenecks, making value, standards, and the next step unmistakable.',
             solucao:
-              'Strategic direction and development of a company website focused on positioning, crystal-clear service presentation, and direct integration with the sales channel.',
+              'Strategic direction and web presence built around the Obvious Choice and connected straight into the sales channel.',
             impacto:
-              'Immediate clarity in how the business presents itself and less friction between the first digital touchpoint and the start of a commercial conversation.',
+              'Instant clarity from the first touchpoint, less friction in early conversations, and natural authority.',
           },
         },
         {
           slug: 'estruturacao-crm-comercial',
-          title: 'CRM & Commercial Process',
-          subtitle: 'Pipeline structure, visibility, and sales cadence',
-          category: 'Commercial Strategy & CRM',
-          scope: 'Sales & Processes',
+          title: 'CRM & Sales Follow-Through',
+          subtitle: 'Ending lost messages and leads going cold',
+          category: 'Organization & Commercial',
+          scope: 'Response & CRM',
           image: '/src/assets/images/project_pulsegrid_1795526752150.jpg',
           featured: true,
           summary:
-            'Designing and implementing a commercial workflow integrated with CRM, ensuring opportunity tracking and consistent follow-up cadence.',
+            'Structuring sales routines and lead follow-ups so a CRM creates clarity instead of logging chaos faster.',
           decisionDetails: {
             contexto:
-              'Growing commercial teams handling rising demand through scattered spreadsheets and ad-hoc notes, making it hard to track proposals and client history.',
+              'Leads arriving through WhatsApp and forms, met with slow replies, loose handoffs, and no consistent follow-up.',
             desafio:
-              'A new CRM will not organize an unstructured sales process by itself. Stages, handoff criteria, and ownership needed to be defined before configuring any software.',
+              'A CRM does not organize a broken process. Without defining who replies, when they follow up, and how scheduling flows, software solves nothing.',
             direcionamento:
-              'Map the buyer journey from initial inquiry to close, establishing clear definitions for every stage and reliable tracking metrics.',
+              'Map intake, follow-up cadence, and scheduling handoffs before configuring a single pipeline field.',
             solucao:
-              'Commercial pipeline architecture and CRM setup tailored to the team’s actual routine, linking lead capture, follow-ups, and full account history.',
+              'Structured commercial workflow with clear accountability and CRM configured around the team’s daily routine.',
             impacto:
-              'Clear visibility into active opportunities, predictable sales follow-through, and a structured foundation for sustainable growth decisions.',
+              'Inquiries followed all the way through, zero reliance on memory, and predictable pipeline visibility.',
           },
         },
         {
           slug: 'automacoes-fluxos-operacionais',
-          title: 'Automation & Operational Workflows',
-          subtitle: 'Removing manual bottlenecks and connecting teams',
-          category: 'Processes & Automation',
-          scope: 'Operations & Integrations',
+          title: 'Processes & Operational Autonomy',
+          subtitle: 'Less owner dependency and less firefighting',
+          category: 'Operations & Workflows',
+          scope: 'Autonomy & Flows',
           image: '/src/assets/images/project_solis_1795526752655.jpg',
           featured: true,
           summary:
-            'Redesigning operational routines and implementing integrations and automations to eliminate manual rework between support, sales, and delivery.',
+            'Standardizing team routines and handoffs so operations keep moving reliably even when you are not in the room.',
           decisionDetails: {
             contexto:
-              'Teams bogged down by manual handoffs of data across intake forms, spreadsheets, client support, and internal trackers.',
+              'Every department working differently, scheduling stalling without leadership present, and routine calls bouncing back to one person.',
             desafio:
-              'Automation cannot repair a workflow that was never clearly defined. Automating without discipline only accelerates existing inconsistencies.',
+              'Automation does not fix a bad process — automating without structure only accelerates existing chaos.',
             direcionamento:
-              'Pinpoint operational bottlenecks and standardize the workflow across participating teams before deciding which integrations to build.',
+              'Identify where operations stalled, establish clear ownership, and simplify handoffs between front desk and delivery.',
             solucao:
-              'End-to-end workflow design and custom automations connecting lead intake, data logging, team alerts, and operational checklists.',
+              'Organized operational routine supported by targeted alerts and automations only where they create genuine leverage.',
             impacto:
-              'Smoother day-to-day execution, far less reliance on repetitive manual work, and more team bandwidth reserved for strategy and client relationships.',
+              'Team running day-to-day operations independently, smooth scheduling, and peace of mind for leadership.',
           },
         },
         {
           slug: 'arquitetura-sistemas-experiencias',
-          title: 'Systems & Integrated Experience',
-          subtitle: 'Bridging business needs with technical execution',
-          category: 'Systems & Creative Direction',
-          scope: 'Business & Technology',
+          title: 'Integrated Strategy, Brand & Tech',
+          subtitle: 'When clear operations and sharp presence work together',
+          category: 'Obvious Choice Method',
+          scope: 'Strategy & Tech',
           image: '/src/assets/images/project_monolith_1795526752876.jpg',
           featured: true,
           summary:
-            'Leading multidisciplinary digital initiatives that unite business understanding, creative direction, and tailored technical execution.',
+            'Connecting bottleneck diagnosis, creative direction, and custom engineering under one cohesive execution.',
           decisionDetails: {
             contexto:
-              'Initiatives that require coordinating business strategy, visual identity, user experience, and custom engineering under one cohesive vision.',
+              'Companies hiring disconnected vendors — one for web, another for ads, another for software — without strategic alignment.',
             desafio:
-              'Closing the common gap between the people shaping strategy, the team designing the interface, and the engineers building the underlying system.',
+              'Eliminating fragmented tools and ensuring processes, messaging, and technology serve the exact same objective.',
             direcionamento:
-              'Act as the bridge between business reality and technical execution — leading technical projects with Lumo and creative direction and positioning with Krios Creative.',
+              'Apply the three stages of the Obvious Choice Method uniting engineering execution (Lumo) and creative direction (Krios Creative).',
             solucao:
-              'End-to-end project leadership covering real requirement discovery, solution architecture, visual alignment, and structured delivery.',
+              'End-to-end coordination covering bottleneck diagnosis, internal organization, and tailored digital delivery.',
             impacto:
-              'Digital systems tailored to the company’s current stage, built to support commercial and operational routines without unnecessary complexity.',
+              'Operations built to sustain growth and a brand positioned as the client’s natural choice.',
           },
         },
       ],
@@ -985,7 +1037,7 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         kicker: 'Applied direction',
         title: 'Selected Projects',
         subtitle:
-          'Projects that translate real business needs into digital solutions, built around clear strategic thinking and consistent execution.',
+          'Practical applications of the Obvious Choice Method connecting operational diagnosis, organization, and positioning.',
       },
       workDetail: {
         backLabel: 'All projects',
@@ -993,228 +1045,242 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
         scopeLabel: 'Scope',
         headings: {
           contexto: 'Context',
-          desafio: 'Challenge',
-          direcionamento: 'Direction',
-          solucao: 'Solution',
-          impacto: 'Impact',
+          desafio: 'Bottleneck',
+          direcionamento: 'Organization',
+          solucao: 'Implementation',
+          impacto: 'Outcome',
         },
         moreProjects: 'More Projects',
       },
     },
     socialProof: {
-      kicker: 'What people say',
-      title: 'Experience speaks too.',
-      subtitle:
-        'Outcomes, working relationships, and perspectives shared by people I have worked alongside.',
+      kicker: 'The Proof',
+      title: 'No tool fixes anything when the business still depends on a single person.',
+      subtitle: "Dr. Bruna's case",
+      beforeLabel: 'Before',
+      beforeItems: [
+        'Messages were getting lost on WhatsApp',
+        'Scheduling stalled whenever she had to work alone',
+        'There was fear of growing and losing control',
+        'The clinic depended far too much on her presence',
+      ],
+      afterLabel: 'After',
+      afterItems: [
+        'The team began running daily operations independently',
+        'Messages stopped slipping through the cracks',
+        'The clinic operated smoothly even in her absence',
+        'She gained peace of mind to focus on other responsibilities',
+      ],
+      closing:
+        'The point was never installing another tool. It was organizing operations so the clinic could run without relying on one person for everything.',
       video: {
         id: 'video-principal',
-        label: 'Video testimonial · Featured',
+        label: 'The Proof · Video testimonial',
         orientation: 'portrait',
-        authorName: 'Dr. Bruna Testimonial',
-        authorRole: 'Physician · Specialized dental clinic',
-        context: 'Digital presence and CRM structuring',
+        authorName: "Dr. Bruna's case",
+        authorRole: 'Specialized dental clinic',
+        context: 'Operational organization and team autonomy',
         durationHint: '9:16 format · Video testimonial',
         videoUrl: 'https://youtube.com/shorts/lrhIuCBxF9g?feature=share',
         posterUrl: 'https://i.ytimg.com/vi/lrhIuCBxF9g/hqdefault.jpg',
       },
       placeholderBadge: 'Placeholder slot',
       watchLabel: 'Watch testimonial',
-      placeholderLabel: 'Video testimonial',
+      placeholderLabel: 'Watch testimonial',
       inlineMissingHint: 'Add the video file or URL in src/data/socialProofData.ts.',
       playAriaPrefix: 'Play',
       infoAriaPrefix: 'View details for',
       closeModalAria: 'Close video modal',
     },
     testimonials: {
-      kicker: 'Decision lens',
-      title: 'The value of each solution',
+      kicker: 'Why tools alone fall short',
+      title: 'What must come before the tool',
       subtitle:
-        'This is the perspective that guides my decisions and how I contribute to every project.',
+        'If the process is disorganized, layering software on top only speeds up the mess.',
       mobileCue: 'Tap to flip · Swipe →',
-      cardKicker: 'Value perspective',
+      cardKicker: 'Method principle',
       cardAriaSuffix: 'Flip card to view summary.',
       marks: {
-        site: 'Site',
+        site: 'Positioning',
         crm: 'CRM',
-        automation: 'Flows',
-        strategy: 'Business',
+        automation: 'Automation',
+        strategy: 'Obvious',
       },
       items: [
         {
           id: 'v1',
           statement:
-            'A website can be far more than an online presence: it can act as a tool for positioning, clear communication, and client acquisition.',
-          pillarTitle: 'Website & Positioning',
-          pillarSubtitle: 'Clear messaging and client acquisition',
+            'A new website does not fix weak positioning. Before redesigning pages, your presence must communicate value clearly among 50 options.',
+          pillarTitle: 'Clear Positioning',
+          pillarSubtitle: 'Value clarity before the storefront',
           iconId: 'site',
         },
         {
           id: 'v2',
           statement:
-            'A CRM can be far more than a contact list: it can structure your commercial relationship and bring clarity to every opportunity.',
-          pillarTitle: 'CRM & Sales Process',
-          pillarSubtitle: 'Structured relationships and visibility',
+            'A CRM does not organize. Without defined response and follow-up workflows, it only logs opportunities while they still go cold.',
+          pillarTitle: 'CRM Does Not Organize',
+          pillarSubtitle: 'Process defined before software',
           iconId: 'crm',
         },
         {
           id: 'v3',
           statement:
-            'Automation can be far more than removing manual tasks: it can make an operation sharper and free up time for work that truly matters.',
-          pillarTitle: 'Intentional Automation',
-          pillarSubtitle: 'Operational efficiency and focus on essentials',
+            'Automation does not fix a bad process. Automating without structure simply makes the mess move faster.',
+          pillarTitle: 'Never Speed Up Chaos',
+          pillarSubtitle: 'Organize first, automate second',
           iconId: 'automation',
         },
         {
           id: 'v4',
           statement:
-            'The value of a solution lies not only in what it does, but in how directly it serves the goals of the business.',
-          pillarTitle: 'Business First',
-          pillarSubtitle: 'Decisions grounded in real context',
+            'Whoever is obvious does not need to constantly convince, compete on price, or stay trapped in comparisons.',
+          pillarTitle: 'The Obvious Choice',
+          pillarSubtitle: 'Smooth operations and natural preference',
           iconId: 'strategy',
         },
       ],
     },
     thoughts: {
-      kicker: 'About me',
-      title: 'About & Partnerships',
+      kicker: 'Who leads it',
+      title: 'Enzo Lutiê & Partnerships',
       leadPrimary:
-        'I work at the intersection of business, commercial development, project direction, and digital solution building.',
+        'I do not sell tools. First I uncover what is keeping your business from running better.',
       leadSecondary:
-        'I understand business needs and bring together complementary disciplines — from technical execution to creative direction — to turn challenges into well-directed projects.',
-      synthesisTag: 'Business Perspective',
-      synthesisTitle: 'Understanding how a company creates value before choosing the tool.',
+        'I identify where clients slip away, organize what blocks operations, and connect engineering execution (Lumo) with positioning and creative direction (Krios Creative) only where it serves the strategy.',
+      synthesisTag: 'Obvious Choice Method',
+      synthesisTitle: 'Before being chosen, your business has to work the way it should.',
       synthesisBody:
-        'Effective solutions do not rely on technical skill alone — they depend on understanding the operation, the customers, and the trade-offs required to make the right calls.',
+        'The bottleneck is rarely a missing tool. It is not knowing what needs to be organized before using it.',
       synthesisCta: 'Explore full perspective',
       articles: [
         {
           slug: 'conducao-de-projetos-na-lumo',
-          tag: 'Technical & Commercial Practice',
-          title: 'Lumo: connecting business needs with technical execution',
+          tag: 'Execution & Technology · Lumo',
+          title: 'Lumo: technology only enters when it serves the strategy',
           excerpt:
-            'At Lumo, I help lead projects spanning websites, systems, CRMs, and automations, bridging client business needs with technical execution.',
+            'At Lumo, websites, CRMs, and automations are built after diagnosing bottlenecks and organizing workflows — never the other way around.',
           image: '/src/assets/images/blog_editorial_1_1795526753222.jpg',
           featuredOnHome: true,
           sections: [
             {
-              heading: 'Business and technical execution moving together',
+              heading: 'Understand first. Implement second.',
               paragraphs: [
-                'I work across business and technology, focusing on commercial development, project direction, and building digital solutions.',
-                'My role is to understand what a company actually needs, uncover opportunities, and connect the right capabilities to turn messy problems into well-structured projects.',
-                'At Lumo, I help lead initiatives involving custom websites, software systems, CRM setups, and operational automations — keeping client objectives closely tied to engineering execution.',
+                'A CRM does not organize. Automation does not fix a broken process. Before writing code or configuring software, we map where opportunities are leaking.',
+                'At Lumo, I help lead web, software, CRM, and automation initiatives only after aligning the real operational workflow.',
               ],
             },
             {
-              heading: 'Understand before building',
+              heading: 'The right tool on the right bottleneck',
               paragraphs: [
-                'I am especially drawn to how businesses operate beneath the surface: how they win clients, structure internal workflows, make decisions, and find room to grow.',
-                'Good solutions rarely depend on technical know-how alone. Above all, they depend on reading the context accurately and making the right calls.',
+                'Once operations have clarity and defined ownership, technology stops accelerating chaos and starts supporting sustainable autonomy.',
               ],
             },
           ],
         },
         {
           slug: 'parceria-na-krios-creative',
-          tag: 'Positioning & Creative Direction',
-          title: 'Krios Creative: communication, visual identity, and digital experience',
+          tag: 'Positioning · Krios Creative',
+          title: 'Krios Creative: making your business perceived as the obvious choice',
           excerpt:
-            'I am also a partner at Krios Creative, where communication, visual identity, and creative direction complement my perspective on positioning and digital experience.',
+            'At Krios Creative, messaging, visual identity, and digital presence translate operational strength so clients choose you naturally.',
           image: '/src/assets/images/blog_editorial_2_1795526752783.jpg',
           featuredOnHome: true,
           sections: [
             {
-              heading: 'Where strategy and aesthetics meet',
+              heading: 'Whoever is obvious never competes on price',
               paragraphs: [
-                'I am also a partner at Krios Creative, where communication, visual identity, and creative direction complement my work on positioning and digital experience.',
-                'A solid commercial strategy carries far more weight when paired with consistent visual communication and a digital experience that makes building trust with clients natural.',
-              ],
-            },
-            {
-              heading: 'Clarity as the foundation for decisions',
-              paragraphs: [
-                'The value of a solution is never just what it can do on paper — it is how meaningfully it contributes to the company’s goals. That lens guides my decisions across every engagement.',
+                'Your customer has 50 options and chooses the obvious one, not just the best on paper. When digital presence fails to communicate value clearly, strong companies get dragged into price wars.',
+                'At Krios Creative, we align identity, copy, and digital experience with an organized operation to remove friction and earn immediate trust.',
               ],
             },
           ],
         },
         {
           slug: 'o-problema-antes-da-tecnologia',
-          tag: 'Business Perspective',
-          title: 'Why the problem often comes before the technology',
+          tag: 'The Problem',
+          title: 'Why adding more tools only accelerates the mess',
           excerpt:
-            'A new CRM will not organize a broken sales process. A new website cannot fix messaging that lacks clarity.',
+            'If the process is disorganized, why would adding a CRM, automation, or new website on top of it fix anything?',
           image: '/src/assets/images/project_verbena_1795526752076.jpg',
           featuredOnHome: false,
           sections: [
             {
-              heading: 'Understand the business before picking the tool',
+              heading: 'The problem is rarely a lack of tools',
               paragraphs: [
-                'It is common to see companies invest in new websites, software tools, systems, and automations without resolving the root issue that triggered the investment.',
-                'A new CRM does not fix an unstructured sales process on its own. A new website cannot rescue positioning that leaves customers guessing. Automation does not fix a workflow that was never properly defined.',
-                'More often than not, the problem sits upstream of technology.',
-                'That is why my first priority is always understanding the business: its operations, objectives, customer experience, and how its teams connect.',
-                'From that foundation, it becomes clear where real opportunities lie — and which solutions will actually move the company forward.',
+                'The team replies late on WhatsApp. Leads arrive and nobody follows up consistently. Scheduling stalls whenever you step away.',
+                'The temptation is to buy a CRM, automate replies, or rebuild the website. Without organized workflows, that only speeds up disorganization.',
+                'First we pinpoint where things stall. Then we organize operations. Only then do we implement what truly moves the needle.',
               ],
             },
           ],
         },
       ],
       blogPage: {
-        kicker: 'About me',
-        title: 'About & Working Perspective',
+        kicker: 'Obvious Choice Method',
+        title: 'Perspective, Method & Partnerships',
         subtitle:
-          'Working across business, commercial development, project direction, and digital solution building alongside Lumo and Krios Creative.',
+          'How bottleneck diagnosis, technical execution (Lumo), and positioning (Krios Creative) work together to make your company the obvious choice.',
       },
       blogDetail: {
         backLabel: 'Back to About',
       },
     },
     contact: {
-      kicker: 'Next step',
-      headline: "Let's understand what your business needs.",
+      kicker: 'How it starts',
+      headline: 'The first step is not a project. It is a conversation.',
       intro:
-        'The right path is not always obvious at the start. The first step is understanding your context to see what needs to change and which fronts make sense:',
+        'The Obvious Choice Diagnosis is a free 30-minute conversation with no commitment. Together we will look at:',
       scenarios: [
-        'Clarifying your service offering and strengthening digital presence',
-        'Structuring commercial workflows and implementing CRM',
-        'Reducing manual work and operational bottlenecks',
-        'Aligning digital infrastructure with your company’s current stage',
+        'Where your business is losing opportunities',
+        'Why that is happening right now',
+        'What makes the most sense to fix first',
+        'Clarity on your current scenario and clear direction on next steps',
       ],
       closing:
-        'If there is something that needs to be understood, organized, or built, we can start with a conversation.',
+        'No obligation to hire. Never starting by pushing software. First we understand. Then we decide.',
+      ctaPrimary: 'Request my diagnosis',
       socialEmailLabel: 'Email',
-      formTitle: 'Send a message',
-      formSubtitle: 'Share where your company stands right now so we can start the conversation.',
+      formTitle: 'Is your business being chosen or just trying to convince?',
+      formSubtitle:
+        'While you compete for attention and price, something inside the operation may be keeping your business from taking its rightful place. You might not lack demand — you may lack structure, clarity, and a process that follows through on incoming leads.',
+      formClosing:
+        'You do not have to figure it all out alone. Let us pinpoint what is holding things back and what needs to change. Whoever is obvious never has to convince.',
       nameLabel: 'Name',
       namePlaceholder: 'Your name',
       emailLabel: 'Email',
       emailPlaceholder: 'you@company.com',
-      projectLabel: 'Context or project',
+      projectLabel: 'Where does your operation stall today?',
       projectPlaceholder:
-        "Tell me about your company's current stage, challenges, or what needs to be structured...",
+        'Briefly share how inquiries, lead follow-ups, scheduling, or team autonomy work today...',
       errorRequired: 'Please complete all fields before sending.',
-      submitLabel: 'Start a conversation',
-      successTitle: 'Conversation started.',
+      submitLabel: 'Request my diagnosis',
+      submitNote: 'Free 30-minute diagnosis. No strings attached.',
+      successTitle: 'Diagnosis requested.',
       successBodyPrefix: 'Thank you, ',
       successBodySuffix:
-        '. Your information has been noted so we can review your context and next steps together.',
+        '. Your details have been received so we can pinpoint where your operation stalls and map the right next steps.',
       resetLabel: 'Send another message',
     },
     footer: {
-      headline: 'Business first. Technology with purpose.',
-      subheadline: 'Strategy, processes, and digital solutions.',
+      headline: 'Different from the lookalikes. Become unmistakable.',
+      subheadline: 'Obvious Choice Method',
+      description:
+        'Strategy, operational structure, and positioning for companies that want to be chosen.',
       navTitle: 'Navigation',
       navItems: {
         home: 'Home',
-        diagnosis: 'Diagnosis',
-        practice: 'Practice',
+        diagnosis: 'The Problem',
+        practice: 'The Method',
         projects: 'Projects',
-        contact: 'Contact',
+        contact: 'Diagnosis',
       },
       channelsTitle: 'Channels',
+      handle: '@enzolutie',
       emailChannel: 'Email',
-      signatureTitle: 'Enzo Lutie',
-      signatureSubtitle: 'Strategies, Processes & Digital Solutions',
+      signatureTitle: 'Obvious Choice',
+      signatureSubtitle:
+        'Strategy, operational structure, and positioning for companies that want to be chosen.',
       copyright: '© 2026 — All rights reserved.',
     },
   },

@@ -2,10 +2,11 @@ import { useEffect, useState, type FocusEvent, type FormEvent } from 'react';
 import { Check, Mail } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { RollingText } from './RollingText';
+import { ArrowButton } from './ArrowButton';
 import { useMobileScrollActive } from '../hooks/useMobileScrollActive';
 import { handleSpotlightLeave, handleSpotlightMove } from '../utils/cursorSpotlight';
 import { useLanguage } from '../i18n/LanguageContext';
-import { INSTAGRAM_URL, LINKEDIN_URL } from '../data/portfolioData';
+import { INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_CONTACT_URL } from '../data/portfolioData';
 
 export function ContactSection() {
   const { t } = useLanguage();
@@ -144,8 +145,9 @@ export function ContactSection() {
               </Reveal>
             </div>
 
-            <Reveal delay={0.16}>
-              <div ref={socialRowRef} className="flex items-center gap-3">
+            <Reveal delay={0.16} className="flex flex-wrap items-center gap-4">
+              <ArrowButton label={t.contact.ctaPrimary} href={WHATSAPP_CONTACT_URL} variant="primary" />
+              <div ref={socialRowRef} className="flex items-center gap-2.5">
                 {socialLinks.map((social) => (
                   <a
                     key={social.key}
@@ -233,20 +235,27 @@ export function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1 pb-1">
+                <div className="flex flex-col gap-2 pb-1">
                   <h3
-                    className={`text-[20px] font-semibold tracking-[-0.02em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`text-[21px] md:text-[23px] font-semibold leading-[1.24] tracking-[-0.02em] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isEngaged ? 'text-[#111111]' : 'text-[#f2f2f2]'
                     }`}
                   >
                     {t.contact.formTitle}
                   </h3>
                   <p
-                    className={`text-[14px] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isEngaged ? 'text-[#52524e]' : 'text-[#8e8e8e]'
+                    className={`text-[14px] leading-[1.5] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isEngaged ? 'text-[#444440]' : 'text-[#a1a1a1]'
                     }`}
                   >
                     {t.contact.formSubtitle}
+                  </p>
+                  <p
+                    className={`text-[14px] font-medium leading-[1.5] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isEngaged ? 'text-[#111111]' : 'text-[#f2f2f2]'
+                    }`}
+                  >
+                    {t.contact.formClosing}
                   </p>
                 </div>
 
@@ -344,6 +353,13 @@ export function ContactSection() {
                 >
                   <RollingText text={t.contact.submitLabel} />
                 </button>
+                <p
+                  className={`text-center text-[13px] font-medium transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isEngaged ? 'text-[#52524e]' : 'text-[#8e8e8e]'
+                  }`}
+                >
+                  {t.contact.submitNote}
+                </p>
               </form>
             )}
             </div>

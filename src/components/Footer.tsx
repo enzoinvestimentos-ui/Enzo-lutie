@@ -19,7 +19,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const quickLinks = [
     { key: 'home', label: t.footer.navItems.home, path: '/', hash: '#hero-section' },
     { key: 'diagnosis', label: t.footer.navItems.diagnosis, path: '/', hash: '#bio-section' },
-    { key: 'practice', label: t.footer.navItems.practice, path: '/', hash: '#services' },
+    { key: 'practice', label: t.footer.navItems.practice, path: '/', hash: '#method-section' },
     { key: 'projects', label: t.footer.navItems.projects, path: '/work', hash: '#work-hero' },
     { key: 'contact', label: t.footer.navItems.contact, path: '/', hash: '#contact' },
   ];
@@ -31,11 +31,14 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Assinatura e posicionamento à esquerda */}
           <Reveal className="md:col-span-5 flex flex-col gap-3">
-            <p className="max-w-[340px] text-[22px] md:text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#f2f2f2]">
+            <p className="max-w-[360px] text-[22px] md:text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#f2f2f2]">
               {t.footer.headline}
             </p>
-            <p className="text-[16px] tracking-[-0.015em] text-[#a1a1a1]">
+            <p className="text-[15px] font-semibold tracking-[-0.015em] text-[#d4d4d4]">
               {t.footer.subheadline}
+            </p>
+            <p className="max-w-[360px] text-[15px] leading-[1.5] tracking-[-0.015em] text-[#a1a1a1]">
+              {t.footer.description}
             </p>
           </Reveal>
 
@@ -60,18 +63,10 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Canais */}
           <Reveal delay={0.14} className="md:col-span-3 flex flex-col gap-4">
             <span className="text-[13px] font-medium text-[#8e8e8e]">{t.footer.channelsTitle}</span>
+            <span className="text-[15px] font-medium tracking-[-0.015em] text-[#f2f2f2]">
+              {t.footer.handle}
+            </span>
             <div className="flex flex-wrap items-center gap-2 text-[16px] font-medium tracking-[-0.015em] text-[#d4d4d4]">
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group transition-colors hover:text-[#ffffff]"
-              >
-                <RollingText text="LinkedIn" />
-              </a>
-              <span aria-hidden="true" className="text-[#525252]">
-                ·
-              </span>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
@@ -79,6 +74,17 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="group transition-colors hover:text-[#ffffff]"
               >
                 <RollingText text="Instagram" />
+              </a>
+              <span aria-hidden="true" className="text-[#525252]">
+                ·
+              </span>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group transition-colors hover:text-[#ffffff]"
+              >
+                <RollingText text="LinkedIn" />
               </a>
               <span aria-hidden="true" className="text-[#525252]">
                 ·

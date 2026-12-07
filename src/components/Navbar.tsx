@@ -208,7 +208,7 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
   const navItems = [
     { key: 'home', label: t.nav.items.home, path: '/', hash: '#hero-section' },
     { key: 'diagnosis', label: t.nav.items.diagnosis, path: '/', hash: '#bio-section' },
-    { key: 'practice', label: t.nav.items.practice, path: '/', hash: '#services' },
+    { key: 'practice', label: t.nav.items.practice, path: '/', hash: '#method-section' },
     { key: 'projects', label: t.nav.items.projects, path: '/work', hash: '#work-hero' },
     { key: 'about', label: t.nav.items.about, path: '/blog', hash: '#blog-hero' },
   ];

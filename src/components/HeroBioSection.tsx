@@ -408,6 +408,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
               className="flex max-w-[560px] flex-col gap-3 text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]"
             >
               <p>{t.hero.leadPrimary}</p>
+              <p>{t.hero.leadSecondary}</p>
               <p className="font-medium text-[#f2f2f2] max-md:border-l-2 max-md:border-[#9e1b1e] max-md:pl-3.5 md:border-t md:border-[#222222] md:pt-3.5">
                 {t.hero.leadThesis}
               </p>
@@ -417,17 +418,22 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.12, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-3.5 pt-1 md:gap-4 md:pt-2"
+              className="flex flex-col items-start gap-2.5 pt-1 md:pt-2"
             >
-              <ArrowButton label={t.hero.ctaPrimary} href={WHATSAPP_CONTACT_URL} variant="primary" />
-              <button
-                ref={exploreBtnRef}
-                type="button"
-                onClick={onExploreProjects}
-                className="btn-interactive group inline-flex items-center justify-center rounded-full border border-[#2a2a2a] bg-transparent px-6 py-3.5 text-[15px] font-medium tracking-[-0.02em] text-[#f2f2f2] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <RollingText text={t.hero.ctaSecondary} />
-              </button>
+              <div className="flex flex-wrap items-center gap-3.5 md:gap-4">
+                <ArrowButton label={t.hero.ctaPrimary} href={WHATSAPP_CONTACT_URL} variant="primary" />
+                <button
+                  ref={exploreBtnRef}
+                  type="button"
+                  onClick={onExploreProjects}
+                  className="btn-interactive group inline-flex items-center justify-center rounded-full border border-[#2a2a2a] bg-transparent px-6 py-3.5 text-[15px] font-medium tracking-[-0.02em] text-[#f2f2f2] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <RollingText text={t.hero.ctaSecondary} />
+                </button>
+              </div>
+              <p className="text-[13px] font-medium tracking-[0.01em] text-[#8e8e8e]">
+                {t.hero.ctaNote}
+              </p>
             </motion.div>
 
             {/* Retrato Mobile / Tablet único com giro 3D no scroll e toque */}
@@ -493,9 +499,12 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                 </h2>
               </Reveal>
 
-              <Reveal delay={0.05}>
+              <Reveal delay={0.05} className="flex flex-col gap-3">
                 <p className="text-[16px] md:text-[18px] leading-[1.55] tracking-[-0.015em] text-[#a1a1a1]">
                   {t.diagnosis.intro}
+                </p>
+                <p className="text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em] text-[#d4d4d4]">
+                  {t.diagnosis.temptation}
                 </p>
               </Reveal>
 

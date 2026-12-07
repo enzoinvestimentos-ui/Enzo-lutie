@@ -124,7 +124,7 @@ function AppShell() {
                   <main>
                     <HeroBioSection
                       onGetStarted={() => navigate('/', '#contact')}
-                      onExploreProjects={() => navigate('/', '#work-section')}
+                      onExploreProjects={() => navigate('/', '#method-section')}
                     />
                     <QuoteSection />
                     <ServicesSection />

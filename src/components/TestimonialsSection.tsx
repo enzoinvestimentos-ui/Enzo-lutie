@@ -21,7 +21,7 @@ function PerspectiveMark({ id }: { id: ValuePerspectiveItem['iconId'] }) {
   switch (id) {
     case 'site':
       return (
-        <svg viewBox="0 0 120 32" className="h-7 w-auto text-[#111111]" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 185 32" className="h-7 w-auto max-w-full text-[#111111]" fill="none" aria-hidden="true">
           <rect x="4" y="6" width="22" height="20" rx="3" stroke="currentColor" strokeWidth="2.2" />
           <line x1="4" y1="12" x2="26" y2="12" stroke="currentColor" strokeOpacity="0.55" strokeWidth="2.2" />
           <text x="36" y="21" fill="currentColor" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
@@ -31,7 +31,7 @@ function PerspectiveMark({ id }: { id: ValuePerspectiveItem['iconId'] }) {
       );
     case 'crm':
       return (
-        <svg viewBox="0 0 120 32" className="h-7 w-auto text-[#111111]" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 140 32" className="h-7 w-auto max-w-full text-[#111111]" fill="none" aria-hidden="true">
           <circle cx="10" cy="16" r="5" stroke="currentColor" strokeWidth="2.2" />
           <circle cx="24" cy="16" r="5" stroke="currentColor" strokeOpacity="0.55" strokeWidth="2.2" />
           <text x="38" y="21" fill="currentColor" fontSize="15" fontWeight="700" fontFamily="Archivo, sans-serif">
@@ -41,7 +41,7 @@ function PerspectiveMark({ id }: { id: ValuePerspectiveItem['iconId'] }) {
       );
     case 'automation':
       return (
-        <svg viewBox="0 0 140 32" className="h-7 w-auto text-[#111111]" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 165 32" className="h-7 w-auto max-w-full text-[#111111]" fill="none" aria-hidden="true">
           <path
             d="M4 16H14L19 8L24 24L29 16H36"
             stroke="currentColor"
@@ -56,7 +56,7 @@ function PerspectiveMark({ id }: { id: ValuePerspectiveItem['iconId'] }) {
       );
     case 'strategy':
       return (
-        <svg viewBox="0 0 140 32" className="h-7 w-auto text-[#111111]" fill="none" aria-hidden="true">
+        <svg viewBox="0 0 155 32" className="h-7 w-auto max-w-full text-[#111111]" fill="none" aria-hidden="true">
           <path
             d="M4 22L13 13L19 19L28 9"
             stroke="currentColor"
