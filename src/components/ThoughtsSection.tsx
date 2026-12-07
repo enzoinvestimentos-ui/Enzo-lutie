@@ -1,4 +1,6 @@
+import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { type PracticeHighlightItem } from '../data/portfolioData';
 import { ArrowButton } from './ArrowButton';
 import { SafeImage } from './SafeImage';
@@ -77,10 +79,48 @@ export function ArticleCard({
 export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: ThoughtsSectionProps) {
   const { t } = useLanguage();
   const featuredItems = t.thoughts.articles.filter((a) => a.featuredOnHome).slice(0, 2);
+  const prefersReducedMotion = useReducedMotion();
+  const [activeArticleIdx, setActiveArticleIdx] = useState(0);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const articleCardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const { ref: synthesisCardRef } = useMobileScrollActive<HTMLDivElement>({
     mode: 'once',
     delayMs: 140,
   });
+
+  const handleTrackScroll = () => {
+    const track = mobileTrackRef.current;
+    if (!track) return;
+    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+
+    articleCardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
+      const dist = Math.abs(cardCenter - trackCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== activeArticleIdx) {
+      setActiveArticleIdx(closestIdx);
+    }
+  };
+
+  const scrollToArticle = (idx: number) => {
+    setActiveArticleIdx(idx);
+    const track = mobileTrackRef.current;
+    const targetCard = articleCardRefs.current[idx];
+    if (!track || !targetCard) return;
+    const left = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
+    track.scrollTo({
+      left: Math.max(0, left),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
 
   return (
     <section className="relative w-full max-md:border-y max-md:border-[#1c1c1c] max-md:bg-[#0c0b0b] md:border-y md:border-[#1c1c1c] md:bg-[#0c0b0b] md:bg-[radial-gradient(ellipse_55%_48%_at_80%_20%,rgba(158,27,30,0.075)_0%,rgba(12,11,11,0)_74%)]">
@@ -107,12 +147,45 @@ export function ThoughtsSection({ onSelectArticle, onViewAllArticles }: Thoughts
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {featuredItems.map((article, idx) => (
-            <Reveal key={article.slug} delay={idx * 0.06} className="min-w-0">
-              <ArticleCard article={article} onSelect={onSelectArticle} index={idx} />
-            </Reveal>
-          ))}
+        <div className="flex flex-col gap-5 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+          <div
+            ref={mobileTrackRef}
+            onScroll={handleTrackScroll}
+            className="no-scrollbar max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:-mx-6 max-md:px-6 max-md:pb-1 md:contents"
+          >
+            {featuredItems.map((article, idx) => (
+              <div
+                key={article.slug}
+                ref={(el) => {
+                  articleCardRefs.current[idx] = el;
+                }}
+                className="max-md:w-[84vw] max-md:max-w-[350px] max-md:shrink-0 max-md:snap-center min-w-0"
+              >
+                <Reveal delay={idx * 0.06} className="min-w-0">
+                  <ArticleCard article={article} onSelect={onSelectArticle} index={idx} />
+                </Reveal>
+              </div>
+            ))}
+          </div>
+
+          <div className="-mt-1 flex items-center justify-between md:hidden">
+            <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
+              0{activeArticleIdx + 1} / 0{featuredItems.length}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {featuredItems.map((article, idx) => (
+                <button
+                  key={article.slug}
+                  type="button"
+                  onClick={() => scrollToArticle(idx)}
+                  aria-label={article.title}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeArticleIdx ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
 
           {/* Card de síntese: grafite em repouso -> off-white quente #F1EFE9 no hover */}
           <Reveal delay={0.12} className="min-w-0 md:col-span-2 lg:col-span-1">

@@ -56,9 +56,9 @@ export function Reveal({
     return <div className={className}>{children}</div>;
   }
 
-  const effectiveBlur = isCompact ? 0 : blur;
-  const effectiveY = isCompact ? Math.min(y, 12) : y;
-  const effectiveDuration = isCompact ? Math.min(duration, 0.56) : duration;
+  const effectiveBlur = isCompact ? (blur > 0 ? Math.min(blur, 2.8) : 0) : blur;
+  const effectiveY = isCompact ? Math.min(y, 14) : y;
+  const effectiveDuration = isCompact ? Math.min(duration, 0.68) : duration;
 
   return (
     <motion.div
@@ -75,7 +75,7 @@ export function Reveal({
       viewport={{ once: true, amount }}
       transition={{
         duration: effectiveDuration,
-        delay: isCompact ? Math.min(delay, 0.12) : Math.min(delay, 0.24),
+        delay: isCompact ? Math.min(delay, 0.18) : Math.min(delay, 0.24),
         ease: EDITORIAL_EASE,
       }}
       onAnimationComplete={() => setSettled(true)}

@@ -18,6 +18,7 @@ export function ContactSection() {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusedWithin, setIsFocusedWithin] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [selectedScenarioIdx, setSelectedScenarioIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -117,25 +118,39 @@ export function ContactSection() {
                 </p>
               </Reveal>
 
-              {/* Chunking dos cenários de conversa: grid interativo no mobile e desktop */}
-              <ul className="grid max-w-[540px] grid-cols-2 gap-2.5 md:gap-3 text-[13.5px] md:text-[14.5px] leading-[1.45] text-[#dcdcdc]">
-                {t.contact.scenarios.map((scenario, idx) => (
-                  <li
-                    key={idx}
-                    onMouseMove={handleSpotlightMove}
-                    onMouseLeave={handleSpotlightLeave}
-                    className="group/item desktop-spotlight-surface h-full min-w-0 rounded-xl border border-[#222222] bg-[#111111] p-3.5 md:p-4 md:transition-[transform,border-color,background-color] md:duration-300 md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212]"
-                  >
-                    <Reveal delay={0.06 + idx * 0.04} className="relative z-10 flex min-w-0 flex-col gap-1.5">
-                      <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
-                        0{idx + 1}
-                      </span>
-                      <span className="min-w-0 break-words md:transition-colors md:duration-300 md:group-hover/item:text-[#f2f2f2]">
-                        {scenario}
-                      </span>
-                    </Reveal>
-                  </li>
-                ))}
+              {/* Chunking dos cenários de conversa: lista respirada no mobile (<640px) e grid 2x2 no sm+ */}
+              <ul className="grid max-w-[540px] grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3 text-[14px] md:text-[14.5px] leading-[1.45] text-[#dcdcdc]">
+                {t.contact.scenarios.map((scenario, idx) => {
+                  const isScenarioSelected = selectedScenarioIdx === idx;
+                  return (
+                    <li
+                      key={idx}
+                      onClick={() =>
+                        setSelectedScenarioIdx((prev) => (prev === idx ? null : idx))
+                      }
+                      onMouseMove={handleSpotlightMove}
+                      onMouseLeave={handleSpotlightLeave}
+                      className={`group/item desktop-spotlight-surface h-full min-w-0 rounded-xl border p-3.5 md:p-4 transition-colors duration-300 md:border-[#222222] md:bg-[#111111] md:transition-[transform,border-color,background-color] md:hover:-translate-y-0.5 md:hover:border-[#422325] md:hover:bg-[#151212] ${
+                        isScenarioSelected
+                          ? 'max-md:border-[#522528] max-md:bg-[#171212]'
+                          : 'max-md:border-[#222222] max-md:bg-[#111111]'
+                      }`}
+                    >
+                      <Reveal delay={0.06 + idx * 0.04} className="relative z-10 flex min-w-0 max-md:flex-row max-md:items-baseline max-md:gap-3 md:flex-col md:gap-1.5">
+                        <span className="shrink-0 text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#9e1b1e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/item:text-[#9e1b1e]">
+                          0{idx + 1}
+                        </span>
+                        <span
+                          className={`min-w-0 break-words md:transition-colors md:duration-300 md:group-hover/item:text-[#f2f2f2] ${
+                            isScenarioSelected ? 'max-md:text-[#f5f5f5]' : ''
+                          }`}
+                        >
+                          {scenario}
+                        </span>
+                      </Reveal>
+                    </li>
+                  );
+                })}
               </ul>
 
               <Reveal delay={0.14}>
@@ -186,7 +201,7 @@ export function ContactSection() {
               onBlur={handleCardBlur}
               className={`rounded-2xl border p-6 sm:p-7 md:p-9 transition-[border-color,background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isEngaged
-                  ? 'border-[#e2dfd7] bg-[#f1efe9] text-[#111111] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.85)]'
+                  ? 'border-[#e2dfd7] bg-[#f1efe9] text-[#111111] shadow-[0_28px_60px_-24px_rgba(0,0,0,0.85)] max-md:shadow-[0_24px_56px_-22px_rgba(158,27,30,0.28)]'
                   : 'border-[#252525] bg-[#121212] text-[#f2f2f2]'
               }`}
             >

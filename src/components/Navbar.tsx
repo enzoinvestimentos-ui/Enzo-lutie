@@ -41,6 +41,7 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
   const prevLangRef = useRef<Language | null>(null);
   const animControlsRef = useRef<AnimationPlaybackControls[]>([]);
   const isAnimatingRef = useRef(false);
+  const [activeChapterIdx, setActiveChapterIdx] = useState(0);
 
   const pillX = useMotionValue(0);
   const pillWidth = useMotionValue(0);
@@ -213,14 +214,65 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
     { key: 'about', label: t.nav.items.about, path: '/blog', hash: '#blog-hero' },
   ];
 
+  const mobileChapters = [
+    { id: 'hero-section', label: t.hero.kicker },
+    { id: 'bio-section', label: t.diagnosis.kicker },
+    { id: 'method-section', label: t.quote.approachKicker },
+    { id: 'services', label: t.services.kicker },
+    { id: 'work-section', label: t.projects.kicker },
+    { id: 'prova-social', label: t.socialProof.kicker },
+    { id: 'contact', label: t.contact.kicker },
+  ];
+
+  useEffect(() => {
+    if (route.page !== 'home') {
+      setActiveChapterIdx(0);
+      return;
+    }
+
+    const mq = window.matchMedia('(max-width: 767px)');
+    const ids = [
+      'hero-section',
+      'bio-section',
+      'method-section',
+      'services',
+      'work-section',
+      'prova-social',
+      'contact',
+    ];
+
+    const updateActiveChapter = () => {
+      if (!mq.matches) return;
+      const anchorY = window.innerHeight * 0.34;
+      let current = 0;
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          current = i;
+        }
+      }
+      setActiveChapterIdx((prev) => (prev === current ? prev : current));
+    };
+
+    updateActiveChapter();
+    window.addEventListener('scroll', updateActiveChapter, { passive: true });
+    mq.addEventListener('change', updateActiveChapter);
+    return () => {
+      window.removeEventListener('scroll', updateActiveChapter);
+      mq.removeEventListener('change', updateActiveChapter);
+    };
+  }, [route.page]);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-40 flex flex-col items-center px-4 pt-3 pb-2 pointer-events-none">
       <div
         ref={containerRef}
-        className={`pointer-events-auto w-full max-w-[1180px] rounded-2xl border md:backdrop-blur-md px-4 sm:px-5 py-3 transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`pointer-events-auto w-full max-w-[1180px] rounded-2xl border backdrop-blur-md px-4 sm:px-5 py-3 transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? 'border-[#2c2c2c] bg-[#0b0b0b]/94 md:bg-[#0b0b0b]/92 shadow-[0_14px_38px_-18px_rgba(0,0,0,0.85)]'
-            : 'border-[#252525] bg-[#0b0b0b]/90 md:bg-[#0b0b0b]/78'
+            ? 'border-[#2c2c2c] bg-[#0b0b0b]/96 md:bg-[#0b0b0b]/92 shadow-[0_14px_38px_-18px_rgba(0,0,0,0.85)]'
+            : 'border-[#252525] bg-[#0b0b0b]/92 md:bg-[#0b0b0b]/78'
         }`}
       >
         <div className="flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
@@ -407,6 +459,47 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
                 {t.nav.cta}
               </a>
             </motion.nav>
+          )}
+        </AnimatePresence>
+
+        {/* Indicador sutil de progressão narrativa exclusivo mobile após sair do Hero */}
+        <AnimatePresence initial={false}>
+          {route.page === 'home' && scrolled && !menuOpen && activeChapterIdx > 0 && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#1e1e1e] pt-2">
+                <div className="flex min-w-0 items-center gap-2 text-[11px] font-medium tracking-[0.02em]">
+                  <span className="tabular-nums font-semibold text-[#9e1b1e]">
+                    0{activeChapterIdx + 1}/0{mobileChapters.length}
+                  </span>
+                  <span aria-hidden="true" className="text-[#454545]">
+                    ·
+                  </span>
+                  <span className="truncate text-[#b8b8b8]">
+                    {mobileChapters[activeChapterIdx]?.label}
+                  </span>
+                </div>
+                <div className="flex shrink-0 items-center gap-1" aria-hidden="true">
+                  {mobileChapters.map((chap, idx) => (
+                    <span
+                      key={chap.id}
+                      className={`h-1 rounded-full transition-[width,background-color] duration-300 ${
+                        idx === activeChapterIdx
+                          ? 'w-4 bg-[#9e1b1e]'
+                          : idx < activeChapterIdx
+                            ? 'w-1.5 bg-[#6e2426]'
+                            : 'w-1.5 bg-[#2a2a2a]'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>

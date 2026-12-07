@@ -128,12 +128,16 @@ function MobileDiagnosticRow({
   description,
   delay,
   delayMs,
+  isSelected,
+  onMobileSelect,
 }: {
   indexLabel: string;
   title: string;
   description: string;
   delay: number;
   delayMs: number;
+  isSelected: boolean;
+  onMobileSelect: () => void;
 }) {
   const { ref } = useMobileScrollActive<HTMLDivElement>({
     mode: 'once',
@@ -143,24 +147,39 @@ function MobileDiagnosticRow({
   return (
     <div
       ref={ref}
+      onClick={onMobileSelect}
       onMouseMove={handleSpotlightMove}
       onMouseLeave={handleSpotlightLeave}
-      className="mobile-diagnostic-row desktop-spotlight-surface group/diag py-3.5 transition-[background-color,border-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:rounded-xl max-md:border max-md:border-[#222222] max-md:bg-[#101010] max-md:px-4 max-md:py-3.5 md:-mx-4 md:rounded-xl md:border md:border-transparent md:px-4 md:py-4 md:hover:-translate-y-0.5 md:hover:border-[#362021] md:hover:bg-[#141111]/90"
+      className={`mobile-diagnostic-row desktop-spotlight-surface group/diag py-3.5 transition-[background-color,border-color,transform,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] max-md:cursor-pointer max-md:rounded-xl max-md:border max-md:px-4 max-md:py-3.5 max-md:active:scale-[0.985] md:-mx-4 md:rounded-xl md:border md:border-transparent md:px-4 md:py-4 md:hover:-translate-y-0.5 md:hover:border-[#362021] md:hover:bg-[#141111]/90 ${
+        isSelected
+          ? 'max-md:border-[#9e1b1e]/75 max-md:bg-[#181011] max-md:shadow-[0_14px_32px_-16px_rgba(158,27,30,0.5)]'
+          : 'max-md:border-[#222222] max-md:bg-[#101010]'
+      }`}
     >
-      <Reveal delay={delay} className="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+      <Reveal delay={delay} blur={2.6} className="relative z-10 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
         <div className="flex items-center gap-2.5 sm:w-[152px] sm:shrink-0">
           <span
             aria-hidden="true"
-            className="mobile-diagnostic-dot inline-block h-1.5 w-1.5 rounded-full bg-[#4a4a4a] transition-[background-color,box-shadow] duration-500 md:hidden"
+            className={`mobile-diagnostic-dot inline-block h-1.5 w-1.5 rounded-full transition-[background-color,box-shadow] duration-500 md:hidden ${
+              isSelected ? 'bg-[#9e1b1e] shadow-[0_0_0_4px_rgba(158,27,30,0.2)]' : 'bg-[#4a4a4a]'
+            }`}
           />
-          <span className="text-[12px] font-semibold tabular-nums text-[#8e8e8e] md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/diag:text-[#9e1b1e]">
+          <span
+            className={`text-[12px] font-semibold tabular-nums md:text-[#6e6e6e] md:transition-colors md:duration-300 md:group-hover/diag:text-[#9e1b1e] ${
+              isSelected ? 'max-md:text-[#cf3a3d]' : 'text-[#8e8e8e]'
+            }`}
+          >
             {indexLabel}
           </span>
           <span className="text-[14.5px] font-semibold text-[#f2f2f2] md:transition-transform md:duration-300 md:group-hover/diag:translate-x-0.5">
             {title}
           </span>
         </div>
-        <span className="text-[15px] leading-[1.5] text-[#b0b0b0] md:transition-colors md:duration-300 md:group-hover/diag:text-[#e5e5e5]">
+        <span
+          className={`text-[15px] leading-[1.5] md:text-[#b0b0b0] md:transition-colors md:duration-300 md:group-hover/diag:text-[#e5e5e5] ${
+            isSelected ? 'max-md:text-[#f5f5f5] max-md:font-medium' : 'text-[#b0b0b0]'
+          }`}
+        >
           {description}
         </span>
       </Reveal>
@@ -337,6 +356,7 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
   }
   const headlineWords = t.hero.headline.split(' ');
   const [canHoverTilt, setCanHoverTilt] = useState(false);
+  const [selectedDiagIdx, setSelectedDiagIdx] = useState<number | null>(0);
   const { ref: exploreBtnRef } = useMobileScrollActive<HTMLButtonElement>({
     mode: 'pulse',
     delayMs: 320,
@@ -434,11 +454,11 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
               className="flex max-w-[550px] flex-col gap-3.5 tracking-[-0.015em]"
             >
               <div className="flex flex-col gap-2">
-                <p className="text-[16px] md:text-[17.5px] leading-[1.52] text-[#b0b0b0]">
+                <p className="text-[16px] md:text-[17.5px] leading-[1.52] text-[#b0b0b0] max-md:text-[#bcbcbc]">
                   {heroContextLine}
                 </p>
                 {heroSymptoms.length > 0 && (
-                  <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1 text-[14.5px] md:text-[15.5px] font-medium leading-[1.42] text-[#e0e0e0]">
+                  <div className="flex flex-col gap-1.5 max-md:border-l max-md:border-[#9e1b1e]/45 max-md:pl-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1 text-[14.5px] md:text-[15.5px] font-medium leading-[1.42] text-[#e0e0e0]">
                     {heroSymptoms.map((symptom, idx) => (
                       <Fragment key={symptom}>
                         {idx > 0 && (
@@ -446,7 +466,22 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                             ·
                           </span>
                         )}
-                        <span>{symptom}</span>
+                        <motion.span
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0.3, y: 5 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.45,
+                            delay: 0.14 + idx * 0.08,
+                            ease: EDITORIAL_EASE,
+                          }}
+                          className="max-md:text-[#ececec]"
+                        >
+                          {symptom}
+                        </motion.span>
                       </Fragment>
                     ))}
                   </div>
@@ -458,13 +493,13 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                   {heroPivotLine}
                 </p>
                 {heroActionLine && (
-                  <p className="text-[15px] md:text-[16px] leading-[1.58] text-[#a4a4a4]">
+                  <p className="text-[15px] md:text-[16px] leading-[1.58] text-[#a4a4a4] max-md:text-[#b4b4b4]">
                     {heroActionLine}
                   </p>
                 )}
               </div>
 
-              <p className="border-t border-[#242424] pt-3 text-[15.5px] md:text-[16.5px] font-medium leading-[1.52] text-[#f2f2f2]">
+              <p className="border-t border-[#242424] pt-3 text-[15.5px] md:text-[16.5px] font-medium leading-[1.52] text-[#f2f2f2] max-md:w-full max-md:rounded-xl max-md:border max-md:border-[#361d1e] max-md:bg-[#130d0d] max-md:px-4 max-md:py-3.5 max-md:pt-3.5">
                 {t.hero.leadThesis}
               </p>
             </motion.div>
@@ -551,32 +586,45 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                 </h2>
               </Reveal>
 
-              <Reveal delay={0.05} className="flex w-full flex-col gap-4">
+              <div className="flex w-full flex-col gap-4">
                 <ul className="flex flex-col divide-y divide-[#1a1a1a] border-y border-[#1a1a1a] text-[15px] md:text-[16px] leading-[1.5] tracking-[-0.012em]">
                   {diagnosisIntroSentences.map((sentence, idx) => {
                     const isLast = idx === diagnosisIntroSentences.length - 1;
                     return (
-                      <li
+                      <Reveal
                         key={sentence}
-                        className={`py-2 ${
-                          isLast ? 'font-medium text-[#ededed]' : 'text-[#b0b0b0]'
-                        }`}
+                        delay={idx * 0.045}
+                        blur={2.4}
+                        y={10}
+                        className="py-2.5 md:py-2"
                       >
-                        {sentence}
-                      </li>
+                        <li
+                          className={`flex items-baseline gap-2.5 ${
+                            isLast ? 'font-medium text-[#f2f2f2]' : 'text-[#b8b8b8] md:text-[#b0b0b0]'
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="md:hidden shrink-0 text-[11px] font-semibold tabular-nums text-[#9e1b1e]"
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span>{sentence}</span>
+                        </li>
+                      </Reveal>
                     );
                   })}
                 </ul>
 
-                <div className="flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em]">
-                  <p className="text-[#a4a4a4]">{temptationLead}</p>
+                <Reveal delay={0.08} blur={2.4} className="flex flex-col gap-2 text-[15px] md:text-[16px] leading-[1.55] tracking-[-0.015em]">
+                  <p className="text-[#b0b0b0] md:text-[#a4a4a4]">{temptationLead}</p>
                   {temptationQuestion && (
                     <p className="font-medium text-[#f2f2f2]">{temptationQuestion}</p>
                   )}
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
 
-              {/* Chunking visual dos 3 contrastes centrais com revelação progressiva no scroll */}
+              {/* Chunking visual dos 3 contrastes centrais com revelação progressiva no scroll e toque no mobile */}
               <div className="w-full flex flex-col max-md:gap-2.5 md:gap-1.5">
                 {t.diagnosis.rows.map((row, rowIdx) => (
                   <MobileDiagnosticRow
@@ -586,6 +634,10 @@ export function HeroBioSection({ onExploreProjects }: HeroBioSectionProps) {
                     description={row.description}
                     delay={0.06 + rowIdx * 0.06}
                     delayMs={40 + rowIdx * 80}
+                    isSelected={selectedDiagIdx === rowIdx}
+                    onMobileSelect={() =>
+                      setSelectedDiagIdx((prev) => (prev === rowIdx ? null : rowIdx))
+                    }
                   />
                 ))}
               </div>

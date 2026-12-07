@@ -391,26 +391,32 @@ html[data-intro-complete='true'] .hero-title-word--animate {
     color: #111111;
   }
 
+  .card-interactive[data-scroll-active="true"] .card-ink-accent {
+    color: #9e1b1e;
+  }
+
   .card-interactive[data-scroll-active="true"] .card-cap-dot {
     background-color: #111111;
     transform: scale(1.25);
   }
 
-  .card-interactive[data-scroll-active="true"] .card-ink-body {
-    color: #2a2a28;
+  .card-interactive[data-scroll-active="true"] .card-ink-body,
+  .card-interactive[data-scroll-active="true"] .card-ink-list,
+  .card-interactive[data-scroll-active="true"] .card-ink-result {
+    color: #222220;
   }
 
   .card-interactive[data-scroll-active="true"] .card-ink-caps {
-    color: #3a3a38;
+    color: #363634;
   }
 
   .card-interactive[data-scroll-active="true"] .card-ink-sub {
-    color: #444440;
+    color: #3f3f3c;
   }
 
   .card-interactive[data-scroll-active="true"] .card-ink-muted,
   .card-interactive[data-scroll-active="true"] .card-step-num {
-    color: #52524e;
+    color: #4a4a46;
   }
 
   .card-interactive[data-scroll-active="true"] .card-divider,

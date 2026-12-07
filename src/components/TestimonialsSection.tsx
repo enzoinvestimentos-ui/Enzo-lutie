@@ -312,6 +312,45 @@ function PerspectiveCard({ item, index }: { item: ValuePerspectiveItem; index: n
 
 export function TestimonialsSection() {
   const { t } = useLanguage();
+  const isCompactMotion = useIsCompactMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const [activeCardIdx, setActiveCardIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
+      const dist = Math.abs(cardCenter - trackCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== activeCardIdx) {
+      setActiveCardIdx(closestIdx);
+    }
+  };
+
+  const scrollToCard = (idx: number) => {
+    setActiveCardIdx(idx);
+    const track = trackRef.current;
+    const targetCard = cardRefs.current[idx];
+    if (!track || !targetCard) return;
+    const left = targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
+    track.scrollTo({
+      left: Math.max(0, left),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
 
   return (
     <section className="relative w-full max-md:border-t max-md:border-[#1c1c1c] md:border-t md:border-[#1c1c1c] md:bg-[radial-gradient(ellipse_60%_46%_at_50%_6%,rgba(158,27,30,0.075)_0%,rgba(8,8,8,0)_74%)]">
@@ -335,17 +374,48 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-6 px-6 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible xl:grid-cols-4">
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-6 px-6 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible xl:grid-cols-4"
+        >
           {t.testimonials.items.map((item, idx) => (
-            <Reveal
+            <div
               key={item.id}
-              delay={idx * 0.06}
-              blur={0}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
               className="w-[78vw] max-w-[300px] shrink-0 snap-center sm:w-auto sm:max-w-none"
             >
-              <PerspectiveCard item={item} index={idx} />
-            </Reveal>
+              <Reveal
+                delay={idx * 0.06}
+                blur={isCompactMotion ? 2.4 : 0}
+                className="h-full w-full"
+              >
+                <PerspectiveCard item={item} index={idx} />
+              </Reveal>
+            </div>
           ))}
+        </div>
+
+        {/* Indicador de progresso do carrossel exclusivo no mobile */}
+        <div className="mt-4 flex items-center justify-between sm:hidden">
+          <span className="text-[11px] font-semibold tabular-nums tracking-[0.06em] text-[#8e8e8e]">
+            0{activeCardIdx + 1} / 0{t.testimonials.items.length}
+          </span>
+          <div className="flex items-center gap-1.5">
+            {t.testimonials.items.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                aria-label={item.pillarTitle}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeCardIdx ? 'w-6 bg-[#9e1b1e]' : 'w-1.5 bg-[#2e2e2e]'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
